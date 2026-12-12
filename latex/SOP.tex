@@ -1,0 +1,409 @@
+% !TEX program = pdflatex
+% Kompiler med PDFLaTeX (F5 i TeXstudio). Kør to gange, så indholdsfortegnelsen opdateres.
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% Pakker
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[danish]{babel}
+\usepackage{mathpazo}               % serif (Palatino), brødtekst og titelblad
+\usepackage[scaled=0.92]{helvet}    % sans-serif, kun forsiden
+\usepackage{microtype}              % bedre ordafstand og bogstavafstand
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,siunitx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black]{hyperref}
+% Til at importere opgaveformuleringen.
+\usepackage{pdfpages}
+\usepackage{float}
+
+%Better bibLaTex library
+\usepackage[backend=biber, style=ext-authoryear]{biblatex}
+\addbibresource{SOP_Lib.bib}
+
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\setlength{\parskip}{0.6em}
+\setstretch{1.15}
+
+
+\definecolor{femblue}{RGB}{43,63,214}
+\definecolor{femcyan}{RGB}{0,168,232}
+\definecolor{femgreen}{RGB}{61,220,132}
+\definecolor{femyellow}{RGB}{255,214,10}
+\definecolor{femred}{RGB}{255,59,48}
+\definecolor{labelgrey}{gray}{0.45}
+\definecolor{textgrey}{gray}{0.3}
+
+\newcommand{\fembar}[1]{%
+	\par\noindent\begin{tikzpicture}[baseline=0pt]
+		\pgfmathsetlengthmacro{\segw}{\linewidth/4}
+		\shade[left color=femblue,  right color=femcyan]   (0*\segw,0) rectangle (1*\segw,#1);
+		\shade[left color=femcyan,  right color=femgreen]  (1*\segw,0) rectangle (2*\segw,#1);
+		\shade[left color=femgreen, right color=femyellow] (2*\segw,0) rectangle (3*\segw,#1);
+		\shade[left color=femyellow,right color=femred]    (3*\segw,0) rectangle (4*\segw,#1);
+	\end{tikzpicture}\par}
+
+% Lille label med bogstavafstand: \smalllabel{Tekst}
+\newcommand{\smalllabel}[1]{{\fontsize{7.5}{9}\selectfont\bfseries\color{labelgrey}\textls[200]{\MakeUppercase{#1}}}}
+
+%-----------------------------------------------------------------
+% Overskrifter og sidehoved
+%-----------------------------------------------------------------
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{labelgrey}Finite Element Analysis}
+\fancyhead[R]{\small\color{labelgrey}Daniel Nimit Kronborg Pedersen}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+	
+	%=============================================================
+	% FORSIDE
+	%=============================================================
+	\pagenumbering{roman}
+	\thispagestyle{empty}
+	
+	{\sffamily\setstretch{1}
+
+		\noindent\includegraphics[width=\textwidth]{Pasted_image_20261111100855.png}
+		
+		\vspace{1.2em}
+		\fembar{4pt}
+		\vspace{0.6em}
+		
+		{\fontsize{7.5}{9}\selectfont\color{labelgrey}\textls[220]{\MakeUppercase{HTX Frederikshavn \ \textperiodcentered\ 3.bd}}\hfill
+			\textls[220]{11 \textperiodcentered\ 11 \textperiodcentered\ 2026}}
+		
+		\vspace{1.6em}
+		
+		{\fontsize{46}{44}\selectfont\bfseries\color{black}\raggedright
+			Finite\\Element\\Analysis\par}
+		
+		\vspace{0.9em}
+		{\large\itshape\color{textgrey} Modellering af deformerbare legemer med FEM\par}
+		
+		\vspace{1.1em}
+		{\Large\bfseries Daniel Nimit Kronborg Pedersen\par}
+		
+		\vspace{0.8em}
+		{\color{black!20}\rule{\textwidth}{0.4pt}}
+		\vspace{0.8em}
+		
+		\begin{tabular}{@{}p{0.4\textwidth}@{}p{0.4\textwidth}@{}}
+			\smalllabel{Programmering B} & \smalllabel{Fysik A}\\[2pt]
+			{\small Thomas Birk Abildgaard} & {\small Kenneth Hørby Olsen}
+		\end{tabular}
+	}
+	\newpage
+	
+	%=============================================================
+	% TITELBLAD
+	%=============================================================
+	\thispagestyle{empty}
+	\begin{minipage}[t][\dimexpr\textheight-2\baselineskip\relax][t]{\textwidth}
+		
+		\fembar{3pt}
+		\vspace{1.4em}
+		
+		{\fontsize{26}{28}\selectfont\bfseries Finite Element Analysis\par}
+		\vspace{0.3em}
+		{\large\itshape\color{textgrey} Modellering af deformerbare legemer med FEM\par}
+		
+		\vspace{1.4em}
+		{\color{black!20}\rule{\textwidth}{0.4pt}}\par
+		\vspace{0.6em}
+		
+		\begin{tabular}{@{}p{0.4\textwidth}@{}p{0.4\textwidth}@{}p{0.4\textwidth}@{}}
+			\smalllabel{Forfatter} & \smalllabel{Skole og klasse} & \smalllabel{Afleveret}\\[2pt]
+			Daniel Nimit Kronborg Pedersen & HTX Frederikshavn, 3.bd & 11.\ november 2026
+		\end{tabular}
+		
+		\vspace{0.6em}
+		{\color{black!20}\rule{\textwidth}{0.4pt}}\par
+		\vspace{1.2em}
+		
+		\begin{tabular}{@{}p{0.43\textwidth}@{}p{0.30\textwidth}@{}}
+			\smalllabel{Programmering B} & \smalllabel{Fysik A}\\[2pt]
+			Thomas Birk Abildgaard & Kenneth Hørby Olsen
+		\end{tabular}
+		
+		\vspace{1.8em}
+		\smalllabel{Resumé}\par
+		\vspace{0.2em}
+		\begin{spacing}{1.1}
+			% TODO: Opdater resumeet resultater
+			\small\hyphenpenalty=50\relax
+ Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+
+		\end{spacing}
+		
+		\vfill
+		
+		% Underskrifter. 
+		% digital underskrift:
+		% \raisebox{-2pt}{\includegraphics[height=2.4cm]{signatur.png}} i stedet for \vspace{2.4cm}.
+		\begin{minipage}{0.47\textwidth}
+			\rule{0pt}{2cm}\\
+			\rule{\linewidth}{0.5pt}\\[3pt]
+			Daniel Nimit Kronborg Pedersen\\
+			\smalllabel{Elev}
+		\end{minipage}
+			
+	\end{minipage}
+	\newpage
+	
+	\includepdf[pages=-]{/home/daisy/HTX/SOP/Latex/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf}
+	
+	\newpage
+	
+	% ==================================================================
+	% INDHOLDSFORTEGNELSE
+	% ==================================================================
+	\pagenumbering{arabic}
+	\tableofcontents
+	\newpage
+	
+	% ==================================================================
+	% INDHOLD
+	% ==================================================================
+	\section{Indledning}
+
+	\subsection{Problemstilling}
+	Alle faste legemer deformerer, når de udsættes for belastning. Hvordan og hvor meget afhænger af legemets geometri, af hvordan kraften påføres, og af materialets egenskaber. Sammenhængen mellem spænding (kraft pr.\ areal) og tøjning (relativ længdeændring) beskrives af materialeparametrene: Youngs modul, der angiver materialets stivhed, og Poissons forhold, der angiver, hvor meget materialet trækker sig sammen på tværs, når det strækkes. Finite Element Metoden (FEM) deler et legeme op i mange små elementer og beregner deformationen ud fra disse parametre, så metoden kan beskrive både bløde og hårde materialers deformation. I ingeniørfag anvendes den som Finite Element Analysis (FEA) til at analysere belastning og deformation i f.eks.\ broer, altaner og bilrammer.
+
+En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor bruges materialeegenskaber fra empiriske kilder, og simulationen valideres mod forsøg. Afvigelserne analyseres og evalueres kritisk.
+	
+	\section{Problemformulering}
+	Hvordan kan deformerbare legemer i forskellige materialer modelleres, simuleres og analyseres med FEM i to dimensioner, og kan en simulation implementeres med materialeegenskaber fra empiriske kilder med hensigt på at genskabe resultater fra egne fysiske forsøg?
+	
+	\textbf{Underspørgsmål}
+	\begin{itemize}[itemsep=0.4em]
+		%Redegørelse
+		\item Hvordan diskretiseres et legeme i en mesh af elementer, hvilke typer elementer findes der, hvordan repræsenteres mesh, noder og elementer i kode, hvad er forskellene mellem elementerne i forskellige dimensioner, og hvad er fordelene og ulemperne ved de forskellige elementer i de forskellige dimensioner?
+		\item Hvordan beregnes elementernes bidrag af stivhed, hvordan samles det til et globalt system, og hvordan påvirker valget mellem implicit og eksplicit integration stabilitet og dæmpning?
+		%Analyse
+		\item Hvordan og med hvilke metoder implementeres simulationsprogrammet.
+		\item Hvordan stemmer simulationens resultater overens med forsøgene, og hvad forklarer afvigelserne?
+		\item Hvordan kunne plasticitet og brud i princippet implementeres i en FEA-simulation?
+		%Diskussion
+		\item Hvorfor er Hookes lov og masse-fjeder-dæmper-systemer utilstrækkelige til store deformationer, og hvordan beskriver hyperelastiske modeller som neo-Hooke og FEM i en højere grad deformation fysisk korrekt?
+	\end{itemize}
+		
+
+	
+
+	\section{Finite Elementanalyse} 
+	%Overfladisk forklaring
+	Finite Element-analyse (FEA) er et begreb der beskriver simulationen af hvilket som helst fysisk fænomen. FEA er typisk brugt af ingeniører til at analysere et komponent eller system.Simuleringen via FEA anvendes i designfasen af et projekt for at formindske mængden af fysiske prototyper hvilket gør designfasen hurtigere og billigere. 
+	
+	FEM er den matematiske metode bag FEA. Begreberne FEM og FEA bruges ofte udskifteligt, men FEA er blot et begreb for anvendelsen af FEM. \parencite{WhatFEAFinite}
+	
+	\subsection{Anvendelse af FEA}
+		\subsubsection{Pre-processing} %CAD importeres boundary conditions om fixtures og loads påsættes.
+		\subsubsection{Post-processing} %Grafik
+		
+		%Metatekst til FEM
+		\subsection{FEM} 
+		%Overfladiskforklaring
+		Finite element-metoden (FEM) er en numerisk metode der anvendes til at løse partielle differential og integralberegninger. FEM har siden 1952 revulutioneret ingeniørmæssige problemer inden for f.eks. faststofmekanik, varmetransmission, strømningslære og elasisticitets- og plasticitets-teori. Fællestrækket mellem alle disse problemer er at de er beskrevet i felter; forskydningsfelter, temperaturfelter, magnetfelter og strømningsfelter. FEM er en metode hvorpå at felterne kan beregnes til deres gradienter. 
+		
+		FEM er ikke praktisk anvendeligt uden en computer til at udføre den store mængde af udregninger der hører til metoden. Af den grund har udviklingen af FEM været knyttet til computerhardware. 
+		
+		\subsubsection{noder og elementer}
+		Inden for FEM eksisterer knudepunkter og element som udgør en gitter- eller ramme konstruktion. Dette er. I en endimensionel ramme konstruktion som set i en større højspændingspylon ville skæringen mellem to bjælker være et knudepunkt. \parencite{FiniteElementmetoden2024}
+		
+		Hver node indeholder grader af frihed, hvilket kan være placering på $x,y,z$ akserne men også nodens rotation $(\theta)$. Graderne af frihed for noderne kaldes på engelsk \emph{Degrees Of Freedom (DOF)}
+		
+
+		
+		\subsubsection{Diskretisering} %Redegør for de forskellige typer noder og elementer.
+			 %Kom ind på betydningen af mesh-kvalitet
+			
+		\subsection{Partiale Differentielle Ligninger i FEM}
+		FEM er essentielt en metode til at tilnærme sig løsningen for partielle differentielle ligninger (PDE), hvilket er differentialligninger med flere u-afhængelige variabler. PDE adskiller sig på den måde fra ordinære differentielle ligninger (ODE) som kun har en u-afhængelig variabel. ODE kan typisk nemt løses manuelt på papir, hvor løsningen af PDE ofte er for komplekst og tidskrævende til manuel udregning. \parencite{teamPartialVsOrdinary2026}
+		
+		\subsection{Den Fundamentale Finite Element Ligning}
+		Der er en ligning der er essentiel for FEM, hvilket er finite element ligningen; Kraftvektoren er lig den globale stivhedsmatrix multipliceret med forskydnings vektoren;
+		$$\{F\}=[K] \cdot \{u\}$$
+				Formelen herover er baseret på hookes lov, som har en lignende formel.		
+		DOF for noderne er opbevaret i vektoren $\{u\}$. For en node kan DOF eksempelvis se sådanne ud i 2 dimensioner, hvis der ikke er nogle randbetingelser.
+		$$\{u\}=\begin{Bmatrix}
+			x_1 		\\
+			y_2			\\
+			\theta_1	\\
+		\end{Bmatrix}
+			$$
+		\parencite{theefficientengineerUnderstandingFiniteElement2021}
+				
+		Dimensionerne af \emph{Stivhedsmatricen ($[K]$)} er bestemt af antallet af noder. F.eks. hvis 1D 4 noder er forbundet i en række af hinanden, ville den globale stivhedsmatrix være $4 \times 4$
+		\parencite{r12engineeringFiniteElementAnalysis2022}
+			
+
+		
+		
+
+		
+
+		
+		\subsection{Randbetingelser}
+			\parencite{WhatAreBoundary}
+		
+		\subsection{Stivhedsmatricer}
+			\subsubsection{Direkte metode}
+			\subsubsection{Princippet af minimering af energi}
+			\subsubsection{Bubnov-Galerkin metoden} %Prioritet
+			
+		
+		
+		
+		\subsection{Elastisk deformation}
+			\subsubsection{Spænding} %Stress
+			\subsubsection{Tøjning} %poisson
+			\subsubsection {Lineær og ikke lineær deformation} 
+			%Kom ind på hvorfor det som regel antages lineær elastisk.
+			
+
+
+		\subsection{Udviklingsmetoden} %TDD, Itterativ og inkrementel 
+		\subsubsection{TDD}
+			TDD er en itterativ udviklingsmodel.
+			\parencite{smalleyWhatTestDrivenDevelopment2025}
+			
+	\section{Udvikling af FEA}
+			
+			
+		\subsection{Planlægningsfase}
+		
+		\subsubsection{Flowchart for et FEA forløb}
+
+			
+			% Source - https://tex.stackexchange.com/q/57746
+			% Posted by student, modified by community. See post 'Timeline' for change history
+			% Retrieved 2026-12-09, License - CC BY-SA 3.0
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[page=1, trim={0cm 10cm 0cm 0cm}, clip, width=\linewidth]{/home/daisy/HTX/SOP/Latex/FEM_forløb.pdf}
+				\caption{Flowchart af en generel FEA}
+				\label{fig:Test}
+			\end{figure}
+			
+			\subsubsection{Beskrivelse af programmet} 
+			Programmet skal kunne modtage en 2D mesh og materiale variabler som Youngs modul og Poissons forhold, og ud fra det kunne beregne stivhedsmatricen (K-matricen) for legemet og derefter visualisere de interne spændinger for hvert element i legemet som et varmespektrum dvs. et spektrum af farver fra blå til rød.
+			
+
+			
+			\subsection{Afgrænsning}
+			Der oprettes et \emph{Minimum Viable Product(MVP)} for at holde projektet overskueligt. MVP 
+			
+			\paragraph{UML diagram}
+
+		\subsection{Implementeringsfase}
+			
+			\paragraph{TDD Test nr. 1}
+			Programmet skal kunne omdanne en liste af noder (Point variabler) til deres DOF 
+			
+		\section{Videoanalyse af materialer}
+		
+	
+	\section{Evaluering}
+		\subsection{Vurdering af simulation}
+		\subsection{Perspektivering ift. anvendelse} 
+		% Husk hvorfor 1d $\wedge$ 2d > 3d
+		\subsection{Uden for elasticitet} 
+			\subsubsection{brud} 
+			\subsubsection{plasticitet} 								
+		\subsection{Alternative elasticitets-modeller}		
+	\section{Konklusion}
+	
+	% ==================================================================
+	% BIBLIOGRAFI OG BILAG (uden nummer, men med i indholdsfortegnelsen)
+	% ==================================================================
+	\newpage
+
+	
+	\printbibliography
+	
+		\section*{KILDELISTE TIL SKRIVNING}
+	
+	\addcontentsline{toc}{section}{Bibliografi}
+	
+	\subsection*{Finite Element Analysis}
+	\begin{itemize}
+		\item Siemens; Finit elementanalyse https://www.siemens.com/da-dk/technology/finite-element-analysis-fea/
+	\end{itemize}
+	
+	\subsection*{Finite Element Method}
+	\begin{itemize}[itemsep=0.3em]
+		\item SimScale; Peter Selmeczy: \emph{What Is FEM? The Finite Element Method and FEA Explained}. \url{https://www.simscale.com/blog/what-is-finite-element-method/}
+		\item YouTube; The Efficient Engineer: \emph{Understanding the Finite Element Method}. \url{https://www.youtube.com/watch?v=GHjopp47vvQ}
+		\item Rapier (open source fysikmotor): \emph{Soft-bodies}. \url{https://rapier.rs/docs/user_guides/python/soft_bodies/}
+	\end{itemize}
+	
+	\subsection*{Masse-fjeder-dæmper-model (kun relevant til diskussion)}
+	\begin{itemize}[itemsep=0.3em]
+		\item University of Washington, Physics 227: \emph{Reading 3b}. \url{https://faculty.washington.edu/seattle/physics227/reading/reading-3b.pdf}
+		\item Robot Squirrel Productions: \emph{Mass, Spring and Damper Dynamics}. \url{https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/}
+	\end{itemize}
+	
+	\subsection*{Fysikken bag FEM}
+	\textbf{Spænding og tøjning}
+	\begin{itemize}[itemsep=0.3em]
+		\item YouTube; The Efficient Engineer: \emph{An Introduction to Stress and Strain}. \url{https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=2}
+		\item Misumi USA: \emph{What's the Difference Between Stress vs. Strain?} \url{https://us.misumi-ec.com/blog/stress-vs-strain/}
+	\end{itemize}
+	
+	\textbf{Spænding i planet}
+	\begin{itemize}[itemsep=0.3em]
+		\item YouTube; The Efficient Engineer: \emph{Understanding Plane Stress}. \url{https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=2}
+		\item Henrik Sönnerlind, COMSOL: \emph{What Is the Difference Between Plane Stress and Plane Strain?} \url{https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain}
+	\end{itemize}
+	
+	\subsection*{Materialedata}
+	\begin{itemize}[itemsep=0.3em]
+		\item Eksperimenter med elastisk materiale: elasticitet, plasticitet og brud.
+		\item MatWeb: database over materialers egenskaber inden for ingeniørvidenskab, herunder Youngs modul. \url{https://www.matweb.com/}
+	\end{itemize}
+	
+	\newpage
+	\section*{Bilag}
+	\addcontentsline{toc}{section}{Bilag}
+	
+	\subsection{Tidsplan for skriveuger}
+
+	\begin{center}
+		\begin{tabular}{| c | c | c |}
+			\hline
+			\multicolumn{3}{|c|}{\textbf{Uge 50}} \\ \hline
+			7/12	& Mandag	& Redegørelse \\ \hline
+			8/12	& Tirsdag 	& Redegørelse / Se på stål \\ \hline
+			9/12	& Onsdag  	& Udviklingsplan \\ \hline
+			10/12	& Torsdag 	& Analyse \\ \hline
+			11/12	& Fredag  	& \\ \hline
+			12/12 	& Lørdag  	& \\ \hline
+			13/12 	& Søndag  	& \\ \hline
+			\multicolumn{3}{|c|}{\textbf{Uge 51}} \\ \hline
+			14/12 	& Mandag  	& \\ \hline
+			15/12 	& Tirsdag 	& \\ \hline
+			16/12 	& Onsdag  	& \\ \hline
+			17/12 	& Torsdag 	& Opgaveaflevering i Netprøver.dk senest kl. 18.00. \\ \hline
+		\end{tabular}
+	\end{center}
+	
+	
+\end{document}

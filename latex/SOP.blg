@@ -1,0 +1,16 @@
+[1] Config.pm:344> INFO - This is Biber 2.24
+[1] Config.pm:347> INFO - Logfile is 'SOP.blg'
+[324] biber:357> INFO - === tor dec 10, 2026, 11:07:13
+[389] Biber.pm:434> INFO - Reading 'SOP.bcf'
+[713] Biber.pm:1017> INFO - Found 7 citekeys in bib section 0
+[780] Biber.pm:4507> INFO - Processing section 0
+[819] Biber.pm:4700> INFO - Looking for bibtex file 'SOP_Lib.bib' for section 0
+[822] bibtex.pm:1752> INFO - LaTeX decoding ...
+[908] bibtex.pm:1558> INFO - Found BibTeX data source 'SOP_Lib.bib'
+[1141] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1142] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1142] Biber.pm:4336> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'da-DK'
+[1184] bbl.pm:707> INFO - Writing 'SOP.bbl' with encoding 'UTF-8'
+[1194] bbl.pm:810> INFO - Output to SOP.bbl
+[1195] Biber.pm:133> WARN - Duplicate entry key: 'selmeczyWhatFEMFinite2026' in file 'SOP_Lib.bib', skipping ...
+[1195] Biber.pm:135> INFO - WARNINGS: 1

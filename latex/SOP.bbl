@@ -1,0 +1,271 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{r12engineeringFiniteElementAnalysis2022}{video}{}{}
+      \name{namea}{1}{}{%
+        {{hash=fd083e3f81b03e7faaabd157b55edfa1}{%
+           family={{R12 Engineering}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{nameabibnamehash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameanamehash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameafullhash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameafullhashraw}{fd083e3f81b03e7faaabd157b55edfa1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Finite Element Analysis R12 Engineering}
+      \field{entrysubtype}{video}
+      \field{nameatype}{collaborator}
+      \field{title}{Finite {{Element Analysis}} - {{Obtain}} the {{Global Stiffness Matrix}} of the {{Assemblage}} by {{Superimposing}}}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=IMRMRBr-saQ
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=IMRMRBr-saQ
+      \endverb
+    \endentry
+    \entry{FiniteElementmetoden2024}{online}{}{}
+      \list{organization}{1}{%
+        {Lex}%
+      }
+      \field{sortinit}{f}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Finite element-metoden er en computerbaseret teknisk beregningsmetode til løsning af partielle differential- og integralligninger.}
+      \field{day}{19}
+      \field{langid}{danish}
+      \field{month}{4}
+      \field{title}{finite element-metoden}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/TIB8X6XR/finite_element-metoden.html
+      \endverb
+      \verb{urlraw}
+      \verb https://lex.dk/finite_element-metoden
+      \endverb
+      \verb{url}
+      \verb https://lex.dk/finite_element-metoden
+      \endverb
+    \endentry
+    \entry{smalleyWhatTestDrivenDevelopment2025}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=41fcd2d631dc713a015209195ae796cc}{%
+           family={Smalley},
+           familyi={S\bibinitperiod},
+           given={Josh\bibnamedelima Schneider},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0,
+           suffix={Ian},
+           suffixi={I\bibinitperiod},
+           suffixun=0}}%
+      }
+      \strng{namehash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{fullhash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{fullhashraw}{41fcd2d631dc713a015209195ae796cc}
+      \strng{bibnamehash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{authorbibnamehash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{authornamehash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{authorfullhash}{41fcd2d631dc713a015209195ae796cc}
+      \strng{authorfullhashraw}{41fcd2d631dc713a015209195ae796cc}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Test-driven development (TDD) is an approach to software development in which software tests are written before their corresponding functions.}
+      \field{day}{3}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{shorttitle}{What Is {{Test-Driven Development}} ({{TDD}})?}
+      \field{title}{What Is {{Test-Driven Development}} ({{TDD}})? | {{IBM}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ibm.com/think/topics/test-driven-development
+      \endverb
+      \verb{url}
+      \verb https://www.ibm.com/think/topics/test-driven-development
+      \endverb
+    \endentry
+    \entry{teamPartialVsOrdinary2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ec8b13f94e74b02285ea98a0c2e48cad}{%
+           family={Team},
+           familyi={T\bibinitperiod},
+           given={Odesolver},
+           giveni={Odes\bibinitperiod\bibinitdelim \bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {ODE Solver}%
+      }
+      \strng{namehash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{fullhash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{fullhashraw}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{bibnamehash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{authorbibnamehash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{authornamehash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{authorfullhash}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \strng{authorfullhashraw}{ec8b13f94e74b02285ea98a0c2e48cad}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Understand the difference between partial and ordinary differential equations: independent variables, solution methods, and applications.}
+      \field{day}{21}
+      \field{hour}{20}
+      \field{langid}{american}
+      \field{minute}{58}
+      \field{month}{8}
+      \field{second}{21}
+      \field{timezone}{Z}
+      \field{title}{Partial vs {{Ordinary Differential Equations Explained}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/MFYQMV37/partial-vs-ordinary-differential-equations.html
+      \endverb
+      \verb{urlraw}
+      \verb https://odesolver.com/blog/differential-equations/partial-vs-ordinary-differential-equations/
+      \endverb
+      \verb{url}
+      \verb https://odesolver.com/blog/differential-equations/partial-vs-ordinary-differential-equations/
+      \endverb
+    \endentry
+    \entry{theefficientengineerUnderstandingFiniteElement2021}{video}{}{}
+      \name{namea}{1}{}{%
+        {{hash=ca619297d3a0d5f9d330d2a0db67db3d}{%
+           family={{The Efficient Engineer}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{nameabibnamehash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameanamehash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameafullhash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameafullhashraw}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{abstract}{2,4~mio. visninger 5 år siden Strength of Materials 2.406.685 visninger • 27. apr. 2021 • Strength of Materials The bundle with CuriosityStream is no longer available - sign up directly for Nebula with this link to get the 40\% discount! https://go.nebula.tv/theefficientengi... ~…mere mere Oversigt The Efficient Engineer explains how this numerical technique divides complex structures into smaller, manageable elements to calculate stresses, strains, and displacements. The process involves discretization, assembling stiffness matrices, and applying boundary conditions to predict how a component will behave under load. AI-genereret videooversigt AI kan begå fejl, så sørg for at dobbelttjekke dens svar. Oversigt The Efficient Engineer explains how this numerical technique divides complex structures into smaller, manageable elements to calculate stresses, strains, and displacements. The process involves discretization, assembling stiffness matrices, and applying boundary conditions to predict how a component will behave under load. Sådan blev det lavetAutomatisk eftersynkroniseretLydspor for nogle sprog blev genereret automatisk. Få flere oplysninger Kapitler Se alle Intro Intro 0.00 Intro 0.00 Static Stress Analysis Static Stress Analysis 1.35 Static Stress Analysis 1.35 Element Shapes Element Shapes 2.50 Element Shapes 2.50 Degree of Freedom Degree of Freedom 4.22 Degree of Freedom 4.22 Stiffness Matrix Stiffness Matrix 5.32 Stiffness Matrix 5.32 Global Stiffness Matrix Global Stiffness Matrix 7.18 Global Stiffness Matrix 7.18 Element Stiffness Matrix Element Stiffness Matrix 11.22 Element Stiffness Matrix 11.22 Weak Form Methods Weak Form Methods 11.38 Weak Form Methods 11.38 Se dette kursus 12 lektioner Strength of Materials The Efficient Engineer Status for kursus2 af 12 lektioner gennemført Transskription Følg med ved hjælp af transskriptionen. Vis transskription The Efficient Engineer 1,52~mio. abonnenter VideoerOmSupport the Channel VideooplysningerDato27. apr. 2021Visninger2.406.685Likes60.001 Vis mindre}
+      \field{day}{27}
+      \field{entrysubtype}{video}
+      \field{month}{4}
+      \field{nameatype}{collaborator}
+      \field{title}{Understanding the {{Finite Element Method}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=GHjopp47vvQ
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=GHjopp47vvQ
+      \endverb
+    \endentry
+    \entry{WhatAreBoundary}{online}{}{}
+      \list{organization}{1}{%
+        {SimScale}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Boundary conditions are constraints necessary for the solution of a boundary value problem. It is opposed to the initial value problem.}
+      \field{langid}{american}
+      \field{shorttitle}{What {{Are Boundary Conditions}}?}
+      \field{title}{What {{Are Boundary Conditions}}? {{Numerics Background}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/NGVVGZY5/what-are-boundary-conditions.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.simscale.com/docs/simwiki/numerics-background/what-are-boundary-conditions/
+      \endverb
+      \verb{url}
+      \verb https://www.simscale.com/docs/simwiki/numerics-background/what-are-boundary-conditions/
+      \endverb
+    \endentry
+    \entry{WhatFEAFinite}{online}{}{}
+      \list{organization}{1}{%
+        {SimScale}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Finite Element Analysis simulates the physical phenomena using mathematical numerical techniques by discretizing them into small elements.}
+      \field{langid}{american}
+      \field{shorttitle}{What {{Is FEA}} | {{Finite Element Analysis}}?}
+      \field{title}{What {{Is FEA}} | {{Finite Element Analysis}}? {{Documentation}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/BABEI4LA/what-is-fea-finite-element-analysis.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-fea-finite-element-analysis/
+      \endverb
+      \verb{url}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-fea-finite-element-analysis/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
