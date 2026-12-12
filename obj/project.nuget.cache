@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "zwIQc76+/EY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Bruger\\source\\repos\\SOP-FEA\\SOP-FEA.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Bruger\\.nuget\\packages\\mathnet.numerics\\5.0.0\\mathnet.numerics.5.0.0.nupkg.sha512",
+    "C:\\Users\\Bruger\\.nuget\\packages\\mathnet.numerics.data.text\\5.0.0\\mathnet.numerics.data.text.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
