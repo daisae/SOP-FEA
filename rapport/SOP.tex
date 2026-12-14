@@ -8,7 +8,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[danish]{babel}
-\usepackage{mathpazo}               % serif (Palatino), brødtekst og titelblad
+\usepackage{mathpazo}% serif (Palatino), brødtekst og titelblad
+\usepackage{inconsolata} %Nice elegant monospace font.
 \usepackage[scaled=0.92]{helvet}    % sans-serif, kun forsiden
 \usepackage{microtype}              % bedre ordafstand og bogstavafstand
 \usepackage[a4paper,margin=2.4cm]{geometry}
@@ -25,6 +26,10 @@
 % Til at importere opgaveformuleringen.
 \usepackage{pdfpages}
 \usepackage{float}
+
+%Til at vise kode med highlights
+\usepackage{minted}
+
 
 %Better bibLaTex library
 \usepackage[backend=biber, style=ext-authoryear]{biblatex}
@@ -167,7 +172,7 @@
 	\end{minipage}
 	\newpage
 	
-	\includepdf[pages=-]{/home/daisy/HTX/SOP/Latex/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf}
+	\includepdf[pages=-]{/home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf}
 	
 	\newpage
 	
@@ -277,13 +282,21 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 			\subsubsection {Lineær og ikke lineær deformation} 
 			%Kom ind på hvorfor det som regel antages lineær elastisk.
 			
+			
 
-
-		\subsection{Udviklingsmetoden} %TDD, Itterativ og inkrementel 
+		\subsection{Udvikling} %TDD, Itterativ og inkrementel 
 		\subsubsection{TDD}
 			TDD er en itterativ udviklingsmodel.
 			\parencite{smalleyWhatTestDrivenDevelopment2025}
-			
+		
+		\subsubsection{C\#}
+		
+		\subsubsection{Windows Forms}
+		
+		\subsubsection{MathNet}
+		
+		
+		
 	\section{Udvikling af FEA}
 			
 			
@@ -298,7 +311,7 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 			
 			\begin{figure}[H]
 				\centering
-				\includegraphics[page=1, trim={0cm 10cm 0cm 0cm}, clip, width=\linewidth]{/home/daisy/HTX/SOP/Latex/FEM_forløb.pdf}
+				\includegraphics[page=1, trim={0cm 10cm 0cm 0cm}, clip, width=\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/FEM_forløb.pdf}
 				\caption{Flowchart af en generel FEA}
 				\label{fig:Test}
 			\end{figure}
@@ -306,17 +319,33 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 			\subsubsection{Beskrivelse af programmet} 
 			Programmet skal kunne modtage en 2D mesh og materiale variabler som Youngs modul og Poissons forhold, og ud fra det kunne beregne stivhedsmatricen (K-matricen) for legemet og derefter visualisere de interne spændinger for hvert element i legemet som et varmespektrum dvs. et spektrum af farver fra blå til rød.
 			
+			\subsubsection{Programmeringssprog}
+				Programmeringssproget \emph{C\#} vælges til at udvikle hele FEA programmet. Dette gøres da mange elementer nemt kan håndteres via objekter, og da C\# er et objekt orienteret programmeringssprog (OOP) betyder det at det er nemt at håndtere objekter i sproget. Ud over det vil programmet i et 'highlevel' programmeringssprog som C\# kunne udvikles hurtigt og intuitivt med fokus på forholdet mellem FEA programmet og teorien inden for fysikken. Når C\# bruges i en 'Windows forms application' som indeholder et indbygget bibliotek for for kontroller kaldet Controls f.eks. som But
+				Disse faktorer gør C\# til et velegnet sprog til formålet.
 
-			
 			\subsection{Afgrænsning}
 			Der oprettes et \emph{Minimum Viable Product(MVP)} for at holde projektet overskueligt. MVP 
 			
 			\paragraph{UML diagram}
 
 		\subsection{Implementeringsfase}
+			\paragraph{Opsætning} Programmet opsættes fra start med en multiline label som output, og en knap. Til at fuldføre test indsættes numeriske værdier direkte i koden.
+
+			En horisontal stang vælges som emnet af første test, da dette er en af de simpleste elementer. Da stangen er horisontal er der ikke nogen DOF over y-aksen, hvilket betyder at elementet ikke kan rotere. Dette betyder at $\sin{\theta}$ og $\cos{\theta}$ ikke indgår i formelen, da en rotation af elementet ikke er en mulighed.
+			\paragraph{Formel for stivhedskonstant i et stangelement:} 
+			$$k=\frac{EA}{L}$$ Her er $E$ Youngs modulus for materialet, A elementets tværsnitsareal og L elementets længde.
 			
-			\paragraph{TDD Test nr. 1}
-			Programmet skal kunne omdanne en liste af noder (Point variabler) til deres DOF 
+			\subsubsection{Test nr. 1}
+			\paragraph{Test}
+			Programmet skal kunne omdanne en et udelukkende horisontalt stang-element til dets stivhedsmatrix, $K_e$. 
+			Floatingpoint variabler skal anvende standard-float typen; double da en høj præcision ønskes. Elementet skal ikke kunne dividere et $AE$ med en længde på $0$, og videreføre et resultat indeholdende den maksimale værdi for en double; \emph{double MaxValue} lig ca. $1.8 \cdot 10^{308}$ (vises som $\infty$ i stringoutputs). 
+			
+			\paragraph{Implementering}
+			To record-type klasser oprettes; 'Node' for noder indeholdende deres ID (int id) og DOF over x-aksen (int x) og 'Element' for elementer indeholdende deres ID (int id) og noder (Node n1, Node n2), tværsnitsareal (double A) og Youngs modulus (double E). 
+			
+			
+			$k$ multipliceres ind i matricen for en horisontal stang hvilket er lig den elementvise stivhedsmatrix; $K_e$. 
+			
 			
 		\section{Videoanalyse af materialer}
 		
@@ -390,20 +419,23 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 		\begin{tabular}{| c | c | c |}
 			\hline
 			\multicolumn{3}{|c|}{\textbf{Uge 50}} \\ \hline
-			7/12	& Mandag	& Redegørelse \\ \hline
-			8/12	& Tirsdag 	& Redegørelse / Se på stål \\ \hline
+			7/12	& Mandag	& Redegørelse grundlæggende \\ \hline
+			8/12	& Tirsdag 	& Redegørelse grundlæggende \\ \hline
 			9/12	& Onsdag  	& Udviklingsplan \\ \hline
-			10/12	& Torsdag 	& Analyse \\ \hline
-			11/12	& Fredag  	& \\ \hline
-			12/12 	& Lørdag  	& \\ \hline
-			13/12 	& Søndag  	& \\ \hline
+			10/12	& Torsdag 	& Redegørelse grundlæggende \\ \hline
+			11/12	& Fredag  	& Redegørelse grundlæggende \\ \hline
+			12/12 	& Lørdag  	& Udvikling  \\ \hline
+			13/12 	& Søndag  	& udvikling / redegørelse\\ \hline
 			\multicolumn{3}{|c|}{\textbf{Uge 51}} \\ \hline
-			14/12 	& Mandag  	& \\ \hline
-			15/12 	& Tirsdag 	& \\ \hline
-			16/12 	& Onsdag  	& \\ \hline
-			17/12 	& Torsdag 	& Opgaveaflevering i Netprøver.dk senest kl. 18.00. \\ \hline
+			14/12 	& Mandag  	& udvikling / redegørelse \\ \hline
+			15/12 	& Tirsdag 	& udvikling / fysisk eksperiment\\ \hline
+			16/12 	& Onsdag  	& diskussion \\ \hline 
+			17/12 	& Torsdag 	& rettelse Opgaveaflevering i Netprøver.dk senest kl. 18.00. \\ \hline
 		\end{tabular}
 	\end{center}
+	
+	\subsection{Programkode for FEA i Form1.cs}
+	\inputminted[linenos,frame=leftline, fontsize=\normalsize, breaklines]{csharp}{/home/daisy/HTX/SOP/projekt/program/form1.cs}
 	
 	
 \end{document}
