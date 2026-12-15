@@ -181,6 +181,7 @@
 	% ==================================================================
 	\pagenumbering{arabic}
 	\tableofcontents
+	\thispagestyle{empty}
 	\newpage
 	
 	% ==================================================================
@@ -211,7 +212,7 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 		
 
 	
-
+	\part{Teorien bag FEA}
 	\section{Finite Elementanalyse} 
 	%Overfladisk forklaring
 	Finite Element-analyse (FEA) er et begreb der beskriver simulationen af hvilket som helst fysisk fænomen. FEA er typisk brugt af ingeniører til at analysere et komponent eller system.Simuleringen via FEA anvendes i designfasen af et projekt for at formindske mængden af fysiske prototyper hvilket gør designfasen hurtigere og billigere. 
@@ -296,7 +297,7 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 		\subsubsection{MathNet}
 		
 		
-		
+	\part{Udvikling og validering af FEA programmet}
 	\section{Udvikling af FEA}
 			
 			
@@ -329,28 +330,105 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 			\paragraph{UML diagram}
 
 		\subsection{Implementeringsfase}
-			\paragraph{Opsætning} Programmet opsættes fra start med en multiline label som output, og en knap. Til at fuldføre test indsættes numeriske værdier direkte i koden.
+			Der arbejdes her med TDD men, 'refactoring' fasen undlades medmindre at en stor ændring laves ift. f.eks. omrokering  af klasser eller lign.
+		
+			\paragraph{Opsætning} Programmet opsættes fra start med en  label som output, og en knap. Til at fuldføre test indsættes numeriske værdier direkte i koden. Her vælges matrialet rustfrit stål AISI 302, da det er et alment materiale der er relevant for projektet, da eksperimentet også udføres med rustfrit stål. Ud over det havde materialet en værdi for både Youngs modulus, brudstyrken og flydespændingen, hvilket er brugbart da det ønskes at programmet informerer brugeren om en overstigning af brudstyrken og flydespændingen, da dette ville betyde at emnet ikke overholder lineær elasticitet mere. Her er Youngs modulus $E=180GPa$, brudstyrken $\sigma_u=860MPa$ og flydespændingen $\sigma_y=502MPa$. Dataen blev hentet fra en webside kaldet 'The Engineering ToolBox', som er en database beregnet til bl.a. at give ressourcer til design og tekniske applikationer. \parencite{YoungsModulusElasticity} 
 
 			En horisontal stang vælges som emnet af første test, da dette er en af de simpleste elementer. Da stangen er horisontal er der ikke nogen DOF over y-aksen, hvilket betyder at elementet ikke kan rotere. Dette betyder at $\sin{\theta}$ og $\cos{\theta}$ ikke indgår i formelen, da en rotation af elementet ikke er en mulighed.
 			\paragraph{Formel for stivhedskonstant i et stangelement:} 
 			$$k=\frac{EA}{L}$$ Her er $E$ Youngs modulus for materialet, A elementets tværsnitsareal og L elementets længde.
 			
 			\subsubsection{Test nr. 1}
-			\paragraph{Test}
+			\paragraph{Red}
 			Programmet skal kunne omdanne en et udelukkende horisontalt stang-element til dets stivhedsmatrix, $K_e$. 
-			Floatingpoint variabler skal anvende standard-float typen; double da en høj præcision ønskes. Elementet skal ikke kunne dividere et $AE$ med en længde på $0$, og videreføre et resultat indeholdende den maksimale værdi for en double; \emph{double MaxValue} lig ca. $1.8 \cdot 10^{308}$ (vises som $\infty$ i stringoutputs). 
+			Floatingpoint variabler skal anvende standard-float typen; double da en høj præcision ønskes. 
+						
+			Siden der ikke er andet kode i Form1.cs end skabelonen og forms classerne kan testen ikke udføres.
 			
-			\paragraph{Implementering}
-			To record-type klasser oprettes; 'Node' for noder indeholdende deres ID (int id) og DOF over x-aksen (int x) og 'Element' for elementer indeholdende deres ID (int id) og noder (Node n1, Node n2), tværsnitsareal (double A) og Youngs modulus (double E). 
+			\paragraph{Green}
+			To record-type klasser oprettes; 'Node' for noder indeholdende deres ID (int id) og DOF over x-aksen (int x) og 'Element' for elementer indeholdende deres ID (int id) og noder (Node n1, Node n2), tværsnitsareal (double A) og Youngs modulus (double E).$k$ multipliceres ind i matricen for en horisontal stang hvilket er lig den elementvise stivhedsmatrix; $K_e$. 
 			
+			En midlertidig knap funktion til at udføre testen oprettes. Knappen oprette 2 noder og et element. Den indsætter E af det valgte rustfrie stål i et element samt elementets tværsnitsareal.
 			
-			$k$ multipliceres ind i matricen for en horisontal stang hvilket er lig den elementvise stivhedsmatrix; $K_e$. 
-			
-			
-		\section{Videoanalyse af materialer}
-		
+			\begin{minted}[linenos, frame=none, fontsize=\normalsize, breaklines]{csharp}
+btn.Click += (s, e) =>
+{
+	// Materialet er Rustfrit stål AISI 302.  Kilde: Engineeringtoolbox
+	double E = 180e9; // GPa -> Pa siden der regnes udelukkende i SI enheder.
+	double A = 0.01; // 0.1m^2 tværsnitsareal. 10x10cm stang.
 	
-	\section{Evaluering}
+	Node n1 = new Node(1, 0);
+	Node n2 = new Node(2, 1);
+	
+	Element e1 = new Element(1, n1.x, n2.x, E, A);
+	Matrix<double> ke = StangBeregn.Ke(n1, n2, e1);
+	label1.Text = ke.ToString();
+};
+			\end{minted}
+			
+			\paragraph{Validering} 
+			Implementeringen af løsningen for testen valideres ved at tjekke outputtet af den oprettede metode. Her observeres det om matricen vist i labellen (lbl) er korrekt ift. teorien. Her burde matricen være lig med;
+			$$K_e=\frac{EA}{L} \begin{bmatrix}
+				1 & -1 \\
+				-1 & 1 \\
+			\end{bmatrix}$$
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[width=0.5\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png}
+				\caption{Screenshot af valideringen af test 1}
+				\label{fig:Validation}
+			\end{figure}
+			På figuren herover vises matricen $K_e$ som stemmer overens med det forventede resultat som set på ligningerne herunder.
+			$$K_e=\frac{180GPa \cdot 0.01m^2}{1m} \begin{bmatrix}
+				1 & -1 \\
+				-1 & 1 \\
+			\end{bmatrix}$$ 
+						$$K_e=\begin{bmatrix}
+				1.8 \cdot 10^{9} & -1.8 \cdot 10^{9} \\
+				-1.8 \cdot 10^{9} & 1.8 \cdot 10^{9} \\
+			\end{bmatrix}$$ 
+		
+			
+		\subsubsection{Test nr. 2}
+		\paragraph{Red}
+		Elementet skal ikke kunne dividere et $AE$ med en længde på $0$, og videreføre et resultat indeholdende den maksimale værdi for en double; \emph{double MaxValue} lig ca. $1.8 \cdot 10^{308}$
+		
+		Programmet kan som det er nu have et element med en længde på 0 og sende en double med 'double MaxValue' videre. (vises som $\infty$ i stringoutputs). 		
+		\paragraph{Green}	
+		Problemet løses ved brug af koden herunder der smider en ArgumentExeption, som forklarer hvilket element har en længde på 0 samt, ender programmet.
+		
+		\begin{minted}[linenos, frame=none, fontsize=\normalsize, breaklines]{csharp}
+		 //Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.
+
+		if (l <= 0)
+		{
+			string err = $"Element {element.id} har en længde på 0";
+			MessageBox.Show(err);
+			throw new ArgumentException(err);
+		}
+		\end{minted}
+		
+		\paragraph{Validering}
+		Ved opretningen af et element med en længde af 0 stoppes programmet efter at brugeren klikker ok på en messagebox der informerer brugeren om hvilket element har slået fejl. Dette gør det muligt for brugeren at rette fejlen senere uden at skulle kigge hvert element igennem. 
+		
+		\subsubsection{Test nr. 3}
+		\paragraph{Red}
+		\paragraph{Green}		
+		\paragraph{Validering}
+		
+				
+		\subsubsection{Test nr. 4}
+		\subsubsection{Test nr. 5}
+		\subsubsection{Test nr. 6}
+		
+		
+		
+		\section{Videoanalyse af materialer}
+
+	
+	\part{Diskussion}
+		\section{Evaluering}
 		\subsection{Vurdering af simulation}
 		\subsection{Perspektivering ift. anvendelse} 
 		% Husk hvorfor 1d $\wedge$ 2d > 3d
@@ -368,7 +446,12 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 	
 	\printbibliography
 	
-		\section*{KILDELISTE TIL SKRIVNING}
+
+	\newpage
+	\part{Bilag}
+	\addcontentsline{toc}{section}{Bilag}
+	
+			\section*{KILDELISTE TIL SKRIVNING}
 	
 	\addcontentsline{toc}{section}{Bibliografi}
 	
@@ -409,9 +492,6 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 		\item MatWeb: database over materialers egenskaber inden for ingeniørvidenskab, herunder Youngs modul. \url{https://www.matweb.com/}
 	\end{itemize}
 	
-	\newpage
-	\section*{Bilag}
-	\addcontentsline{toc}{section}{Bilag}
 	
 	\subsection{Tidsplan for skriveuger}
 
@@ -435,7 +515,7 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 	\end{center}
 	
 	\subsection{Programkode for FEA i Form1.cs}
-	\inputminted[linenos,frame=leftline, fontsize=\normalsize, breaklines]{csharp}{/home/daisy/HTX/SOP/projekt/program/form1.cs}
+	\inputminted[linenos,frame=none, fontsize=\normalsize, breaklines]{csharp}{/home/daisy/HTX/SOP/projekt/program/form1.cs}
 	
 	
 \end{document}
