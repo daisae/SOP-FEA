@@ -28,12 +28,57 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            btn = new Button();
+            dgv = new DataGridView();
+            label1 = new Label();
+            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
+            SuspendLayout();
+            // 
+            // btn
+            // 
+            btn.Location = new Point(12, 12);
+            btn.Name = "btn";
+            btn.Size = new Size(157, 23);
+            btn.TabIndex = 0;
+            btn.Text = "Indsæt stang element";
+            btn.UseVisualStyleBackColor = true;
+            // 
+            // dgv
+            // 
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv.Location = new Point(526, 12);
+            dgv.Name = "dgv";
+            dgv.Size = new Size(406, 397);
+            dgv.TabIndex = 1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(12, 38);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 2;
+            label1.Text = "label1";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(944, 501);
+            Controls.Add(label1);
+            Controls.Add(dgv);
+            Controls.Add(btn);
+            Name = "Form1";
+            Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Button btn;
+        private DataGridView dgv;
+        private Label label1;
     }
 }
