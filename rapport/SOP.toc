@@ -1,0 +1,77 @@
+\babel@toc {danish}{}\relax 
+\contentsline {section}{\numberline {1}Indledning}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problemstilling}{4}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Problemformulering}{4}{section.2}%
+\contentsline {part}{I\hspace {1em}Teorien bag FEA}{4}{part.1}%
+\contentsline {section}{\numberline {3}Finite Elementanalyse}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Anvendelse af FEA}{5}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Pre-processing}{5}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Post-processing}{5}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}FEM}{5}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}noder og elementer}{5}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Diskretisering}{6}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}Partiale Differentielle Ligninger i FEM}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Den Fundamentale Finite Element Ligning}{6}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Randbetingelser}{6}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Stivhedsmatricer}{7}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Direkte metode}{7}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}Princippet af minimering af energi}{7}{subsubsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.3}Bubnov-Galerkin metoden}{7}{subsubsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.7}Elastisk deformation}{7}{subsection.3.7}%
+\contentsline {subsubsection}{\numberline {3.7.1}Spænding}{7}{subsubsection.3.7.1}%
+\contentsline {subsubsection}{\numberline {3.7.2}Tøjning}{7}{subsubsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.3}Lineær og ikke lineær deformation}{7}{subsubsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.8}Udvikling}{7}{subsection.3.8}%
+\contentsline {subsubsection}{\numberline {3.8.1}TDD}{7}{subsubsection.3.8.1}%
+\contentsline {subsubsection}{\numberline {3.8.2}C\#}{7}{subsubsection.3.8.2}%
+\contentsline {subsubsection}{\numberline {3.8.3}Windows Forms}{7}{subsubsection.3.8.3}%
+\contentsline {subsubsection}{\numberline {3.8.4}MathNet}{7}{subsubsection.3.8.4}%
+\contentsline {part}{II\hspace {1em}Udvikling og validering af FEA programmet}{7}{part.2}%
+\contentsline {section}{\numberline {4}Udvikling af FEA}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Planlægningsfase}{7}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Beskrivelse af programmet}{7}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Programmeringssprog}{8}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Afgrænsning}{8}{subsection.4.2}%
+\contentsline {paragraph}{UML diagram}{8}{paragraph*.1}%
+\contentsline {subsection}{\numberline {4.3}Implementeringsfase}{8}{subsection.4.3}%
+\contentsline {paragraph}{Opsætning}{8}{paragraph*.2}%
+\contentsline {paragraph}{Formel for stivhedskonstant i et stangelement:}{8}{paragraph*.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Test nr. 1}{9}{subsubsection.4.3.1}%
+\contentsline {paragraph}{Red}{9}{paragraph*.4}%
+\contentsline {paragraph}{Green}{9}{paragraph*.5}%
+\contentsline {paragraph}{Validering}{9}{paragraph*.6}%
+\contentsline {subsubsection}{\numberline {4.3.2}Test nr. 2}{10}{subsubsection.4.3.2}%
+\contentsline {paragraph}{Red}{10}{paragraph*.7}%
+\contentsline {paragraph}{Green}{10}{paragraph*.8}%
+\contentsline {paragraph}{Validering}{10}{paragraph*.9}%
+\contentsline {subsubsection}{\numberline {4.3.3}Test nr. 3}{10}{subsubsection.4.3.3}%
+\contentsline {paragraph}{Red}{10}{paragraph*.10}%
+\contentsline {paragraph}{Green}{10}{paragraph*.11}%
+\contentsline {paragraph}{Validering}{10}{paragraph*.12}%
+\contentsline {subsubsection}{\numberline {4.3.4}Test nr. 4}{10}{subsubsection.4.3.4}%
+\contentsline {paragraph}{Red}{10}{paragraph*.13}%
+\contentsline {paragraph}{Green}{11}{paragraph*.14}%
+\contentsline {paragraph}{Validering}{11}{paragraph*.15}%
+\contentsline {subsubsection}{\numberline {4.3.5}Test nr. 5}{11}{subsubsection.4.3.5}%
+\contentsline {paragraph}{Red}{11}{paragraph*.16}%
+\contentsline {paragraph}{Green}{11}{paragraph*.17}%
+\contentsline {paragraph}{Validering}{11}{paragraph*.18}%
+\contentsline {subsubsection}{\numberline {4.3.6}Test nr. 6}{11}{subsubsection.4.3.6}%
+\contentsline {paragraph}{Red}{11}{paragraph*.19}%
+\contentsline {paragraph}{Green}{11}{paragraph*.20}%
+\contentsline {paragraph}{Validering}{11}{paragraph*.21}%
+\contentsline {section}{\numberline {5}Videoanalyse af materialer}{12}{section.5}%
+\contentsline {part}{III\hspace {1em}Diskussion}{12}{part.3}%
+\contentsline {section}{\numberline {6}Evaluering}{12}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Vurdering af simulation}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Perspektivering ift. anvendelse}{12}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Uden for elasticitet}{12}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}brud}{12}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}plasticitet}{12}{subsubsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.4}Alternative elasticitets-modeller}{12}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Konklusion}{12}{section.7}%
+\contentsline {part}{IV\hspace {1em}Bilag}{14}{part.4}%
+\contentsline {section}{Bilag}{14}{section*.22}%
+\contentsline {section}{Bibliografi}{14}{section*.22}%
+\contentsline {subsection}{\numberline {7.1}Tidsplan for skriveuger}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Programkode for FEA i Form1.cs}{15}{subsection.7.2}%

@@ -29,7 +29,8 @@
 
 %Til at vise kode med highlights
 \usepackage{minted}
-
+\setminted{frame=single,fontsize=\small,breaklines,tabsize=4}
+\usepackage{verbatim}
 
 %Better bibLaTex library
 \usepackage[backend=biber, style=ext-authoryear]{biblatex}
@@ -84,7 +85,7 @@
 	\thispagestyle{empty}
 	
 	{\sffamily\setstretch{1}
-
+		
 		\noindent\includegraphics[width=\textwidth]{Pasted_image_20261111100855.png}
 		
 		\vspace{1.2em}
@@ -153,8 +154,8 @@
 		\begin{spacing}{1.1}
 			% TODO: Opdater resumeet resultater
 			\small\hyphenpenalty=50\relax
- Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-
+			Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+			
 		\end{spacing}
 		
 		\vfill
@@ -168,7 +169,7 @@
 			Daniel Nimit Kronborg Pedersen\\
 			\smalllabel{Elev}
 		\end{minipage}
-			
+		
 	\end{minipage}
 	\newpage
 	
@@ -188,11 +189,11 @@
 	% INDHOLD
 	% ==================================================================
 	\section{Indledning}
-
+	
 	\subsection{Problemstilling}
 	Alle faste legemer deformerer, når de udsættes for belastning. Hvordan og hvor meget afhænger af legemets geometri, af hvordan kraften påføres, og af materialets egenskaber. Sammenhængen mellem spænding (kraft pr.\ areal) og tøjning (relativ længdeændring) beskrives af materialeparametrene: Youngs modul, der angiver materialets stivhed, og Poissons forhold, der angiver, hvor meget materialet trækker sig sammen på tværs, når det strækkes. Finite Element Metoden (FEM) deler et legeme op i mange små elementer og beregner deformationen ud fra disse parametre, så metoden kan beskrive både bløde og hårde materialers deformation. I ingeniørfag anvendes den som Finite Element Analysis (FEA) til at analysere belastning og deformation i f.eks.\ broer, altaner og bilrammer.
-
-En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor bruges materialeegenskaber fra empiriske kilder, og simulationen valideres mod forsøg. Afvigelserne analyseres og evalueres kritisk.
+	
+	En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor bruges materialeegenskaber fra empiriske kilder, og simulationen valideres mod forsøg. Afvigelserne analyseres og evalueres kritisk.
 	
 	\section{Problemformulering}
 	Hvordan kan deformerbare legemer i forskellige materialer modelleres, simuleres og analyseres med FEM i to dimensioner, og kan en simulation implementeres med materialeegenskaber fra empiriske kilder med hensigt på at genskabe resultater fra egne fysiske forsøg?
@@ -209,8 +210,8 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 		%Diskussion
 		\item Hvorfor er Hookes lov og masse-fjeder-dæmper-systemer utilstrækkelige til store deformationer, og hvordan beskriver hyperelastiske modeller som neo-Hooke og FEM i en højere grad deformation fysisk korrekt?
 	\end{itemize}
-		
-
+	
+	
 	
 	\part{Teorien bag FEA}
 	\section{Finite Elementanalyse} 
@@ -220,238 +221,237 @@ En simulation er kun brugbar, hvis den kan genskabe virkelighedens fysik. Derfor
 	FEM er den matematiske metode bag FEA. Begreberne FEM og FEA bruges ofte udskifteligt, men FEA er blot et begreb for anvendelsen af FEM. \parencite{WhatFEAFinite}
 	
 	\subsection{Anvendelse af FEA}
-		\subsubsection{Pre-processing} %CAD importeres boundary conditions om fixtures og loads påsættes.
-		\subsubsection{Post-processing} %Grafik
-		
-		%Metatekst til FEM
-		\subsection{FEM} 
-		%Overfladiskforklaring
-		Finite element-metoden (FEM) er en numerisk metode der anvendes til at løse partielle differential og integralberegninger. FEM har siden 1952 revulutioneret ingeniørmæssige problemer inden for f.eks. faststofmekanik, varmetransmission, strømningslære og elasisticitets- og plasticitets-teori. Fællestrækket mellem alle disse problemer er at de er beskrevet i felter; forskydningsfelter, temperaturfelter, magnetfelter og strømningsfelter. FEM er en metode hvorpå at felterne kan beregnes til deres gradienter. 
-		
-		FEM er ikke praktisk anvendeligt uden en computer til at udføre den store mængde af udregninger der hører til metoden. Af den grund har udviklingen af FEM været knyttet til computerhardware. 
-		
-		\subsubsection{noder og elementer}
-		Inden for FEM eksisterer knudepunkter og element som udgør en gitter- eller ramme konstruktion. Dette er. I en endimensionel ramme konstruktion som set i en større højspændingspylon ville skæringen mellem to bjælker være et knudepunkt. \parencite{FiniteElementmetoden2024}
-		
-		Hver node indeholder grader af frihed, hvilket kan være placering på $x,y,z$ akserne men også nodens rotation $(\theta)$. Graderne af frihed for noderne kaldes på engelsk \emph{Degrees Of Freedom (DOF)}
-		
-
-		
-		\subsubsection{Diskretisering} %Redegør for de forskellige typer noder og elementer.
-			 %Kom ind på betydningen af mesh-kvalitet
-			
-		\subsection{Partiale Differentielle Ligninger i FEM}
-		FEM er essentielt en metode til at tilnærme sig løsningen for partielle differentielle ligninger (PDE), hvilket er differentialligninger med flere u-afhængelige variabler. PDE adskiller sig på den måde fra ordinære differentielle ligninger (ODE) som kun har en u-afhængelig variabel. ODE kan typisk nemt løses manuelt på papir, hvor løsningen af PDE ofte er for komplekst og tidskrævende til manuel udregning. \parencite{teamPartialVsOrdinary2026}
-		
-		\subsection{Den Fundamentale Finite Element Ligning}
-		Der er en ligning der er essentiel for FEM, hvilket er finite element ligningen; Kraftvektoren er lig den globale stivhedsmatrix multipliceret med forskydnings vektoren;
-		$$\{F\}=[K] \cdot \{u\}$$
-				Formelen herover er baseret på hookes lov, som har en lignende formel.		
-		DOF for noderne er opbevaret i vektoren $\{u\}$. For en node kan DOF eksempelvis se sådanne ud i 2 dimensioner, hvis der ikke er nogle randbetingelser.
-		$$\{u\}=\begin{Bmatrix}
-			x_1 		\\
-			y_2			\\
-			\theta_1	\\
-		\end{Bmatrix}
-			$$
-		\parencite{theefficientengineerUnderstandingFiniteElement2021}
-				
-		Dimensionerne af \emph{Stivhedsmatricen ($[K]$)} er bestemt af antallet af noder. F.eks. hvis 1D 4 noder er forbundet i en række af hinanden, ville den globale stivhedsmatrix være $4 \times 4$
-		\parencite{r12engineeringFiniteElementAnalysis2022}
-			
-
-		
-		
-
-		
-
-		
-		\subsection{Randbetingelser}
-			\parencite{WhatAreBoundary}
-		
-		\subsection{Stivhedsmatricer}
-			\subsubsection{Direkte metode}
-			\subsubsection{Princippet af minimering af energi}
-			\subsubsection{Bubnov-Galerkin metoden} %Prioritet
-			
-		
-		
-		
-		\subsection{Elastisk deformation}
-			\subsubsection{Spænding} %Stress
-			\subsubsection{Tøjning} %poisson
-			\subsubsection {Lineær og ikke lineær deformation} 
-			%Kom ind på hvorfor det som regel antages lineær elastisk.
-			
-			
-
-		\subsection{Udvikling} %TDD, Itterativ og inkrementel 
-		\subsubsection{TDD}
-			TDD er en itterativ udviklingsmodel.
-			\parencite{smalleyWhatTestDrivenDevelopment2025}
-		
-		\subsubsection{C\#}
-		
-		\subsubsection{Windows Forms}
-		
-		\subsubsection{MathNet}
-		
-		
+	\subsubsection{Pre-processing} %CAD importeres boundary conditions om fixtures og loads påsættes.
+	\subsubsection{Post-processing} %Grafik
+	
+	%Metatekst til FEM
+	\subsection{FEM} 
+	%Overfladiskforklaring
+	Finite element-metoden (FEM) er en numerisk metode der anvendes til at løse partielle differential og integralberegninger. FEM har siden 1952 revulutioneret ingeniørmæssige problemer inden for f.eks. faststofmekanik, varmetransmission, strømningslære og elasisticitets- og plasticitets-teori. Fællestrækket mellem alle disse problemer er at de er beskrevet i felter; forskydningsfelter, temperaturfelter, magnetfelter og strømningsfelter. FEM er en metode hvorpå at felterne kan beregnes til deres gradienter. 
+	
+	FEM er ikke praktisk anvendeligt uden en computer til at udføre den store mængde af udregninger der hører til metoden. Af den grund har udviklingen af FEM været knyttet til computerhardware. 
+	
+	\subsubsection{noder og elementer}
+	Inden for FEM eksisterer knudepunkter og element som udgør en gitter- eller ramme konstruktion. Dette er. I en endimensionel ramme konstruktion som set i en større højspændingspylon ville skæringen mellem to bjælker være et knudepunkt. \parencite{FiniteElementmetoden2024}
+	
+	Hver node indeholder grader af frihed, hvilket kan være placering på $x,y,z$ akserne men også nodens rotation $(\theta)$. Graderne af frihed for noderne kaldes på engelsk \emph{Degrees Of Freedom (DOF)}
+	
+	
+	
+	\subsubsection{Diskretisering} %Redegør for de forskellige typer noder og elementer.
+	%Kom ind på betydningen af mesh-kvalitet
+	
+	\subsection{Partiale Differentielle Ligninger i FEM}
+	FEM er essentielt en metode til at tilnærme sig løsningen for partielle differentielle ligninger (PDE), hvilket er differentialligninger med flere u-afhængelige variabler. PDE adskiller sig på den måde fra ordinære differentielle ligninger (ODE) som kun har en u-afhængelig variabel. ODE kan typisk nemt løses manuelt på papir, hvor løsningen af PDE ofte er for komplekst og tidskrævende til manuel udregning. \parencite{teamPartialVsOrdinary2026}
+	
+	\subsection{Den Fundamentale Finite Element Ligning}
+	Der er en ligning der er essentiel for FEM, hvilket er finite element ligningen; Kraftvektoren er lig den globale stivhedsmatrix multipliceret med forskydnings vektoren;
+	$$\{F\}=[K] \cdot \{u\}$$
+	Formelen herover er baseret på hookes lov, som har en lignende formel.		
+	DOF for noderne er opbevaret i vektoren $\{u\}$. For en node kan DOF eksempelvis se sådanne ud i 2 dimensioner, hvis der ikke er nogle randbetingelser.
+	$$\{u\}=\begin{Bmatrix}
+		x_1 		\\
+		y_2			\\
+		\theta_1	\\
+	\end{Bmatrix}
+	$$
+	\parencite{theefficientengineerUnderstandingFiniteElement2021}
+	
+	Dimensionerne af \emph{Stivhedsmatricen ($[K]$)} er bestemt af antallet af noder. F.eks. hvis 1D 4 noder er forbundet i en række af hinanden, ville den globale stivhedsmatrix være $4 \times 4$
+	\parencite{r12engineeringFiniteElementAnalysis2022}
+	
+	
+	
+	
+	
+	
+	
+	
+	\subsection{Randbetingelser}
+	\parencite{WhatAreBoundary}
+	
+	\subsection{Stivhedsmatricer}
+	\subsubsection{Direkte metode}
+	\subsubsection{Princippet af minimering af energi}
+	\subsubsection{Bubnov-Galerkin metoden} %Prioritet
+	
+	
+	
+	
+	\subsection{Elastisk deformation}
+	\subsubsection{Spænding} %Stress
+	\subsubsection{Tøjning} %poisson
+	\subsubsection {Lineær og ikke lineær deformation} 
+	%Kom ind på hvorfor det som regel antages lineær elastisk.
+	
+	
+	
+	\subsection{Udvikling} %TDD, Itterativ og inkrementel 
+	\subsubsection{TDD}
+	TDD er en itterativ udviklingsmodel.
+	\parencite{smalleyWhatTestDrivenDevelopment2025}
+	
+	\subsubsection{C\#}
+	
+	\subsubsection{Windows Forms}
+	
+	\subsubsection{MathNet}
+	
+	
 	\part{Udvikling og validering af FEA programmet}
 	\section{Udvikling af FEA}
-			
-			
-		\subsection{Planlægningsfase}
-		
-		\subsubsection{Flowchart for et FEA forløb}
-
-			
-			% Source - https://tex.stackexchange.com/q/57746
-			% Posted by student, modified by community. See post 'Timeline' for change history
-			% Retrieved 2026-12-09, License - CC BY-SA 3.0
-			
-			\begin{figure}[H]
-				\centering
-				\includegraphics[page=1, trim={0cm 10cm 0cm 0cm}, clip, width=\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/FEM_forløb.pdf}
-				\caption{Flowchart af en generel FEA}
-				\label{fig:Test}
-			\end{figure}
-			
-			\subsubsection{Beskrivelse af programmet} 
-			Programmet skal kunne modtage en 2D mesh og materiale variabler som Youngs modul og Poissons forhold, og ud fra det kunne beregne stivhedsmatricen (K-matricen) for legemet og derefter visualisere de interne spændinger for hvert element i legemet som et varmespektrum dvs. et spektrum af farver fra blå til rød.
-			
-			\subsubsection{Programmeringssprog}
-				Programmeringssproget \emph{C\#} vælges til at udvikle hele FEA programmet. Dette gøres da mange elementer nemt kan håndteres via objekter, og da C\# er et objekt orienteret programmeringssprog (OOP) betyder det at det er nemt at håndtere objekter i sproget. Ud over det vil programmet i et 'highlevel' programmeringssprog som C\# kunne udvikles hurtigt og intuitivt med fokus på forholdet mellem FEA programmet og teorien inden for fysikken. Når C\# bruges i en 'Windows forms application' som indeholder et indbygget bibliotek for for kontroller kaldet Controls f.eks. som But
-				Disse faktorer gør C\# til et velegnet sprog til formålet.
-
-			\subsection{Afgrænsning}
-			Der oprettes et \emph{Minimum Viable Product(MVP)} for at holde projektet overskueligt. MVP 
-			
-			\paragraph{UML diagram}
-
-		\subsection{Implementeringsfase}
-			Der arbejdes her med TDD men, 'refactoring' fasen undlades medmindre at en stor ændring laves ift. f.eks. omrokering  af klasser eller lign.
-		
-			\paragraph{Opsætning} Programmet opsættes fra start med en  label som output, og en knap. Til at fuldføre test indsættes numeriske værdier direkte i koden. Her vælges matrialet rustfrit stål AISI 302, da det er et alment materiale der er relevant for projektet, da eksperimentet også udføres med rustfrit stål. Ud over det havde materialet en værdi for både Youngs modulus, brudstyrken og flydespændingen, hvilket er brugbart da det ønskes at programmet informerer brugeren om en overstigning af brudstyrken og flydespændingen, da dette ville betyde at emnet ikke overholder lineær elasticitet mere. Her er Youngs modulus $E=180GPa$, brudstyrken $\sigma_u=860MPa$ og flydespændingen $\sigma_y=502MPa$. Dataen blev hentet fra en webside kaldet 'The Engineering ToolBox', som er en database beregnet til bl.a. at give ressourcer til design og tekniske applikationer. \parencite{YoungsModulusElasticity} 
-
-			En horisontal stang vælges som emnet af første test, da dette er en af de simpleste elementer. Da stangen er horisontal er der ikke nogen DOF over y-aksen, hvilket betyder at elementet ikke kan rotere. Dette betyder at $\sin{\theta}$ og $\cos{\theta}$ ikke indgår i formelen, da en rotation af elementet ikke er en mulighed.
-			\paragraph{Formel for stivhedskonstant i et stangelement:} 
-			$$k=\frac{EA}{L}$$ Her er $E$ Youngs modulus for materialet, A elementets tværsnitsareal og L elementets længde.
-			
-			\subsubsection{Test nr. 1}
-			\paragraph{Red}
-			Programmet skal kunne omdanne en et udelukkende horisontalt stang-element til dets stivhedsmatrix, $K_e$. 
-			Floatingpoint variabler skal anvende standard-float typen; double da en høj præcision ønskes. 
-						
-			Siden der ikke er andet kode i Form1.cs end skabelonen og forms classerne kan testen ikke udføres.
-			
-			\paragraph{Green}
-			To record-type klasser oprettes; 'Node' for noder indeholdende deres ID (int id) og DOF over x-aksen (int x) og 'Element' for elementer indeholdende deres ID (int id) og noder (Node n1, Node n2), tværsnitsareal (double A) og Youngs modulus (double E).$k$ multipliceres ind i matricen for en horisontal stang hvilket er lig den elementvise stivhedsmatrix; $K_e$. 
-			
-			En midlertidig knap funktion til at udføre testen oprettes. Knappen oprette 2 noder og et element. Den indsætter E af det valgte rustfrie stål i et element samt elementets tværsnitsareal.
-			
-			\begin{minted}[linenos, frame=none, fontsize=\normalsize, breaklines]{csharp}
-btn.Click += (s, e) =>
-{
-	// Materialet er Rustfrit stål AISI 302.  Kilde: Engineeringtoolbox
-	double E = 180e9; // GPa -> Pa siden der regnes udelukkende i SI enheder.
-	double A = 0.01; // 0.1m^2 tværsnitsareal. 10x10cm stang.
 	
-	Node n1 = new Node(1, 0);
-	Node n2 = new Node(2, 1);
 	
-	Element e1 = new Element(1, n1.x, n2.x, E, A);
-	Matrix<double> ke = StangBeregn.Ke(n1, n2, e1);
-	label1.Text = ke.ToString();
-};
-			\end{minted}
-			
-			\paragraph{Validering} 
-			Implementeringen af løsningen for testen valideres ved at tjekke outputtet af den oprettede metode. Her observeres det om matricen vist i labellen (lbl) er korrekt ift. teorien. Her burde matricen være lig med;
-			$$K_e=\frac{EA}{L} \begin{bmatrix}
-				1 & -1 \\
-				-1 & 1 \\
-			\end{bmatrix}$$
-			
-			\begin{figure}[H]
-				\centering
-				\includegraphics[width=0.5\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png}
-				\caption{Screenshot af valideringen af test 1}
-				\label{fig:Validation}
-			\end{figure}
-			På figuren herover vises matricen $K_e$ som stemmer overens med det forventede resultat som set på ligningerne herunder.
-			$$K_e=\frac{180GPa \cdot 0.01m^2}{1m} \begin{bmatrix}
-				1 & -1 \\
-				-1 & 1 \\
-			\end{bmatrix}$$ 
-						$$K_e=\begin{bmatrix}
-				1.8 \cdot 10^{9} & -1.8 \cdot 10^{9} \\
-				-1.8 \cdot 10^{9} & 1.8 \cdot 10^{9} \\
-			\end{bmatrix}$$ 
-		
-			
-		\subsubsection{Test nr. 2}
-		\paragraph{Red}
-		Elementet skal ikke kunne dividere et $AE$ med en længde på $0$, og videreføre et resultat indeholdende den maksimale værdi for en double; \emph{double MaxValue} lig ca. $1.8 \cdot 10^{308}$
-		
-		Programmet kan som det er nu have et element med en længde på 0 og sende en double med 'double MaxValue' videre. (vises som $\infty$ i stringoutputs). 		
-		\paragraph{Green}	
-		Problemet løses ved brug af koden herunder der smider en ArgumentExeption, som forklarer hvilket element har en længde på 0 samt, ender programmet.
-		
-		\begin{minted}[linenos, frame=none, fontsize=\normalsize, breaklines]{csharp}
-		 //Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.
+	\subsection{Planlægningsfase}
+	
+	%\subsubsection{Flowchart for et FEA forløb}
 
+	%\begin{figure}[H]
+	%	\centering
+	%	\includegraphics[trim={0cm 10cm 0cm 0cm}, clip, width=\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/FEM_forlob.png}
+	%	\caption{Flowchart af en generel FEA}
+	%	\label{fig:Test}
+	%\end{figure}
+	
+
+	
+	\subsubsection{Beskrivelse af programmet} 
+	Programmet skal kunne modtage en 2D mesh og materiale variabler som Youngs modul og Poissons forhold, og ud fra det kunne beregne stivhedsmatricen (K-matricen) for legemet og derefter visualisere de interne spændinger for hvert element i legemet som et varmespektrum dvs. et spektrum af farver fra blå til rød.
+	
+	\subsubsection{Programmeringssprog}
+	Programmeringssproget \emph{C\#} vælges til at udvikle hele FEA programmet. Dette gøres da mange elementer nemt kan håndteres via objekter, og da C\# er et objekt orienteret programmeringssprog (OOP) betyder det at det er nemt at håndtere objekter i sproget. Ud over det vil programmet i et 'highlevel' programmeringssprog som C\# kunne udvikles hurtigt og intuitivt med fokus på forholdet mellem FEA programmet og teorien inden for fysikken. Når C\# bruges i en 'Windows forms application' som indeholder et indbygget bibliotek for for kontroller kaldet Controls f.eks. som But
+	Disse faktorer gør C\# til et velegnet sprog til formålet.
+	
+	\subsection{Afgrænsning}
+	Der oprettes et \emph{Minimum Viable Product(MVP)} for at holde projektet overskueligt. MVP 
+	
+	\paragraph{UML diagram}
+	
+	\subsection{Implementeringsfase}
+	Der arbejdes her med TDD men, 'refactoring' fasen undlades medmindre at en stor ændring laves ift. f.eks. omrokering  af klasser eller lign.
+	
+	\paragraph{Opsætning} Programmet opsættes fra start med en  label som output, og en knap. Til at fuldføre test indsættes numeriske værdier direkte i koden. Her vælges matrialet rustfrit stål AISI 302, da det er et alment materiale der er relevant for projektet, da eksperimentet også udføres med rustfrit stål. Ud over det havde materialet en værdi for både Youngs modulus, brudstyrken og flydespændingen, hvilket er brugbart da det ønskes at programmet informerer brugeren om en overstigning af brudstyrken og flydespændingen, da dette ville betyde at emnet ikke overholder lineær elasticitet mere. Her er Youngs modulus $E=180GPa$, brudstyrken $\sigma_u=860MPa$ og flydespændingen $\sigma_y=502MPa$. Dataen blev hentet fra en webside kaldet 'The Engineering ToolBox', som er en database beregnet til bl.a. at give ressourcer til design og tekniske applikationer. \parencite{YoungsModulusElasticity} 
+	
+	En horisontal stang vælges som emnet af første test, da dette er en af de simpleste elementer. Da stangen er horisontal er der ikke nogen DOF over y-aksen, hvilket betyder at elementet ikke kan rotere. Dette betyder at $\sin{\theta}$ og $\cos{\theta}$ ikke indgår i formelen, da en rotation af elementet ikke er en mulighed.
+	\paragraph{Formel for stivhedskonstant i et stangelement:} 
+	$$k=\frac{EA}{L}$$ Her er $E$ Youngs modulus for materialet, A elementets tværsnitsareal og L elementets længde.
+	
+	\subsubsection{Test nr. 1}
+	\paragraph{Red}
+	Programmet skal kunne omdanne en et udelukkende horisontalt stang-element til dets stivhedsmatrix, $K_e$. 
+	Floatingpoint variabler skal anvende standard-float typen; double da en høj præcision ønskes. 
+	
+	Siden der ikke er andet kode i Form1.cs end skabelonen og forms classerne kan testen ikke udføres.
+	
+	\paragraph{Green}
+	To record-type klasser oprettes; 'Node' for noder indeholdende deres ID (int id) og DOF over x-aksen (int x) og 'Element' for elementer indeholdende deres ID (int id) og noder (Node n1, Node n2), tværsnitsareal (double A) og Youngs modulus (double E).$k$ multipliceres ind i matricen for en horisontal stang hvilket er lig den elementvise stivhedsmatrix; $K_e$. 
+	
+	En midlertidig knap funktion til at udføre testen oprettes. Knappen oprette 2 noder og et element. Den indsætter E af det valgte rustfrie stål i et element samt elementets tværsnitsareal.
+	
+	\begin{minted}[linenos, frame=none]{csharp}
+		//Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.
 		if (l <= 0)
 		{
 			string err = $"Element {element.id} har en længde på 0";
 			MessageBox.Show(err);
 			throw new ArgumentException(err);
 		}
-		\end{minted}
+	\end{minted}
+	
+	\paragraph{Validering} 
+	Implementeringen af løsningen for testen valideres ved at tjekke outputtet af den oprettede metode. Her observeres det om matricen vist i labellen (lbl) er korrekt ift. teorien. Her burde matricen være lig med;
+	$$K_e=\frac{EA}{L} \begin{bmatrix}
+		1 & -1 \\
+		-1 & 1 \\
+	\end{bmatrix}$$
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{/home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png}
+		\caption{Screenshot af valideringen af test 1}
+		\label{fig:Validation}
+	\end{figure}
+	På figuren herover vises matricen $K_e$ som stemmer overens med det forventede resultat som set på ligningerne herunder.
+	$$K_e=\frac{180GPa \cdot 0.01m^2}{1m} \begin{bmatrix}
+		1 & -1 \\
+		-1 & 1 \\
+	\end{bmatrix}$$ 
+	$$K_e=\begin{bmatrix}
+		1.8 \cdot 10^{9} & -1.8 \cdot 10^{9} \\
+		-1.8 \cdot 10^{9} & 1.8 \cdot 10^{9} \\
+	\end{bmatrix}$$ 
+	
+	
+	\subsubsection{Test nr. 2}
+	\paragraph{Red}
+	Elementet skal ikke kunne dividere et $AE$ med en længde på $0$, og videreføre et resultat indeholdende den maksimale værdi for en double; \emph{double MaxValue} lig ca. $1.8 \cdot 10^{308}$
+	
+	Programmet kan som det er nu have et element med en længde på 0 og sende en double med 'double MaxValue' videre. (vises som $\infty$ i stringoutputs). 		
+	\paragraph{Green}	
+	Problemet løses ved brug af koden herunder der smider en ArgumentExeption, som forklarer hvilket element har en længde på 0 samt, ender programmet.
+	
+	\begin{minted}[linenos, frame=none]{csharp}
+		//Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.
 		
-		\paragraph{Validering}
-		Ved opretningen af et element med en længde af 0 stoppes programmet efter at brugeren klikker ok på en messagebox der informerer brugeren om hvilket element har slået fejl. Dette gør det muligt for brugeren at rette fejlen senere uden at skulle kigge hvert element igennem. 
-		
-		\subsubsection{Test nr. 3}
-		\paragraph{Red}
-		\paragraph{Green}		
-		\paragraph{Validering}
-		
-				
-		\subsubsection{Test nr. 4}
-		\subsubsection{Test nr. 5}
-		\subsubsection{Test nr. 6}
-		
-		
-		
-		\section{Videoanalyse af materialer}
-
+		if (l <= 0)
+		{
+			string err = $"Element {element.id} har en længde på 0";
+			MessageBox.Show(err);
+			throw new ArgumentException(err);
+		}
+	\end{minted}
+	
+	\paragraph{Validering}
+	Ved opretningen af et element med en længde af 0 stoppes programmet efter at brugeren klikker ok på en messagebox der informerer brugeren om hvilket element har slået fejl. Dette gør det muligt for brugeren at rette fejlen senere uden at skulle kigge hvert element igennem. 
+	
+	\subsubsection{Test nr. 3}
+	\paragraph{Red}
+	\paragraph{Green}		
+	\paragraph{Validering}
+	
+	
+	\subsubsection{Test nr. 4}
+	\paragraph{Red}
+	\paragraph{Green}		
+	\paragraph{Validering}
+	\subsubsection{Test nr. 5}
+	\paragraph{Red}
+	\paragraph{Green}		
+	\paragraph{Validering}		
+	\subsubsection{Test nr. 6}
+	\paragraph{Red}
+	\paragraph{Green}		
+	\paragraph{Validering}			
+	
+	
+	\section{Videoanalyse af materialer}
+	
 	
 	\part{Diskussion}
-		\section{Evaluering}
-		\subsection{Vurdering af simulation}
-		\subsection{Perspektivering ift. anvendelse} 
-		% Husk hvorfor 1d $\wedge$ 2d > 3d
-		\subsection{Uden for elasticitet} 
-			\subsubsection{brud} 
-			\subsubsection{plasticitet} 								
-		\subsection{Alternative elasticitets-modeller}		
+	\section{Evaluering}
+	\subsection{Vurdering af simulation}
+	\subsection{Perspektivering ift. anvendelse} 
+	% Husk hvorfor 1d $\wedge$ 2d > 3d
+	\subsection{Uden for elasticitet} 
+	\subsubsection{brud} 
+	\subsubsection{plasticitet} 								
+	\subsection{Alternative elasticitets-modeller}		
 	\section{Konklusion}
 	
 	% ==================================================================
 	% BIBLIOGRAFI OG BILAG (uden nummer, men med i indholdsfortegnelsen)
 	% ==================================================================
 	\newpage
-
+	
 	
 	\printbibliography
 	
-
+	
 	\newpage
 	\part{Bilag}
 	\addcontentsline{toc}{section}{Bilag}
 	
-			\section*{KILDELISTE TIL SKRIVNING}
+	\section*{KILDELISTE TIL SKRIVNING}
 	
 	\addcontentsline{toc}{section}{Bibliografi}
 	
@@ -494,7 +494,7 @@ btn.Click += (s, e) =>
 	
 	
 	\subsection{Tidsplan for skriveuger}
-
+	
 	\begin{center}
 		\begin{tabular}{| c | c | c |}
 			\hline
@@ -515,7 +515,7 @@ btn.Click += (s, e) =>
 	\end{center}
 	
 	\subsection{Programkode for FEA i Form1.cs}
-	\inputminted[linenos,frame=none, fontsize=\normalsize, breaklines]{csharp}{/home/daisy/HTX/SOP/projekt/program/form1.cs}
+	\inputminted[linenos, frame=none]{csharp}{/home/daisy/HTX/SOP/projekt/program/Form1.cs}
 	
 	
 \end{document}

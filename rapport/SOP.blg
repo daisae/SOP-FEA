@@ -1,16 +1,17 @@
 [0] Config.pm:344> INFO - This is Biber 2.24
 [1] Config.pm:347> INFO - Logfile is 'SOP.blg'
-[164] biber:357> INFO - === man dec 14, 2026, 16:52:55
-[208] Biber.pm:434> INFO - Reading 'SOP.bcf'
-[361] Biber.pm:1017> INFO - Found 7 citekeys in bib section 0
-[409] Biber.pm:4507> INFO - Processing section 0
-[434] Biber.pm:4700> INFO - Looking for bibtex file 'SOP_Lib.bib' for section 0
-[436] bibtex.pm:1752> INFO - LaTeX decoding ...
-[483] bibtex.pm:1558> INFO - Found BibTeX data source 'SOP_Lib.bib'
-[600] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[600] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[600] Biber.pm:4336> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'da-DK'
-[634] bbl.pm:707> INFO - Writing 'SOP.bbl' with encoding 'UTF-8'
-[639] bbl.pm:810> INFO - Output to SOP.bbl
-[639] Biber.pm:133> WARN - Duplicate entry key: 'selmeczyWhatFEMFinite2026' in file 'SOP_Lib.bib', skipping ...
-[639] Biber.pm:135> INFO - WARNINGS: 1
+[198] biber:357> INFO - === ons dec 16, 2026, 09:46:59
+[236] Biber.pm:434> INFO - Reading 'SOP.bcf'
+[420] Biber.pm:1017> INFO - Found 8 citekeys in bib section 0
+[474] Biber.pm:4507> INFO - Processing section 0
+[501] Biber.pm:4700> INFO - Looking for bibtex file 'SOP_Lib.bib' for section 0
+[503] bibtex.pm:1752> INFO - LaTeX decoding ...
+[560] bibtex.pm:1558> INFO - Found BibTeX data source 'SOP_Lib.bib'
+[722] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[722] UCollate.pm:95> INFO - Overriding locale 'da-DK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[722] Biber.pm:4336> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'da-DK'
+[753] bbl.pm:707> INFO - Writing 'SOP.bbl' with encoding 'UTF-8'
+[762] bbl.pm:810> INFO - Output to SOP.bbl
+[762] Biber.pm:133> WARN - Duplicate entry key: 'selmeczyWhatFEMFinite2026' in file 'SOP_Lib.bib', skipping ...
+[763] Biber.pm:133> WARN - I didn't find a database entry for 'YoungsModulusElasticity' (section 0)
+[763] Biber.pm:135> INFO - WARNINGS: 2
