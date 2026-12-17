@@ -90,7 +90,7 @@
 	
 	{\sffamily\setstretch{1}
 		
-		\noindent\includegraphics[width=\textwidth]{Pasted_image_20261111100855.png}
+		\noindent\includegraphics[width=\textwidth]{forside.png}
 		
 		\vspace{1.2em}
 		\fembar{4pt}
@@ -187,12 +187,11 @@
 		% ==================================================================
 	% INDHOLD
 	% ==================================================================
+	\part{Indledning}
 	\section{Indledning}
-
-	\subsection{Problemstilling}
 	Alle faste legemer deformerer, når de bliver belastet. Hvor meget afhænger af legemets form, af hvordan kraften påføres, og af materialet. Sammenhængen mellem spænding (kraft pr.\ areal) og tøjning (relativ længdeændring) beskrives af materialeparametrene Youngs modul, som angiver stivheden, og Poissons forhold, som angiver hvor meget materialet trækker sig sammen på tværs, når det strækkes.
 
-	Finite Element Metoden (FEM) deler et legeme op i mange små elementer og regner deformationen ud for hvert element ud fra de parametre. I ingeniørfag bruges metoden som Finite Element Analysis (FEA), f.eks.\ til at tjekke broer, altaner og bilrammer, inden de bygges.
+	Finite Element Metoden (FEM) deler et legeme op i mange små elementer og regner deformationen ud for hvert element ud fra de parametre. I ingeniørfag bruges metoden som Finite Element Analysis (FEA), f.eks. til at tjekke broer, altaner og bilrammer, inden de bygges.
 
 	En simulation er først brugbar, når den kan genskabe det der sker i virkeligheden. Derfor bruges der materialedata fra kilder, og simulationen sammenlignes med et eget forsøg. Afvigelserne undersøges bagefter.
 
@@ -425,35 +424,6 @@
 	\subsubsection{Brug af programmet}
 	Programmet har tre knapper. \emph{Test} kører alle tests. \emph{Simuler} bygger meshet af vinkelbeslaget med $n_t=6$, løser det for 1~N og fylder en tabel med simulation og måling, mens panelet tegner det deformerede beslag i farver. \emph{Konverger} gentager beregningen for $n_t=2$, 4, 6 og 8.
 	
-	\subsubsection{Tidsplan}
-	Opgaven skal afleveres i Netprøver.dk torsdag den 17.\ december 2026 senest kl.\ 18.00. Skrivningen er planlagt over to uger (tabel \ref{tab:tidsplan}).
-	
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{@{}rll@{}}
-			\toprule
-			\textbf{Dato} & \textbf{Dag} & \textbf{Arbejde} \\
-			\midrule
-			\multicolumn{3}{@{}l}{\textit{Uge 50}} \\
-			7/12 & Mandag & Redegørelse, grundlæggende teori \\
-			8/12 & Tirsdag & Redegørelse, grundlæggende teori \\
-			9/12 & Onsdag & Udviklingsplan \\
-			10/12 & Torsdag & Redegørelse, grundlæggende teori \\
-			11/12 & Fredag & Redegørelse, grundlæggende teori \\
-			12/12 & Lørdag & Udvikling \\
-			13/12 & Søndag & Udvikling og redegørelse \\
-			\midrule
-			\multicolumn{3}{@{}l}{\textit{Uge 51}} \\
-			14/12 & Mandag & Udvikling og redegørelse \\
-			15/12 & Tirsdag & Udvikling og fysisk eksperiment \\
-			16/12 & Onsdag & Diskussion \\
-			17/12 & Torsdag & Rettelser og aflevering kl.\ 18.00 \\
-			\bottomrule
-		\end{tabular}
-		\caption{Tidsplan for skriveugerne.}
-		\label{tab:tidsplan}
-	\end{table}
-	
 	\subsubsection{UML-diagram}
 	Figur \ref{fig:uml} viser klasserne. Rombe betyder, at en klasse indeholder en anden (aggregering), og tallene er multipliciteten. En \emph{Mesh} indeholder 0 til uendeligt mange noder og elementer, og en node eller et element hører til præcis ét mesh. \emph{Simulering} har ét mesh og de forskydninger, der er regnet ud for det. Klasserne \emph{Forsøg}, \emph{CstBeregn} og \emph{Test} er statiske og indeholder kun metoder og konstanter. De er tegnet til højre, og de stiplede pile viser, hvem der bruger hvem.
 	
@@ -523,7 +493,7 @@
 	\end{figure}
 
 	\subsubsection{Test nr. 3: trekant og DOF}
-	\paragraph{Red} Tre noder og ét CST skal give $3\cdot 2=6$ DOF. Det kan ikke kompileres, da \emph{Node2Dof}, \emph{CST} og \emph{Mesh} ikke findes.
+	\paragraph{Red} Tre noder og en CST skal give $3\cdot 2=6$ DOF. Det kan ikke kompileres, da \emph{Node2Dof}, \emph{CST} og \emph{Mesh} ikke findes.
 	\paragraph{Green} Klasserne laves. \emph{Mesh} har en egenskab \emph{DofCount}, og node $i$ får DOF $2i$ (x) og $2i+1$ (y).
 	\paragraph{Validering} \emph{Tjek(mesh.DofCount == 6)} er opfyldt.
 
@@ -559,7 +529,7 @@ for (int r = 0; r < 6; r++)
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.6\linewidth,height=0.4\textheight,keepaspectratio]{F=Ku_CSTKvadrat.png}
+		\includegraphics[width=0.6\linewidth,height=0.39\textheight,keepaspectratio]{F=Ku_CSTKvadrat.png}
 		\caption{Testlegemet fra test 7--9 er to trekanter, der danner et kvadrat. Billedet viser udskriften af $K$ og $u$ for træktesten.}
 		\label{fig:kvadrat}
 	\end{figure}
@@ -605,7 +575,7 @@ for (int r = 0; r < 6; r++)
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.55\linewidth,height=0.35\textheight,keepaspectratio]{Skitse_af_beslag.jpg}
-		\caption{Skitse af vinkelbeslaget.}
+		\caption{Skitse af vinkelbeslaget. Her er trekanterne randbetingelser i x og y retningen på 2 noder der ikke er vist.}
 		\label{fig:skitse}
 	\end{figure}}{\typeout{Skitse mangler}}
 
@@ -707,7 +677,7 @@ for (int r = 0; r < 6; r++)
 		\label{tab:konv}
 	\end{table}
 
-	Forskydningen vokser, når nettet bliver finere, men ændringen bliver mindre: fra $n_t=4$ til 6 vokser den 20\,\%, og fra 6 til 8 6\,\%. Det stemmer med, at CST er for stiv i bøjning og nærmer sig sin grænseværdi nedefra. Der er ikke kørt finere end $n_t=8$, fordi programmet bruger en tæt matrix, og beregningen tager sekunder ved $n_t=8$ og vokser hurtigt. Ud fra tendensen forventes grænseværdien at ligge lidt over 0,5~mm, men det er et skøn og ikke en beregning.
+	Forskydningen vokser, når nettet bliver finere, men ændringen bliver mindre: fra $n_t=4$ til 6 vokser den 20\,\%, og fra 6 til 8 6\,\%. Det stemmer med, at CSTer er for stive i bøjning og nærmer sig deres grænseværdi nedefra. Der er ikke kørt finere end $n_t=8$, fordi programmet bruger en tæt matrix, og beregningen tager sekunder ved $n_t=8$ og vokser hurtigt. Ud fra tendensen forventes grænseværdien at ligge lidt over 0,5~mm, men det er et skøn og ikke en beregning.
 
 	Usikkerheden på aflæsningen fylder i forhold til målingen mest ved lav last: 0,5 mm er 26\,\% af 1,9 mm, men 10\,\% af 5,1 mm. Selv hvis målingerne ved 20 kg var 0,5 mm for høje, er forholdet mellem forsøg og simulation $4{,}6/0{,}47\approx10$, så usikkerheden ændrer ikke på, at afvigelsen er stor.
 

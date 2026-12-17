@@ -1,6 +1,6 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  17 DEC 2026 18:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  17 DEC 2026 19:19
 entering extended mode
- \write18 enabled.
+ restricted \write18 enabled.
  %&-line parsing enabled.
 **SOP.tex
 (./SOP.tex
@@ -937,7 +937,7 @@ Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
 )
 (/usr/share/texmf-dist/tex/latex/tools/shellesc.sty
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
-Package shellesc Info: Unrestricted shell escape enabled on input line 75.
+Package shellesc Info: Restricted shell escape enabled on input line 77.
 )
 \c@minted@FancyVerbLineTemp=\count391
 \@float@every@listing=\toks55
@@ -1253,7 +1253,7 @@ Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 
 \@quotelevel=\count520
 \@quotereset=\count521
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 84
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 83
 .
 (/usr/share/texmf-dist/tex/latex/psnfss/t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
@@ -1261,2416 +1261,661 @@ File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 Package babel Info: 'danish' activates 'danish' shorthands.
 (babel)             Reported on input line 9.
 )
-! Extra \fi.
-\document ...ediate \write \@mainaux {\relax }\fi 
-                                                  \process@table \let \glb@c...
-l.84 \begin{document}
-                     
-I'm ignoring this; it doesn't match any \if.
+\openout1 = `SOP.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
-! Use of \endgroup doesn't match its definition.
-\cdp@elt ...defaults for #1/#2/#3/#4}\expandafter 
-                                                  \ifx \csname #1/#2/#3/#4\e...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Info: Redefining \microtypecontext on input line 83.
+Package microtype Info: Applying patch `item' on input line 83.
+Package microtype Info: Applying patch `toc' on input line 83.
+Package microtype Info: Applying patch `eqnum' on input line 83.
+Package microtype Info: Applying patch `footnote' on input line 83.
+Package microtype Info: Applying patch `verbatim' on input line 83.
+LaTeX Info: Redefining \microtypesetup on input line 83.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
 
-! Use of endgroup doesn't match its definition.
-process@table ...rrorFont command}fi endgroup let 
-                                                  select@group document@sele...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/microtype/mt-ppl.cfg
+File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(68.28644pt, 460.935pt, 68.28644pt)
+* v-part:(T,H,B)=(68.28644pt, 708.47397pt, 68.28644pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=460.935pt
+* \textheight=708.47397pt
+* \oddsidemargin=-3.98355pt
+* \evensidemargin=-3.98355pt
+* \topmargin=-40.98355pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=50.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-! Missing control sequence inserted.
-<inserted text> 
-                inaccessible 
-l.84 \begin{document}
-                     
-Please don't say `\def cs{...}', say `\def\cs{...}'.
-I've inserted an inaccessible control sequence so that your
-definition will be completed without mixing me up too badly.
-You can recover graciously from this error, if you're
-careful; see exercise 27.2 in The TeXbook.
+Package translations Info: no dictionary file `translations-basic-dictionary-da
+nish.trsl' found. on input line 83.
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count522
+\scratchdimen=\dimen336
+\scratchbox=\box110
+\nofMPsegments=\count523
+\nofMParguments=\count524
+\everyMPshowfont=\toks58
+\MPscratchCnt=\count525
+\MPscratchDim=\dimen337
+\MPnumerator=\count526
+\makeMPintoPDFobject=\count527
+\everyMPtoPDFconversion=\toks59
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
 
-! Missing { inserted.
-<recently read> }
-                 
-l.84 \begin{document}
-                     
-Where was the left brace? You said something like `\def\a}',
-which I'm going to interpret as `\def\a{}'.
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 83.
+ (./SOP.out)
+(./SOP.out)
+\@outlinefile=\write6
+\openout6 = `SOP.out'.
 
-! Use of endgroup doesn't match its definition.
-provide@command ...#1?@nil }}endgroup expandafter 
-                                                  @ifundefined @gtempa {def ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+ (/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
 
-providecommand babel@aux [2]{global let babel@toc @gobbletwo }
-@nameuse{bbl@beforestart}
-! Use of endgroup doesn't match its definition.
-in@ ...andafter endgroup ifx in@@ @empty in@false 
-                                                  else in@true fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PD
+F (HO)
 
-! Use of endgroup doesn't match its definition.
-in@ ...andafter endgroup ifx in@@ @empty in@false 
-                                                  else in@true fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+Package biblatex Info: Trying to load language 'danish'...
+Package biblatex Info: ... file 'danish.lbx' found.
 
-! Use of endgroup doesn't match its definition.
-__hook begindocument ...abelsublr @firstofone }fi 
-                                                  fi bbl@usehooks@lang {dani...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/biblatex/lbx/danish.lbx
+File: danish.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout5 = `SOP.bcf'.
 
-catcode `"active 
-! Use of endgroup doesn't match its definition.
-DeclareFontShape@ #1#2#3#4#5#6->expandafter 
-                                            ifx csname #1+#2endcsname relax ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'SOP.bbl' found.
+ (./SOP.bbl)
+Package biblatex Info: Reference section=0 on input line 83.
+Package biblatex Info: Reference segment=0 on input line 83.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 91
+.
 
-! Use of endgroup doesn't match its definition.
-DeclareFontShape@ #1#2#3#4#5#6->expandafter 
-                                            ifx csname #1+#2endcsname relax ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/t1phv.fd
+File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
+)
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 10.07397pt on input line 91.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `phv' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+<forside.png, id=339, 1027.84pt x 578.16pt>
+File: forside.png Graphic file (type png)
+<use forside.png>
+Package pdftex.def Info: forside.png  used on input line 93.
+(pdftex.def)             Requested size: 460.935pt x 259.27856pt.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 6.89998pt on input line 99.
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 9
+9.
 
-! Use of endgroup doesn't match its definition.
-DeclareFontShape@ #1#2#3#4#5#6->expandafter 
-                                            ifx csname #1+#2endcsname relax ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/ts1phv.fd
+File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
+)
+LaTeX Font Info:    Font shape `TS1/phv/m/n' will be
+(Font)              scaled to size 6.89998pt on input line 99.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `phv' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 99.
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 9
+9.
 
-! Use of endgroup doesn't match its definition.
-DeclareFontShape@ #1#2#3#4#5#6->expandafter 
-                                            ifx csname #1+#2endcsname relax ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/ot1ppl.fd
+File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
+)
+LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
+99.
 
-! Use of endgroup doesn't match its definition.
-@tempa ->endgroup caption@onefilewithoptions 
-                                             {upquote}[{}]
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/omlzplm.fd
+File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 
+99.
 
-! Use of endgroup doesn't match its definition.
-<argument> ...dfstringdefWarn textls }}MT@if@true 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/omszplm.fd
+File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 
+99.
 
-! Use of endgroup doesn't match its definition.
-<argument> ...cro MT@patches@def {,item}MT@gdef@n 
-                                                  {MT@patch@@item}{MT@append...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/psnfss/omxzplm.fd
+File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 
+99.
 
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+(/usr/share/texmf-dist/tex/latex/psnfss/ot1zplm.fd
+File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zplm' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.81505pt on input line 99.
 
-! Use of endgroup doesn't match its definition.
-MT@append@patch ...MT@remember@patch {#1}apptocmd 
-                                                  #1{#2}relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.93938pt on input line 99.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 4.68907pt on input line 99.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.81505pt on input line 99.
 
-! Use of @item doesn't match its definition.
-MT@append@patch ...remember@patch {#1}apptocmd #1{
-                                                  #2}relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.93938pt on input line 99.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 4.68907pt on input line 99.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 42.31992pt on input line 104.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 42.31992pt on input line 104.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 11.03998pt on input line 108.
+LaTeX Font Info:    Font shape `T1/phv/m/it' in size <12> not available
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 108.
+LaTeX Font Info:    Font shape `T1/phv/m/sl' will be
+(Font)              scaled to size 11.03998pt on input line 108.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 13.24796pt on input line 111.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 13.24796pt on input line 111.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 117.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 117.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 117.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 117.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 117.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 117.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 6.89998pt on input line 118.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 9.19998pt on input line 119.
+ [1
 
-! Extra }, or forgotten endgroup.
-MT@append@patch ...ember@patch {#1}apptocmd #1{#2}
-                                                  relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of @item doesn't match its definition.
-MT@patch@patch ...@remember@patch {#1}patchcmd #1{
-                                                  #2}{#3}relax MT@patch@okfa...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra }, or forgotten endgroup.
-MT@patch@patch ...member@patch {#1}patchcmd #1{#2}
-                                                  {#3}relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten endgroup.
-<argument> ...ch @topic@item leftprotrusion } {}}}
-                                                  MT@gdef@n {MT@patch@undo@@...
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> gdef 
-                     
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-<argument> ...acro MT@patches@def {,toc}MT@gdef@n 
-                                                  {MT@patch@@toc}{MT@append@...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-MT@append@patch ...MT@remember@patch {#1}apptocmd 
-                                                  #1{#2}relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-
-Overfull \hbox (57.0058pt too wide) detected at line 84
-T1/ppl/m/n/10.95 leftprotrusion  
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
+/enc/dvips/base/8r.enc} <./forside.png>]
+Overfull \hbox (92.17856pt too wide) in paragraph at lines 141--145
+[][] 
  []
 
-! Extra }, or forgotten endgroup.
-<argument> ...entry ignorespaces leftprotrusion }}
-                                                  MT@gdef@n {MT@patch@undo@@...
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
+[2]
+<EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
+df, id=365, 597.55246pt x 845.19763pt>
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf  used on input line 175.
+(pdftex.def)             Requested size: 597.551pt x 845.19557pt.
+<EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
+df, id=367, page=1, 597.55246pt x 845.19763pt>
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 175.
+(pdftex.def)             Requested size: 597.551pt x 845.19557pt.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 175.
+(pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 175.
+(pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 175.
+(pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 175.
+(pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
+ [3
 
-! Use of endgroup doesn't match its definition.
-<recently read> gdef 
-                     
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+ <./EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pederse
+n.pdf>] (./SOP.toc [1] [2])
+\tf@toc=\write7
+\openout7 = `SOP.toc'.
 
-! Use of endgroup doesn't match its definition.
-<argument> ...ro MT@patches@def {,eqnum}MT@gdef@n 
-                                                  {MT@patch@@eqnum}{@ifclass...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+ [3]
+LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 2
+04.
 
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+(/usr/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
+File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
+) [4]
 
-! Use of endgroup doesn't match its definition.
-MT@patch@patch ...>MT@remember@patch {#1}patchcmd 
-                                                  #1{#2}{#3}relax MT@patch@o...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+LaTeX Warning: Citation 'WhatFEAFinite' on page 5 undefined on input line 223.
 
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 279.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 279.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 279.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 279.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 279.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 279.
+[5]
 
-! Use of endgroup doesn't match its definition.
-MT@patch@patch ...>MT@remember@patch {#1}patchcmd 
-                                                  #1{#2}{#3}relax MT@patch@o...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing endcsname inserted.
-<to be read again> 
-                   hbox 
-l.84 \begin{document}
-                     
-The control sequence marked <to be read again> should
-not appear between \csname and \endcsname.
-
-! Extra endcsname.
-<argument> ... normalfont (ignorespaces endcsname 
-                                                  unskip @@italiccorr )' on ...
-l.84 \begin{document}
-                     
-I'm ignoring this, since I wasn't doing a \csname.
-
-! Argument of tagform@ has an extra }.
-<inserted text> 
-                par 
-l.84 \begin{document}
-                     
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-! Paragraph ended before tagform@ was complete.
-<to be read again> 
-                   par 
-l.84 \begin{document}
-                     
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Argument of MT@patch@saved@tagform@ has an extra }.
-<inserted text> 
-                par 
-l.84 \begin{document}
-                     
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-! Paragraph ended before MT@patch@saved@tagform@ was complete.
-<to be read again> 
-                   par 
-l.84 \begin{document}
-                     
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
+LaTeX Warning: Citation 'teamPartialVsOrdinary2026' on page 6 undefined on inpu
+t line 289.
 
 
-Overfull \hbox (162.6693pt too wide) in paragraph at lines 84--84
-T1/ppl/m/n/10.95 etb@patchcmdMT@patch@@toc[]MT@patch@@eqnum[]leftprotrusion (et
-b@patchcmd[]rightprotrusion
+LaTeX Warning: Citation 'FiniteElementmetoden2024' on page 6 undefined on input
+ line 289.
+
+[6]
+
+LaTeX Warning: Citation 'FiniteElementmetoden2024' on page 7 undefined on input
+ line 292.
+
+
+LaTeX Warning: Citation 'eucsydMatematikA2025' on page 7 undefined on input lin
+e 309.
+
+[7]
+
+LaTeX Warning: Citation 'DecompositionSystemLinear' on page 8 undefined on inpu
+t line 315.
+
+
+LaTeX Warning: Citation 'ansysNewtonRaphson' on page 8 undefined on input line 
+321.
+
+
+LaTeX Warning: Citation 'theefficientengineerUnderstandingFiniteElement2021' on
+ page 8 undefined on input line 329.
+
+
+Overfull \hbox (3.56926pt too wide) in paragraph at lines 328--330
+\T1/ppl/m/n/10.95 (-20) en matrix-udgave af Hoo-k-es lov $\OML/zplm/m/it/10.95 
+F \OT1/zplm/m/n/10.95 = \OML/zplm/m/it/10.95 kx$\T1/ppl/m/n/10.95 (-20) . ([]) 
+
+ []
+
+[8]
+
+LaTeX Warning: Citation 'r12engineeringFiniteElementAnalysis2022' on page 9 und
+efined on input line 337.
+
+
+LaTeX Warning: Citation 'WhatAreBoundary' on page 9 undefined on input line 340
+.
+
+
+LaTeX Warning: Citation 'PrincipleMinimumPotential' on page 9 undefined on inpu
+t line 353.
+
+
+Overfull \hbox (40.90135pt too wide) in paragraph at lines 353--354
+\T1/ppl/m/n/10.95 (-20) Et ela-stisk le-ge-me ind-ta-ger den form, hvor den po-
+ten-ti-el-le ener-gi er mindst. ([])
+ []
+
+[9]
+
+LaTeX Warning: Citation '37IntroductionStress' on page 10 undefined on input li
+ne 362.
+
+
+LaTeX Warning: Citation 'WhatDifferencePlane' on page 10 undefined on input lin
+e 370.
+
+
+LaTeX Warning: Citation 'wierzbickiYield' on page 10 undefined on input line 37
+8.
+
+[10]
+
+LaTeX Warning: Citation 'r12engineeringFiniteElementAnalysis2022' on page 11 un
+defined on input line 399.
+
+
+Underfull \hbox (badness 2435) in paragraph at lines 398--400
+\T1/ppl/m/n/10.95 (+20) hvor $\OML/zplm/m/it/10.95 t$ \T1/ppl/m/n/10.95 (+20) e
+r ele-men-tets tyk-kel-se i $\OML/zplm/m/it/10.95 z$\T1/ppl/m/n/10.95 (+20) -re
+tningen. Den glo-ba-le ma-trix sam-les ved at læg-
  []
 
 
-Overfull \hbox (289.84268pt too wide) in paragraph at lines 84--84
-T1/ppl/m/n/10.95 )te-xtup [] 
+Underfull \hbox (badness 1708) in paragraph at lines 398--400
+\T1/ppl/m/n/10.95 (+20) ge ele-ment-ma-tri-cer-ne oven i hin-an-den på de DOF, 
+ele-men-ter-ne de-ler (su-per-po-si-tion).
  []
 
-! Extra }, or forgotten endgroup.
-<argument> ...@eqnnum {)}{rightprotrusion {)}}}}}}
-                                                  MT@gdef@n {MT@patch@undo@@...
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> gdef 
-                     
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-<argument> ...MT@patches@def {,footnote}MT@gdef@n 
-                                                  {MT@patch@@footnote}{MT@if...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-MT@patch@patch ...>MT@remember@patch {#1}patchcmd 
-                                                  #1{#2}{#3}relax MT@patch@o...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-H@@footnotetext ...p@footnoteendcsname @thefnmark 
-                                                  }color@begingroup toggletr...
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Use of endgroup doesn't match its definition.
-wrong@fontshape ...try@load@fontshape endgroup fi 
-                                                  fi fi @font@warning {Font ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-wrong@fontshape ...try@load@fontshape endgroup fi 
-                                                  fi fi @font@warning {Font ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-wrong@fontshape ...try@load@fontshape endgroup fi 
-                                                  fi fi @font@warning {Font ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-wrong@fontshape ...try@load@fontshape endgroup fi 
-                                                  fi fi @font@warning {Font ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-wrong@fontshape ...try@load@fontshape endgroup fi 
-                                                  fi fi @font@warning {Font ...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra else.
-define@newfont ...name relax wrong@fontshape else 
-                                                  extract@font fi endgroup 
-l.84 \begin{document}
-                     
-I'm ignoring this; it doesn't match any \if.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-glb@settings ... glb@currsize f@size endgroup the 
-                                                  every@math@size fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing { inserted.
-<to be read again> 
-                   let 
-l.84 \begin{document}
-                     
-A left brace was mandatory here, so I've put one in.
-You might want to delete and/or insert some corrections
-so that I will find a matching right brace soon.
-(If you're confused by all this, try typing `I}' now.)
-
-! Extra }, or forgotten endgroup.
-@textsuperscript ...ontsize sf@size sf@size #1}}}}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten endgroup.
-@makefnmark ...perscript {normalfont @thefnmark }}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten endgroup.
-@makefntext ...dent hb@xt@ 1.8em{hss @makefnmark }
-                                                  #1
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> raise 
-                      
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-Missing character: There is no e in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no c in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no c in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no e in font msbm10!
-Missing character: There is no c in font msbm10!
-! Extra }, or forgotten endgroup.
-Hy@raisedlink ...aceFactor #1Hy@SaveSpaceFactor }}
-                                                  Hy@RestoreSpaceFactor fi 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Use of endgroup doesn't match its definition.
-H@@footnotetext ... strutbox }par color@endgroup }
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-H@@footnotetext ...p@footnoteendcsname @thefnmark 
-                                                  }color@begingroup toggletr...
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-pickup@font ... font@name relax define@newfont fi 
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-glb@settings ... glb@currsize f@size endgroup the 
-                                                  every@math@size fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing { inserted.
-<to be read again> 
-                   let 
-l.84 \begin{document}
-                     
-A left brace was mandatory here, so I've put one in.
-You might want to delete and/or insert some corrections
-so that I will find a matching right brace soon.
-(If you're confused by all this, try typing `I}' now.)
-
-! Extra }, or forgotten endgroup.
-@textsuperscript ...ontsize sf@size sf@size #1}}}}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten endgroup.
-@makefnmark ...perscript {normalfont @thefnmark }}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten endgroup.
-@makefntext ...dent hb@xt@ 1.8em{hss @makefnmark }
-                                                  #1
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> raise 
-                      
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra }, or forgotten endgroup.
-Hy@raisedlink ...aceFactor #1Hy@SaveSpaceFactor }}
-                                                  Hy@RestoreSpaceFactor fi 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Math formula deleted: Insufficient extension fonts.
-<recently read> $
-                 
-l.84 \begin{document}
-                     
-Sorry, but I can't typeset math unless \textfont 3
-and \scriptfont 3 and \scriptscriptfont 3 have all
-the \fontdimen values needed in math extension fonts.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Use of endgroup doesn't match its definition.
-H@@footnotetext ... strutbox }par color@endgroup }
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-MT@patch@patch ...>MT@remember@patch {#1}patchcmd 
-                                                  #1{#2}{#3}relax MT@patch@o...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-H@@mpfootnotetext ...footnoteendcsname @thefnmark 
-                                                  }color@begingroup toggletr...
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Undefined control sequence.
-<argument> normalfont @thefnmark 
-                                 
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Extra }, or forgotten $.
-@textsuperscript ...fontsize sf@size sf@size #1}}}
-                                                  }
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@textsuperscript ...ontsize sf@size sf@size #1}}}}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@makefnmark ...perscript {normalfont @thefnmark }}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@makefntext ...dent hb@xt@ 1.8em{hss @makefnmark }
-                                                  #1
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> raise 
-                      
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra }, or forgotten endgroup.
-Hy@raisedlink ...aceFactor #1Hy@SaveSpaceFactor }}
-                                                  Hy@RestoreSpaceFactor fi 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Math formula deleted: Insufficient extension fonts.
-<recently read> $
-                 
-l.84 \begin{document}
-                     
-Sorry, but I can't typeset math unless \textfont 3
-and \scriptfont 3 and \scriptscriptfont 3 have all
-the \fontdimen values needed in math extension fonts.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Use of endgroup doesn't match its definition.
-H@@mpfootnotetext ...trutbox }par color@endgroup }
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-H@@mpfootnotetext ...footnoteendcsname @thefnmark 
-                                                  }color@begingroup toggletr...
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Undefined control sequence.
-<argument> normalfont @thefnmark 
-                                 
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Extra }, or forgotten $.
-@textsuperscript ...fontsize sf@size sf@size #1}}}
-                                                  }
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@textsuperscript ...ontsize sf@size sf@size #1}}}}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@makefnmark ...perscript {normalfont @thefnmark }}
-                                                  
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-@makefntext ...dent hb@xt@ 1.8em{hss @makefnmark }
-                                                  #1
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> raise 
-                      
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra }, or forgotten endgroup.
-Hy@raisedlink ...aceFactor #1Hy@SaveSpaceFactor }}
-                                                  Hy@RestoreSpaceFactor fi 
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing endgroup inserted.
-<inserted text> 
-                endgroup 
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Math formula deleted: Insufficient extension fonts.
-<recently read> $
-                 
-l.84 \begin{document}
-                     
-Sorry, but I can't typeset math unless \textfont 3
-and \scriptfont 3 and \scriptscriptfont 3 have all
-the \fontdimen values needed in math extension fonts.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.84 \begin{document}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Use of endgroup doesn't match its definition.
-H@@mpfootnotetext ...trutbox }par color@endgroup }
-                                                  
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Extra }, or forgotten endgroup.
-<argument> ...ignorespaces leftprotrusion }}}}}}}}
-                                                  MT@gdef@n {MT@patch@undo@@...
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> gdef 
-                     
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-<argument> ...MT@patches@def {,verbatim}MT@gdef@n 
-                                                  {MT@patch@@verbatim}{MT@ap...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<argument> MT@patch@undo@@MT@patch@name 
-                                        
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-MT@append@patch ...MT@remember@patch {#1}apptocmd 
-                                                  #1{#2}relax MT@patch@okfalse 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-addpenalty ...ipb fi vskip @tempskipa endgroup fi 
-                                                  fi fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Extra else.
-@item ...ace @topsep addvspace {-parskip }fi else 
-                                                  addpenalty @itempenalty ad...
-l.84 \begin{document}
-                     
-I'm ignoring this; it doesn't match any \if.
-
-! Use of endgroup doesn't match its definition.
-addpenalty ...ipb fi vskip @tempskipa endgroup fi 
-                                                  fi fi 
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   {
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   }
-l.84 \begin{document}
-                     
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
-
-! Bad register code (504627).
-<inserted text> ...lobal @inlabelfalse {setbox z@ 
-                                                  lastbox ifvoid z@ kern -it...
-l.84 \begin{document}
-                     
-A register number must be between 0 and 32767.
-I changed this one to zero.
-
-! Bad register code (504627).
-<inserted text> ...e {setbox z@ lastbox ifvoid z@ 
-                                                  kern -itemindent fi }box @...
-l.84 \begin{document}
-                     
-A register number must be between 0 and 32767.
-I changed this one to zero.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                `{leavevmode kern z@ char ``}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<to be read again> endgroup def `
-                                 {leavevmode kern z@ char ``}
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                <{leavevmode kern z@ char `<}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<to be read again> endgroup def <
-                                 {leavevmode kern z@ char `<}
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                >{leavevmode kern z@ char `>}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<to be read again> endgroup def >
-                                 {leavevmode kern z@ char `>}
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                ,{leavevmode kern z@ char `,}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<to be read again> endgroup def ,
-                                 {leavevmode kern z@ char `,}
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                '{leavevmode kern z@ char `'}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.84 \begin{document}
-                     
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Use of endgroup doesn't match its definition.
-<to be read again> endgroup def 
-                                -{leavevmode kern z@ char `-}
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Undefined control sequence.
-<to be read again> endgroup def -
-                                 {leavevmode kern z@ char `-}
-l.84 \begin{document}
-                     
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Extra }, or forgotten endgroup.
-<argument> ... {microtypesetup {activate=false}}}}
-                                                  MT@gdef@n {MT@patch@undo@@...
-l.84 \begin{document}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Use of endgroup doesn't match its definition.
-<recently read> gdef 
-                     
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-MT@setup@ ...@cmds {{ocolor }}}}MT@with@package@T 
-                                                  {csquotes} {@ifclassloaded...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! Use of endgroup doesn't match its definition.
-MT@setup@ ...eck@cmds {{eenquote }}}g@addto@macro 
-                                                  MT@prot@check@cmds {{etext...
-l.84 \begin{document}
-                     
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-
-! TeX capacity exceeded, sorry [grouping levels=255].
-<recently read> {
-                 
-l.84 \begin{document}
-                     
-If you really absolutely need more capacity,
-you can ask a wizard to enlarge me.
-
- 
+[11]
+
+LaTeX Warning: Citation 'smalleyWhatTestDrivenDevelopment2025' on page 12 undef
+ined on input line 408.
+
+
+LaTeX Warning: Citation 'HowFiniteElement' on page 12 undefined on input line 4
+11.
+
+
+LaTeX Warning: Citation 'beckerBuiltFiniteElementSolver2026' on page 12 undefin
+ed on input line 411.
+
+[12]
+
+LaTeX Warning: Citation 'atlassianWhatMinimumViable' on page 13 undefined on in
+put line 422.
+
+
+Overfull \hbox (66.14922pt too wide) in paragraph at lines 422--423
+\T1/ppl/m/n/10.95 (-20) Der la-ves et \T1/ppl/m/it/10.95 (-20) Mini-mum Vi-ab-l
+e Pro-duct \T1/ppl/m/n/10.95 (-20) (MVP) for at hol-de pro-jek-tet over-sku-e-l
+igt. ([])
+ []
+
+[13]
+
+LaTeX Warning: Citation 'mfgrobotsS250GD' on page 14 undefined on input line 48
+3.
+
+[14]
+<Test1_Validation.png, id=549, 173.14688pt x 104.64093pt>
+File: Test1_Validation.png Graphic file (type png)
+<use Test1_Validation.png>
+Package pdftex.def Info: Test1_Validation.png  used on input line 490.
+(pdftex.def)             Requested size: 184.37119pt x 111.42657pt.
+ [15 <./Test1_Validation.png>]
+\pydata@fh@0=\write8
+\openout8 = `_28A7E2D07553A70B039BB585895E0BF0.data.minted'.
+
+runsystem(latexminted config  --timestamp 20261217191935 28A7E2D07553A70B039BB5
+85895E0BF0)...executed safely (allowed).
+
+
+(./_28A7E2D07553A70B039BB585895E0BF0.config.minted)
+runsystem(latexminted cleanconfig  --timestamp 20261217191935 28A7E2D07553A70B0
+39BB585895E0BF0)...executed safely (allowed).
+
+
+(./_minted/default.style.minted)
+(./_minted/135DD01A711963A74ED34B78953EA041.highlight.minted
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 1.
+
+
+(/usr/share/texmf-dist/tex/latex/inconsolata/t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 1.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
+(Font)              scaled to size 10.0pt on input line 2.
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.95pt on input line 521.
+
+(./_minted/BA0B349F0857E9E15AD21B70E3186224.highlight.minted [16{/usr/share/tex
+mf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}])
+<F=Ku_CSTKvadrat.png, id=584, 333.49594pt x 264.99pt>
+File: F=Ku_CSTKvadrat.png Graphic file (type png)
+<use F=Ku_CSTKvadrat.png>
+Package pdftex.def Info: F=Ku_CSTKvadrat.png  used on input line 532.
+(pdftex.def)             Requested size: 276.58273pt x 219.76778pt.
+ [17 <./F=Ku_CSTKvadrat.png>] [18]
+<Skitse_af_beslag.jpg, id=610, 873.2625pt x 816.04875pt>
+File: Skitse_af_beslag.jpg Graphic file (type jpg)
+<use Skitse_af_beslag.jpg>
+Package pdftex.def Info: Skitse_af_beslag.jpg  used on input line 580.
+(pdftex.def)             Requested size: 253.50613pt x 236.89711pt.
+<eksperiment/opstilling_1.jpg, id=611, 1204.5pt x 1606.0pt>
+File: eksperiment/opstilling_1.jpg Graphic file (type jpg)
+<use eksperiment/opstilling_1.jpg>
+Package pdftex.def Info: eksperiment/opstilling_1.jpg  used on input line 584.
+(pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
+<eksperiment/opstilling_2.jpg, id=612, 1204.5pt x 1606.0pt>
+File: eksperiment/opstilling_2.jpg Graphic file (type jpg)
+<use eksperiment/opstilling_2.jpg>
+Package pdftex.def Info: eksperiment/opstilling_2.jpg  used on input line 585.
+(pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
+ [19 <./Skitse_af_beslag.jpg>] [20 <./eksperiment/opstilling_1.jpg> <./eksperim
+ent/opstilling_2.jpg>] [21]
+<Simulering_tegning.png, id=636, 387.4475pt x 461.725pt>
+File: Simulering_tegning.png Graphic file (type png)
+<use Simulering_tegning.png>
+Package pdftex.def Info: Simulering_tegning.png  used on input line 656.
+(pdftex.def)             Requested size: 297.2536pt x 354.24005pt.
+ [22 <./Simulering_tegning.png>]
+
+LaTeX Warning: Citation 'simscaleDeflection' on page 23 undefined on input line
+ 690.
+
+[23] [24]
+Underfull \hbox (badness 1147) in paragraph at lines 738--738
+[]|\T1/ppl/m/n/10.95 (+20) Afstand $\OML/zplm/m/it/10.95 L$ \T1/ppl/m/n/10.95 (
++20) til klem-
+ []
+
+[25] [26] [27]
+
+LaTeX Warning: Citation 'WhatFEAFinite' on page 28 undefined on input line 785.
+
+
+[28]
+
+LaTeX Warning: Citation 'bathe2094lec10' on page 29 undefined on input line 790
+.
+
+
+LaTeX Warning: Citation 'MassSpringDamper' on page 29 undefined on input line 7
+98.
+
+
+LaTeX Warning: Citation 'SoftbodiesRapier' on page 29 undefined on input line 7
+98.
+
+[29]
+
+LaTeX Warning: Citation 'sandiaDynamics' on page 30 undefined on input line 801
+.
+
+
+LaTeX Warning: Citation 'songImplicitIntegration' on page 30 undefined on input
+ line 801.
+
+
+LaTeX Warning: Citation 'inverseDeformationFEniCS' on page 30 undefined on inpu
+t line 806.
+
+[30] [31]
+
+LaTeX Warning: Empty bibliography on input line 823.
+
+
+Package hyperref Warning: The anchor of a bookmark and its parent's must not
+(hyperref)                be the same. Added a new anchor on input line 828.
+
+
+Underfull \hbox (badness 3291) in paragraph at lines 836--837
+[]\T1/ppl/m/n/10.95 (+20) Siemens; Fi-nit ele-men-t-a-na-ly-se https://www.siem
+ens.com/da-dk/technology/finite-
+ []
+
+[32] (./_minted/235846A1D6D024ECB948A62AA56CDE5E.highlight.minted
+
+LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
+(Font)              using `T1/zi4/m/n' instead on input line 19.
+
+LaTeX Font Info:    Font shape `T1/zi4/m/it' will be
+(Font)              scaled to size 10.0pt on input line 19.
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 6.0pt on input line 19.
+[33] [34] [35] [36] [37] [38] [39] [40]
+LaTeX Font Info:    Trying to load font information for TS1+zi4 on input line 3
+84.
+
+(/usr/share/texmf-dist/tex/latex/inconsolata/ts1zi4.fd
+File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
+)
+
+LaTeX Font Warning: Font shape `TS1/zi4/m/it' undefined
+(Font)              using `TS1/zi4/m/n' instead
+(Font)              for symbol `textquotesingle' on input line 384.
+
+LaTeX Font Info:    Font shape `TS1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 384.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TS1/zi4/m/it' will be
+(Font)              scaled to size 10.0pt on input line 384.
+[41{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [42]
+[43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]) [55] (./SOP.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were undefined references.
+
+Package rerunfilecheck Info: File `SOP.out' has not changed.
+(rerunfilecheck)             Checksum: 490D9B8EFAC0EEAB78693DBACD1872DB;14107.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                SOP
+(biblatex)                and rerun LaTeX afterwards.
+
+Package logreq Info: Writing requests to 'SOP.run.xml'.
+\openout1 = `SOP.run.xml'.
+
+ ) 
 Here is how much of TeX's memory you used:
- 42322 strings out of 468904
- 882308 string characters out of 5454205
- 1748519 words of memory out of 5000000
- 70493 multiletter control sequences out of 15000+600000
- 633218 words of font info for 57 fonts, out of 8000000 for 9000
+ 46236 strings out of 468904
+ 951432 string characters out of 5454205
+ 1907286 words of memory out of 5000000
+ 73448 multiletter control sequences out of 15000+600000
+ 739020 words of font info for 545 fonts, out of 8000000 for 9000
  350 hyphenation exceptions out of 8191
- 781i,205n,776p,692b,1570s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
+ 84i,17n,117p,1421b,2834s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb></
+usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></usr/
+share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></
+usr/share/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/share/texmf-d
+ist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
+helvetic/uhvr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb
+></usr/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texmf-d
+ist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
+palatino/uplri8a.pfb>
+Output written on SOP.pdf (58 pages, 2491091 bytes).
+PDF statistics:
+ 933 PDF objects out of 1000 (max. 8388607)
+ 814 compressed objects within 9 object streams
+ 207 named destinations out of 1000 (max. 500000)
+ 138991 words of extra memory for PDF output out of 154059 (max. 10000000)
+

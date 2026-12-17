@@ -86,7 +86,6 @@
     </requires>
     <requires type="editable">
       <file>SOP_Lib.bib</file>
-      <file>SOP_tilfoejelser.bib</file>
     </requires>
   </external>
 </requests>
