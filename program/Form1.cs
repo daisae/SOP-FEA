@@ -3,9 +3,9 @@ namespace SOP_FEA
     using MathNet.Numerics;
     using MathNet.Numerics.LinearAlgebra;
     using MathNet.Numerics.LinearAlgebra.Double;
-    using System.Numerics;
     using System.Xml.Linq;
     using static MathNet.Numerics.Precision;
+    using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
     public partial class Form1 : Form
     {
@@ -32,7 +32,8 @@ namespace SOP_FEA
 
                 */
 
-                Test.KørAlle();
+                Test.Test_alle();
+                
             };
         }
 
@@ -161,12 +162,17 @@ namespace SOP_FEA
         // Programmet skal kunne håndtere 2D noder og CST elementer.
         // Test 3: Red - Programmet skal lave 3 noder 1 TrekantElement, og vise at den totale mængde af DOF vil være 6. (3noder * 2DOF for hver.)
 
-        public static void KørAlle()
+        public static void Test_alle()
         {
             Test3TrekantTestDOF();
             Test4_DMatrix();
             Test5_ArealOgB();
             Test6_KeCST();
+            Test7_GlobalStiffness();
+            Test8_Træk();
+            Test9_Spænding();
+            Test10_Farve();
+
         }
 
         private static void Test3TrekantTestDOF()
@@ -258,7 +264,103 @@ namespace SOP_FEA
 
         }
 
+        // Nyt testlegeme; 2 CST sat sammen til et kvadrat
+        //  3 ------- 2
+        //  |  T2   / |
+        //  |     /   |
+        //  |   /  T1 |
+        //  0 ------- 1
+        private static Mesh Kvadrat(double E, double nu, double dybde)
+        {
+            var noder = new List<Node2Dof>
+            {
+            new Node2Dof(0, 0, 0),
+            new Node2Dof(1, 1, 0),
+            new Node2Dof(2, 1, 1),
+            new Node2Dof(3, 0, 1)
+            };
+            var elementer = new List<CST>
+            {
+            new CST(0, 0, 1, 2, dybde, E, nu),
+            new CST(1, 0, 2, 3, dybde, E, nu)};
+            return new Mesh(noder, elementer);
+        }
 
+        //Test 7 red: Programmet skal kunne samle elementmatricerne i en 8x8 matrix.
+
+        public static void Test7_GlobalStiffness()
+        {
+            Mesh mesh = Kvadrat(1, 0, 1);
+            Matrix<double> K = CstBeregn.Global(mesh);
+
+            Tjek(K.ColumnCount == 8 && K.RowCount == 8, $"Test 7: K skal være 8x8; {K.RowCount}x{K.ColumnCount}");
+            Tjek(Math.Abs(K[0, 0] - 0.75) < 1e-9, $"Test 7: K[0,0] skal være 0.75, {K[0, 0]}");
+            Tjek(K.IsSymmetric(), "Test 7: K skal være symmetrisk"); // Chekker ikke RowCount og ColumnCount kun index.
+
+            // Tjekker for fejl i meshberegning ved at rykke kvadratet og beregne længden af kraftvektoren' (L2, er vektorlængde af hvilkårlig dimension, mens L bare er euklidisk)
+            var u = DenseVector.OfArray(new double[] { 1, 1, 1, 1, 1, 1, 1, 1 });
+            Tjek((K * u).L2Norm() < 1e-9, "Test 7: Stivlegemebevægelse giver kræfter");
+        }
+
+        // Test 8 red
+        // En plade fastgjort på venstre side og trukket fra højre.
+
+        public static void Test8_Træk()
+        {
+            Mesh mesh = Kvadrat(1.0, 0.3, 1.0);
+            Matrix<double> K = CstBeregn.Global(mesh);
+
+            // Kraft 1 i x fordelt på de to noder på højre kant (node 1 og 2).
+            var F = Vector<double>.Build.Dense(mesh.DofCount);
+            F[mesh.FetchDofX(1)] = 0.5;
+            F[mesh.FetchDofX(2)] = 0.5;
+
+            // Randbetingelser: DOF-nummer -> påtvunget forskydning.
+            var rb_dict = new Dictionary<int, double>
+            {
+                // node 0 er fastgjort i x og y (trekant-betingelse)
+                { mesh.FetchDofX(0), 0.0 },
+                { mesh.FetchDofY(0), 0.0 },
+                // node 0 er fastgjort i x og y (trekant med hjul - betingelse)
+                { mesh.FetchDofX(3), 0.0 }
+            };
+
+            Vector<double> u = CstBeregn.Løs(K, F, rb_dict);
+
+            Tjek(Math.Abs(u[mesh.FetchDofX(1)] - 1.0) < 1e-9, $"Test 8: ux node 1 skal være 1, {u[mesh.FetchDofX(1)]}");
+            Tjek(Math.Abs(u[mesh.FetchDofX(2)] - 1.0) < 1e-9, $"Test 8: ux node 2 skal være 1, {u[mesh.FetchDofX(2)]}");
+            Tjek(Math.Abs(u[mesh.FetchDofY(2)] + 0.3) < 1e-9, $"Test 8: uy node 2 skal være -0.3, {u[mesh.FetchDofY(2)]}");
+
+            // Printer bare formelen drejet 90grader
+            MessageBox.Show($"{F.ToRowMatrix()} \r\n = \r\n {K.Transpose()} \r\n {u.ToRowMatrix()}");
+        }
+
+        // Test 9 Red: Spænding i hvert element ved brug af von Mises.
+        // Forskydninger fra test 8 anvendes: ux = x, uy = -0.3*y => eps = [1, -0.3, 0] => sigma = [1, 0, 0]
+        public static void Test9_Spænding()
+        {
+            Mesh mesh = Kvadrat(1.0, 0.3, 1.0);
+            // u[4] er ca. 2e-19 hvilket er approx 0.
+            Vector<double> u = DenseVector.OfArray(new double[] { 0, 0, 1, 0, 1, -0.3, 0, -0.3 });
+
+            foreach (CST cst in mesh.Elementer)
+            {
+                Vector<double> sig = CstBeregn.Spænding(mesh, cst, u);
+                Tjek(Math.Abs(sig[0] - 1.0) < 1e-9, $"Test 9: sigma_x skal være 1, {sig[0]}");
+                Tjek(Math.Abs(sig[1]) < 1e-9, $"Test 9: sigma_y skal være 0, {sig[1]}");
+                Tjek(Math.Abs(sig[2]) < 1e-9, $"Test 9: tau_xy skal være 0, {sig[2]}");
+                Tjek(Math.Abs(CstBeregn.VonMises(sig) - 1.0) < 1e-9, $"Test 9: von Mises skal være 1; Aktuel = {CstBeregn.VonMises(sig)}");
+            }
+        }
+
+        // Test 10 Red: Farveskala: 0 = blå, 1 = rød.
+        public static void Test10_Farve()
+        {
+            Color lav = CstBeregn.Spektrum(0.0);
+            Color max = CstBeregn.Spektrum(1.0);
+            Tjek(lav.R == 0 && lav.G == 0 && lav.B == 255, $"Test 10: 0 skal være blå, {lav}");
+            Tjek(max.R == 255 && max.G == 0 && max.B == 0, $"Test 10: 1 skal være rød, {max}");
+        }
 
     }
 
@@ -423,20 +525,123 @@ namespace SOP_FEA
             return Ke;
         }
 
-        /*
+        // Test 7 green
+        // Beregning af global stivhedsmatrix
+        public static Matrix<double> Global(Mesh mesh)
+        {
+            // Bygger (Build) matrix fyldt med 0.
+            Matrix<double> K = Matrix<double>.Build.Dense(mesh.DofCount, mesh.DofCount);
+
+            foreach(CST cst in mesh.Elementer)
+            {
+                Node2Dof n1 = mesh.FetchNode(cst.N1Id);
+                Node2Dof n2 = mesh.FetchNode(cst.N2Id);
+                Node2Dof n3 = mesh.FetchNode(cst.N3Id);
+
+                Matrix<double> ke = Ke(n1, n2, n3, cst);
+
+                //Et elements DOF og deres placering i det globade matrix bestemmes.
+                int[] dof = {
+                    mesh.FetchDofX(cst.N1Id),
+                    mesh.FetchDofY(cst.N1Id),
+                    mesh.FetchDofX(cst.N2Id),
+                    mesh.FetchDofY(cst.N2Id),
+                    mesh.FetchDofX(cst.N3Id),
+                    mesh.FetchDofY(cst.N3Id)
+                };
+
+                // Antal KeCST DOF er 6
+                for (int r = 0; r < 6; r++) {
+                    for (int c = 0; c < 6; c++) {
+                        // Adderer elementets værdier på den globale matrix, her er += anvendt siden der er overlap.
+                        K[dof[r], dof[c]] += ke[r, c];
+                    }
+                }
+            }
+            return K;
+        }
+
+        // Test 8 green
+        // Randbetingelser
+        public static Vector<double> Løs(Matrix<double> k, Vector<double> f, Dictionary<int, double> rbDict)
+        {
+            // Kopier de originale matricer.
+            Matrix<double> K = k.Clone();
+            Vector<double> F = f.Clone();
+
+            // Flytter led med kendte forskydninger over på højre side; F =  - K[u,rb] * u_rb
+            foreach (var rb in rbDict)
+            {
+                for (int r = 0; r < F.Count; r++)
+                    F[r] -= K[r, rb.Key] * rb.Value;
+
+            }
+
+            foreach (var rb in rbDict)
+            {
+                // For hver index i F.
+                for (int i = 0; i < F.Count; i++)
+                {
+                    // Erstatter hele kolonne og række med værdien af randbetingelsen af samme index i kraftvektoren. F.eks. F[2] = 0 => Alle K[2,..] = 0 & Alle K[..,2] = 0
+                    K[rb.Key, i] = 0.0;
+                    K[i, rb.Key] = 0.0;
+                }
 
 
-        //Test 4: Global beregning af stivhedsmatricen
-        // Programmet skal kunne samle elementmatricer af alle størrelser i en global matrix.
+                //Hvis man holder sig til eksemplet herover så er F[,2,2] = 1.
+                K[rb.Key, rb.Key] = 1.0;
+                F[rb.Key] = rb.Value;
 
-        public static (Matrix<double>, Vector<double> F) AssembleGlobalMatrix(
-                List<Node> noder,
-                List<Element> elementer,
-                Dictionary<int,double> nodalKræfter //Kraften der er påført på noder. Anvender Dictionary for at ungå lineær søgning gennem arrays/Lister, da det er bekosteligt.
-                )
-
-        */
+                // Nu er 1 den eneste værdi på kollonen og rækken så u[2]*1=0
+            }
 
 
-    } }
+            // Anvender MathNet's solve funktion (LU-dekomposition) Kilde: https://numerics.mathdotnet.com/LinearEquations
+            return K.Solve(F);
+        }
+
+        //Test 9 green
+        // Spænding i et element er Hookes lov:
+        // sigma = D * epsilon
+        // sigma = D * B * u_e.
+        // Returnerer [sigma_x, sigma_y, tau_xy]. //Sigma er normalspænding og tau er forskydningspænding (shear)
+        public static Vector<double> Spænding(Mesh mesh, CST cst, Vector<double> u)
+        {
+            Node2Dof n1 = mesh.FetchNode(cst.N1Id);
+            Node2Dof n2 = mesh.FetchNode(cst.N2Id);
+            Node2Dof n3 = mesh.FetchNode(cst.N3Id);
+
+            // Henter elementets 6 forskydninger ud af den globale vektor.
+            Vector<double> ue = DenseVector.OfArray(new double[] {
+            u[mesh.FetchDofX(cst.N1Id)], u[mesh.FetchDofY(cst.N1Id)],
+            u[mesh.FetchDofX(cst.N2Id)], u[mesh.FetchDofY(cst.N2Id)],
+            u[mesh.FetchDofX(cst.N3Id)], u[mesh.FetchDofY(cst.N3Id)] });
+
+            var sigma = D(cst.E, cst.nu) * B(n1, n2, n3) * ue;
+
+            return sigma;
+        }
+
+        //Test 9 green
+        // Von Mises-spænding for plan spænding.
+        public static double VonMises(Vector<double> s)
+        {
+            return Math.Sqrt(s[0] * s[0] - s[0] * s[1] + s[1] * s[1] + 3 * s[2] * s[2]);
+        }
+
+        //Test 10 green: farver
+        public static Color Spektrum(double t)
+        {
+            Color c; 
+            t = Math.Clamp(t, 0.0, 1.0);
+            if (t < 0.5) // Blue -> Green
+                c = Color.FromArgb(0, (int)(255 * t), (int)(255 - 255 * t));
+            else //Green -> Blue
+                c = Color.FromArgb((int)(255 * t), (int)(255 - 255 * t), 0);
+            return c;
+        }
+
+
+    }
+}
 
