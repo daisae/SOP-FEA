@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  16 DEC 2026 09:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  17 DEC 2026 17:16
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -566,7 +566,54 @@ File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
 topaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/usr/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+)))
+(/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
+shapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/share/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multip
+art.code.tex
+File: pgflibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodepartlowerbox=\box77
+\pgfnodeparttwobox=\box78
+\pgfnodepartthreebox=\box79
+\pgfnodepartfourbox=\box80
+\pgfnodeparttwentybox=\box81
+\pgfnodepartnineteenbox=\box82
+\pgfnodeparteighteenbox=\box83
+\pgfnodepartseventeenbox=\box84
+\pgfnodepartsixteenbox=\box85
+\pgfnodepartfifteenbox=\box86
+\pgfnodepartfourteenbox=\box87
+\pgfnodepartthirteenbox=\box88
+\pgfnodeparttwelvebox=\box89
+\pgfnodepartelevenbox=\box90
+\pgfnodeparttenbox=\box91
+\pgfnodepartninebox=\box92
+\pgfnodeparteightbox=\box93
+\pgfnodepartsevenbox=\box94
+\pgfnodepartsixbox=\box95
+\pgfnodepartfivebox=\box96
+))
+(/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
+shapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/share/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geomet
+ric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/usr/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen283
+\pgfarrowlength=\dimen284
+\pgfarrowwidth=\dimen285
+\pgfarrowlinewidth=\dimen286
+)
+(/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
+positioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
 \f@nch@headwidth=\skip57
@@ -589,9 +636,9 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \enitkv@toks@=\toks44
 \labelindent=\skip71
-\enit@outerparindent=\dimen283
+\enit@outerparindent=\dimen287
 \enit@toks=\toks45
-\enit@inbox=\box77
+\enit@inbox=\box97
 \enit@count@id=\count340
 \enitdp@description=\count341
 )
@@ -600,15 +647,15 @@ Package: setspace 2022/12/04 v6.7b set line spacing
 )
 (/usr/share/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
-\ttl@box=\box78
+\ttl@box=\box98
 \beforetitleunit=\skip72
 \aftertitleunit=\skip73
-\ttl@plus=\dimen284
-\ttl@minus=\dimen285
+\ttl@plus=\dimen288
+\ttl@minus=\dimen289
 \ttl@toksa=\toks46
-\titlewidth=\dimen286
-\titlewidthlast=\dimen287
-\titlewidthfirst=\dimen288
+\titlewidth=\dimen290
+\titlewidthlast=\dimen291
+\titlewidthfirst=\dimen292
 )
 (/usr/share/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
@@ -650,7 +697,7 @@ Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen289
+\@linkdim=\dimen293
 \Hy@linkcounter=\count343
 \Hy@pagecounter=\count344
 
@@ -679,7 +726,7 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
 \c@Hy@tempcnt=\count346
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen290
+\XeTeXLinkMargin=\dimen294
 
 (/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -689,8 +736,8 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
 \Fld@menulength=\count347
-\Field@Width=\dimen291
-\Fld@charsize=\dimen292
+\Field@Width=\dimen295
+\Fld@charsize=\dimen296
 Package hyperref Info: Hyper figures OFF on input line 6084.
 Package hyperref Info: Link nesting OFF on input line 6089.
 Package hyperref Info: Hyper index ON on input line 6092.
@@ -730,8 +777,8 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count353
 \calc@Bcount=\count354
-\calc@Adimen=\dimen293
-\calc@Bdimen=\dimen294
+\calc@Adimen=\dimen297
+\calc@Bdimen=\dimen298
 \calc@Askip=\skip75
 \calc@Bskip=\skip76
 LaTeX Info: Redefining \setlength on input line 86.
@@ -741,32 +788,72 @@ LaTeX Info: Redefining \addtolength on input line 87.
 )
 (/usr/share/texmf-dist/tex/latex/eso-pic/eso-pic.sty
 Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
-\ESO@tempdima=\dimen295
-\ESO@tempdimb=\dimen296
+\ESO@tempdima=\dimen299
+\ESO@tempdimb=\dimen300
 )
-\AM@pagewidth=\dimen297
-\AM@pageheight=\dimen298
-\AM@fboxrule=\dimen299
+\AM@pagewidth=\dimen301
+\AM@pageheight=\dimen302
+\AM@fboxrule=\dimen303
 
 (/usr/share/texmf-dist/tex/latex/pdfpages/pppdftex.def
 File: pppdftex.def 2025/07/23 v0.6g Pdfpages driver for pdfTeX (AM)
 )
 \pdfpages@includegraphics@status=\count356
-\AM@pagebox=\box79
+\AM@pagebox=\box99
 \AM@global@opts=\toks47
 \AM@pagecnt=\count357
 \AM@toc@title=\toks48
 \AM@lof@heading=\toks49
 \c@AM@survey=\count358
-\AM@templatesizebox=\box80
+\AM@templatesizebox=\box100
 )
 (/usr/share/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count359
 \float@exts=\toks50
-\float@box=\box81
+\float@box=\box101
 \@float@everytoks=\toks51
-\@floatcapt=\box82
+\@floatcapt=\box102
+)
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen304
+\lightrulewidth=\dimen305
+\cmidrulewidth=\dimen306
+\belowrulesep=\dimen307
+\belowbottomsep=\dimen308
+\aboverulesep=\dimen309
+\abovetopsep=\dimen310
+\cmidrulesep=\dimen311
+\cmidrulekern=\dimen312
+\defaultaddspace=\dimen313
+\@cmidla=\count360
+\@cmidlb=\count361
+\@aboverulesep=\dimen314
+\@belowrulesep=\dimen315
+\@thisruleclass=\count362
+\@lastruleclass=\count363
+\@thisrulewidth=\dimen316
+)
+(/usr/share/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen317
+\captionmargin=\dimen318
+\caption@leftmargin=\dimen319
+\caption@rightmargin=\dimen320
+\caption@width=\dimen321
+\caption@indent=\dimen322
+\caption@parindent=\dimen323
+\caption@hangindent=\dimen324
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count364
+\c@continuedfloat=\count365
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
 )
 (/usr/share/texmf-dist/tex/latex/minted/minted.sty
 Package: minted 2026/03/03 v3.8.0 Yet another Pygments shim for LaTeX
@@ -783,11 +870,11 @@ rb
 
 (/usr/share/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
 Package: fancyvrb 2025/07/28 4.6 verbatim text (tvz,hv)
-\FV@CodeLineNo=\count360
+\FV@CodeLineNo=\count366
 \FV@InFile=\read4
-\FV@TabBox=\box83
-\c@FancyVerbLine=\count361
-\FV@StepNumber=\count362
+\FV@TabBox=\box103
+\c@FancyVerbLine=\count367
+\FV@StepNumber=\count368
 \FV@OutFile=\write4
 )
 (/usr/share/texmf-dist/tex/latex/upquote/upquote.sty
@@ -796,48 +883,48 @@ tim
 )
 (/usr/share/texmf-dist/tex/latex/lineno/lineno.sty
 Package: lineno 2026/02/16 line numbers on paragraphs v5.7
-\linenopenalty=\count363
+\linenopenalty=\count369
 \output=\toks52
-\linenoprevgraf=\count364
-\linenumbersep=\dimen300
-\linenumberwidth=\dimen301
-\c@linenumber=\count365
-\c@pagewiselinenumber=\count366
-\c@LN@truepage=\count367
-\c@internallinenumber=\count368
-\c@internallinenumbers=\count369
-\quotelinenumbersep=\dimen302
-\bframerule=\dimen303
-\bframesep=\dimen304
-\bframebox=\box84
-\@LN@amsmath@ams@eqpen=\count370
+\linenoprevgraf=\count370
+\linenumbersep=\dimen325
+\linenumberwidth=\dimen326
+\c@linenumber=\count371
+\c@pagewiselinenumber=\count372
+\c@LN@truepage=\count373
+\c@internallinenumber=\count374
+\c@internallinenumbers=\count375
+\quotelinenumbersep=\dimen327
+\bframerule=\dimen328
+\bframesep=\dimen329
+\bframebox=\box104
+\@LN@amsmath@ams@eqpen=\count376
 )
-\c@FancyVerbWriteLine=\count371
-\c@FancyVerbBufferLine=\count372
-\c@FV@TrueTabGroupLevel=\count373
-\c@FV@TrueTabCounter=\count374
-\FV@TabBox@Group=\box85
-\FV@bgcolorstructbox=\box86
+\c@FancyVerbWriteLine=\count377
+\c@FancyVerbBufferLine=\count378
+\c@FV@TrueTabGroupLevel=\count379
+\c@FV@TrueTabCounter=\count380
+\FV@TabBox@Group=\box105
+\FV@bgcolorstructbox=\box106
 \FV@TmpLength=\skip78
-\c@FV@HighlightLinesStart=\count375
-\c@FV@HighlightLinesStop=\count376
-\FV@LoopCount=\count377
-\FV@NCharsBox=\box87
-\FV@BreakIndent=\dimen305
-\FV@BreakIndentNChars=\count378
-\FV@BreakSymbolSepLeft=\dimen306
-\FV@BreakSymbolSepLeftNChars=\count379
-\FV@BreakSymbolSepRight=\dimen307
-\FV@BreakSymbolSepRightNChars=\count380
-\FV@BreakSymbolIndentLeft=\dimen308
-\FV@BreakSymbolIndentLeftNChars=\count381
-\FV@BreakSymbolIndentRight=\dimen309
-\FV@BreakSymbolIndentRightNChars=\count382
-\c@FancyVerbLineBreakLast=\count383
-\FV@LineBox=\box88
-\FV@LineIndentBox=\box89
-\c@FV@BreakBufferDepth=\count384
-\FV@LineWidth=\dimen310
+\c@FV@HighlightLinesStart=\count381
+\c@FV@HighlightLinesStop=\count382
+\FV@LoopCount=\count383
+\FV@NCharsBox=\box107
+\FV@BreakIndent=\dimen330
+\FV@BreakIndentNChars=\count384
+\FV@BreakSymbolSepLeft=\dimen331
+\FV@BreakSymbolSepLeftNChars=\count385
+\FV@BreakSymbolSepRight=\dimen332
+\FV@BreakSymbolSepRightNChars=\count386
+\FV@BreakSymbolIndentLeft=\dimen333
+\FV@BreakSymbolIndentLeftNChars=\count387
+\FV@BreakSymbolIndentRight=\dimen334
+\FV@BreakSymbolIndentRightNChars=\count388
+\c@FancyVerbLineBreakLast=\count389
+\FV@LineBox=\box108
+\FV@LineIndentBox=\box109
+\c@FV@BreakBufferDepth=\count390
+\FV@LineWidth=\dimen335
 )
 (/usr/share/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
 Package: latex2pydata 2026/02/25 v0.7.0 latex2pydata - write data to file in Py
@@ -852,9 +939,9 @@ Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
 Package shellesc Info: Unrestricted shell escape enabled on input line 75.
 )
-\c@minted@FancyVerbLineTemp=\count385
+\c@minted@FancyVerbLineTemp=\count391
 \@float@every@listing=\toks55
-\c@listing=\count386
+\c@listing=\count392
 )
 (/usr/share/texmf-dist/tex/latex/tools/verbatim.sty
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
@@ -867,54 +954,54 @@ Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
 
 (/usr/share/texmf-dist/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count387
+\lrq@indent=\count393
 
 (/usr/share/texmf-dist/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-\c@tabx@nest=\count388
-\c@listtotal=\count389
-\c@listcount=\count390
-\c@liststart=\count391
-\c@liststop=\count392
-\c@citecount=\count393
-\c@citetotal=\count394
-\c@multicitecount=\count395
-\c@multicitetotal=\count396
-\c@instcount=\count397
-\c@maxnames=\count398
-\c@minnames=\count399
-\c@maxitems=\count400
-\c@minitems=\count401
-\c@citecounter=\count402
-\c@maxcitecounter=\count403
-\c@savedcitecounter=\count404
-\c@uniquelist=\count405
-\c@uniquename=\count406
-\c@refsection=\count407
-\c@refsegment=\count408
-\c@maxextratitle=\count409
-\c@maxextratitleyear=\count410
-\c@maxextraname=\count411
-\c@maxextradate=\count412
-\c@maxextraalpha=\count413
-\c@abbrvpenalty=\count414
-\c@highnamepenalty=\count415
-\c@lownamepenalty=\count416
-\c@maxparens=\count417
-\c@parenlevel=\count418
-\blx@tempcnta=\count419
-\blx@tempcntb=\count420
-\blx@tempcntc=\count421
-\c@blx@maxsection=\count422
-\blx@maxsegment@0=\count423
-\blx@notetype=\count424
-\blx@parenlevel@text=\count425
-\blx@parenlevel@foot=\count426
-\blx@sectionciteorder@0=\count427
-\blx@sectionciteorderinternal@0=\count428
-\blx@entrysetcounter=\count429
-\blx@biblioinstance=\count430
+\c@tabx@nest=\count394
+\c@listtotal=\count395
+\c@listcount=\count396
+\c@liststart=\count397
+\c@liststop=\count398
+\c@citecount=\count399
+\c@citetotal=\count400
+\c@multicitecount=\count401
+\c@multicitetotal=\count402
+\c@instcount=\count403
+\c@maxnames=\count404
+\c@minnames=\count405
+\c@maxitems=\count406
+\c@minitems=\count407
+\c@citecounter=\count408
+\c@maxcitecounter=\count409
+\c@savedcitecounter=\count410
+\c@uniquelist=\count411
+\c@uniquename=\count412
+\c@refsection=\count413
+\c@refsegment=\count414
+\c@maxextratitle=\count415
+\c@maxextratitleyear=\count416
+\c@maxextraname=\count417
+\c@maxextradate=\count418
+\c@maxextraalpha=\count419
+\c@abbrvpenalty=\count420
+\c@highnamepenalty=\count421
+\c@lownamepenalty=\count422
+\c@maxparens=\count423
+\c@parenlevel=\count424
+\blx@tempcnta=\count425
+\blx@tempcntb=\count426
+\blx@tempcntc=\count427
+\c@blx@maxsection=\count428
+\blx@maxsegment@0=\count429
+\blx@notetype=\count430
+\blx@parenlevel@text=\count431
+\blx@parenlevel@foot=\count432
+\blx@sectionciteorder@0=\count433
+\blx@sectionciteorderinternal@0=\count434
+\blx@entrysetcounter=\count435
+\blx@biblioinstance=\count436
 \labelnumberwidth=\skip79
 \labelalphawidth=\skip80
 \biblabelsep=\skip81
@@ -926,9 +1013,9 @@ File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 \blx@bcfin=\read6
 \blx@bcfout=\write5
 \blx@langwohyphens=\language33
-\c@mincomprange=\count431
-\c@maxcomprange=\count432
-\c@mincompwidth=\count433
+\c@mincomprange=\count437
+\c@maxcomprange=\count438
+\c@mincompwidth=\count439
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -939,74 +1026,74 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'ext-authoryear.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count434
-\c@savedafterword=\count435
-\c@annotator=\count436
-\c@savedannotator=\count437
-\c@author=\count438
-\c@savedauthor=\count439
-\c@bookauthor=\count440
-\c@savedbookauthor=\count441
-\c@commentator=\count442
-\c@savedcommentator=\count443
-\c@editor=\count444
-\c@savededitor=\count445
-\c@editora=\count446
-\c@savededitora=\count447
-\c@editorb=\count448
-\c@savededitorb=\count449
-\c@editorc=\count450
-\c@savededitorc=\count451
-\c@foreword=\count452
-\c@savedforeword=\count453
-\c@holder=\count454
-\c@savedholder=\count455
-\c@introduction=\count456
-\c@savedintroduction=\count457
-\c@namea=\count458
-\c@savednamea=\count459
-\c@nameb=\count460
-\c@savednameb=\count461
-\c@namec=\count462
-\c@savednamec=\count463
-\c@translator=\count464
-\c@savedtranslator=\count465
-\c@shortauthor=\count466
-\c@savedshortauthor=\count467
-\c@shorteditor=\count468
-\c@savedshorteditor=\count469
-\c@labelname=\count470
-\c@savedlabelname=\count471
-\c@institution=\count472
-\c@savedinstitution=\count473
-\c@lista=\count474
-\c@savedlista=\count475
-\c@listb=\count476
-\c@savedlistb=\count477
-\c@listc=\count478
-\c@savedlistc=\count479
-\c@listd=\count480
-\c@savedlistd=\count481
-\c@liste=\count482
-\c@savedliste=\count483
-\c@listf=\count484
-\c@savedlistf=\count485
-\c@location=\count486
-\c@savedlocation=\count487
-\c@organization=\count488
-\c@savedorganization=\count489
-\c@origlocation=\count490
-\c@savedoriglocation=\count491
-\c@origpublisher=\count492
-\c@savedorigpublisher=\count493
-\c@publisher=\count494
-\c@savedpublisher=\count495
-\c@language=\count496
-\c@savedlanguage=\count497
-\c@origlanguage=\count498
-\c@savedoriglanguage=\count499
-\c@pageref=\count500
-\c@savedpageref=\count501
+\c@afterword=\count440
+\c@savedafterword=\count441
+\c@annotator=\count442
+\c@savedannotator=\count443
+\c@author=\count444
+\c@savedauthor=\count445
+\c@bookauthor=\count446
+\c@savedbookauthor=\count447
+\c@commentator=\count448
+\c@savedcommentator=\count449
+\c@editor=\count450
+\c@savededitor=\count451
+\c@editora=\count452
+\c@savededitora=\count453
+\c@editorb=\count454
+\c@savededitorb=\count455
+\c@editorc=\count456
+\c@savededitorc=\count457
+\c@foreword=\count458
+\c@savedforeword=\count459
+\c@holder=\count460
+\c@savedholder=\count461
+\c@introduction=\count462
+\c@savedintroduction=\count463
+\c@namea=\count464
+\c@savednamea=\count465
+\c@nameb=\count466
+\c@savednameb=\count467
+\c@namec=\count468
+\c@savednamec=\count469
+\c@translator=\count470
+\c@savedtranslator=\count471
+\c@shortauthor=\count472
+\c@savedshortauthor=\count473
+\c@shorteditor=\count474
+\c@savedshorteditor=\count475
+\c@labelname=\count476
+\c@savedlabelname=\count477
+\c@institution=\count478
+\c@savedinstitution=\count479
+\c@lista=\count480
+\c@savedlista=\count481
+\c@listb=\count482
+\c@savedlistb=\count483
+\c@listc=\count484
+\c@savedlistc=\count485
+\c@listd=\count486
+\c@savedlistd=\count487
+\c@liste=\count488
+\c@savedliste=\count489
+\c@listf=\count490
+\c@savedlistf=\count491
+\c@location=\count492
+\c@savedlocation=\count493
+\c@organization=\count494
+\c@savedorganization=\count495
+\c@origlocation=\count496
+\c@savedoriglocation=\count497
+\c@origpublisher=\count498
+\c@savedorigpublisher=\count499
+\c@publisher=\count500
+\c@savedpublisher=\count501
+\c@language=\count502
+\c@savedlanguage=\count503
+\c@origlanguage=\count504
+\c@savedoriglanguage=\count505
+\c@pageref=\count506
+\c@savedpageref=\count507
 \shorthandwidth=\skip87
 \shortjournalwidth=\skip88
 \shortserieswidth=\skip89
@@ -1032,19 +1119,19 @@ Package biblatex Info: ... file 'biblatex.def' found.
 
 (/usr/share/texmf-dist/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
-\c@textcitecount=\count502
-\c@textcitetotal=\count503
-\c@textcitemaxnames=\count504
-\c@biburlbigbreakpenalty=\count505
-\c@biburlbreakpenalty=\count506
-\c@biburlnumpenalty=\count507
-\c@biburlucpenalty=\count508
-\c@biburllcpenalty=\count509
+\c@textcitecount=\count508
+\c@textcitetotal=\count509
+\c@textcitemaxnames=\count510
+\c@biburlbigbreakpenalty=\count511
+\c@biburlbreakpenalty=\count512
+\c@biburlnumpenalty=\count513
+\c@biburlucpenalty=\count514
+\c@biburllcpenalty=\count515
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count510
+\c@smartand=\count516
 )
 Package biblatex Info: Trying to load bibliography style 'ext-authoryear'...
 Package biblatex Info: ... file 'ext-authoryear.bbx' found.
@@ -1069,8 +1156,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 
 (/usr/share/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
 File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count511
-\c@bbx:relatedtotal=\count512
+\c@bbx:relatedcount=\count517
+\c@bbx:relatedtotal=\count518
 )
 \extbl@this@introcitewidth=\skip101
 \introcitewidth=\skip102
@@ -1147,7 +1234,7 @@ Package: expl3 2026-01-19 L3 programming layer (loader)
 
 (/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count513
+\l__color_backend_stack_int=\count519
 ))
 Package biblatex Info: ... and expl3
 (biblatex)             2026-01-19 L3 programming layer (loader) 
@@ -1164,9 +1251,9 @@ Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
 Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 (biblatex)                Loading 'csquotes' recommended.
 
-\@quotelevel=\count514
-\@quotereset=\count515
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 79
+\@quotelevel=\count520
+\@quotereset=\count521
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 84
 .
 (/usr/share/texmf-dist/tex/latex/psnfss/t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
@@ -1176,31 +1263,31 @@ Package babel Info: 'danish' activates 'danish' shorthands.
 )
 \openout1 = `SOP.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Info: Redefining \microtypecontext on input line 79.
-Package microtype Info: Applying patch `item' on input line 79.
-Package microtype Info: Applying patch `toc' on input line 79.
-Package microtype Info: Applying patch `eqnum' on input line 79.
-Package microtype Info: Applying patch `footnote' on input line 79.
-Package microtype Info: Applying patch `verbatim' on input line 79.
-LaTeX Info: Redefining \microtypesetup on input line 79.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Info: Redefining \microtypecontext on input line 84.
+Package microtype Info: Applying patch `item' on input line 84.
+Package microtype Info: Applying patch `toc' on input line 84.
+Package microtype Info: Applying patch `eqnum' on input line 84.
+Package microtype Info: Applying patch `footnote' on input line 84.
+Package microtype Info: Applying patch `verbatim' on input line 84.
+LaTeX Info: Redefining \microtypesetup on input line 84.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1250,19 +1337,19 @@ File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package translations Info: no dictionary file `translations-basic-dictionary-da
-nish.trsl' found. on input line 79.
+nish.trsl' found. on input line 84.
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count516
-\scratchdimen=\dimen311
-\scratchbox=\box90
-\nofMPsegments=\count517
-\nofMParguments=\count518
+\scratchcounter=\count522
+\scratchdimen=\dimen336
+\scratchbox=\box110
+\nofMPsegments=\count523
+\nofMParguments=\count524
 \everyMPshowfont=\toks58
-\MPscratchCnt=\count519
-\MPscratchDim=\dimen312
-\MPnumerator=\count520
-\makeMPintoPDFobject=\count521
+\MPscratchCnt=\count525
+\MPscratchDim=\dimen337
+\MPnumerator=\count526
+\makeMPintoPDFobject=\count527
 \everyMPtoPDFconversion=\toks59
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1273,7 +1360,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 79.
+Package hyperref Info: Link coloring ON on input line 84.
  (./SOP.out)
 (./SOP.out)
 \@outlinefile=\write6
@@ -1291,6 +1378,8 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
 Package biblatex Info: Trying to load language 'danish'...
 Package biblatex Info: ... file 'danish.lbx' found.
 
@@ -1304,75 +1393,68 @@ Package biblatex Info: Automatic encoding selection.
 
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'SOP.bbl' found.
- (./SOP.bbl
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                YoungsModulusElasticity
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-)
-Package biblatex Info: Reference section=0 on input line 79.
-Package biblatex Info: Reference segment=0 on input line 79.
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 87
+ (./SOP.bbl)
+Package biblatex Info: Reference section=0 on input line 84.
+Package biblatex Info: Reference segment=0 on input line 84.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 92
 .
- (/usr/share/texmf-dist/tex/latex/psnfss/t1phv.fd
+
+(/usr/share/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 87.
+(Font)              scaled to size 10.07397pt on input line 92.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<Pasted_image_20261111100855.png, id=227, 1027.84pt x 578.16pt>
+<Pasted_image_20261111100855.png, id=383, 1027.84pt x 578.16pt>
 File: Pasted_image_20261111100855.png Graphic file (type png)
 <use Pasted_image_20261111100855.png>
-Package pdftex.def Info: Pasted_image_20261111100855.png  used on input line 89
+Package pdftex.def Info: Pasted_image_20261111100855.png  used on input line 94
 .
 (pdftex.def)             Requested size: 460.935pt x 259.27856pt.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 6.89998pt on input line 95.
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 9
-5.
+(Font)              scaled to size 6.89998pt on input line 100.
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 1
+00.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/ts1phv.fd
 File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
 )
 LaTeX Font Info:    Font shape `TS1/phv/m/n' will be
-(Font)              scaled to size 6.89998pt on input line 95.
+(Font)              scaled to size 6.89998pt on input line 100.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 95.
-LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 9
-5.
+LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 100.
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 1
+00.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/ot1ppl.fd
 File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
 )
 LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
-95.
+100.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/omlzplm.fd
 File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 
-95.
+100.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/omszplm.fd
 File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 
-95.
+100.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/omxzplm.fd
 File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 
-95.
+100.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/ot1zplm.fd
 File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
@@ -1382,153 +1464,181 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.81505pt on input line 95.
+(Font)              scaled to size 7.81505pt on input line 100.
 
 (/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.93938pt on input line 95.
+(Font)              scaled to size 5.93938pt on input line 100.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 4.68907pt on input line 95.
+(Font)              scaled to size 4.68907pt on input line 100.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.81505pt on input line 95.
+(Font)              scaled to size 7.81505pt on input line 100.
 
 (/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.93938pt on input line 95.
+(Font)              scaled to size 5.93938pt on input line 100.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 4.68907pt on input line 95.
+(Font)              scaled to size 4.68907pt on input line 100.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 42.31992pt on input line 100.
+(Font)              scaled to size 42.31992pt on input line 105.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 42.31992pt on input line 100.
+(Font)              scaled to size 42.31992pt on input line 105.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 11.03998pt on input line 104.
+(Font)              scaled to size 11.03998pt on input line 109.
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <12> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 104.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 109.
 LaTeX Font Info:    Font shape `T1/phv/m/sl' will be
-(Font)              scaled to size 11.03998pt on input line 104.
+(Font)              scaled to size 11.03998pt on input line 109.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 13.24796pt on input line 107.
+(Font)              scaled to size 13.24796pt on input line 112.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 13.24796pt on input line 107.
+(Font)              scaled to size 13.24796pt on input line 112.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 113.
+(Font)              scaled to size 11.40997pt on input line 118.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 113.
+(Font)              scaled to size 8.33606pt on input line 118.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 113.
+(Font)              scaled to size 6.25204pt on input line 118.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 113.
+(Font)              scaled to size 11.40997pt on input line 118.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 113.
+(Font)              scaled to size 8.33606pt on input line 118.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 113.
+(Font)              scaled to size 6.25204pt on input line 118.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 6.89998pt on input line 114.
+(Font)              scaled to size 6.89998pt on input line 119.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.19998pt on input line 115.
+(Font)              scaled to size 9.19998pt on input line 120.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/base/8r.enc} <./Pasted_image_20261111100855.png>]
-Overfull \hbox (92.17856pt too wide) in paragraph at lines 137--141
+Overfull \hbox (92.17856pt too wide) in paragraph at lines 142--146
 [][] 
  []
 
 [2]
-</home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering
-_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, id=253, 597.55246pt x 845.19763pt>
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf  used on input l
-ine 176.
+<EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
+df, id=410, 597.55246pt x 845.19763pt>
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf  used on input line 180.
 (pdftex.def)             Requested size: 597.551pt x 845.19557pt.
-</home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering
-_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, id=255, page=1, 597.55246pt x 845.19763
-pt>
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, page 1>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf , page1 used on 
-input line 176.
+<EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
+df, id=412, page=1, 597.55246pt x 845.19763pt>
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 180.
 (pdftex.def)             Requested size: 597.551pt x 845.19557pt.
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, page 1>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf , page1 used on 
-input line 176.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 180.
 (pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, page 1>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf , page1 used on 
-input line 176.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 180.
 (pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, page 1>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf , page1 used on 
-input line 176.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 180.
 (pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
-File: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformul
-ering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf Graphic file (type pdf)
-<use /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformule
-ring_2C+Daniel+Nimit+Kronborg+Pedersen.pdf, page 1>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+
-SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.pdf , page1 used on 
-input line 176.
+File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
+sen.pdf Graphic file (type pdf)
+<use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
+en.pdf, page 1>
+Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
+imit+Kronborg+Pedersen.pdf , page1 used on input line 180.
 (pdftex.def)             Requested size: 597.57834pt x 845.23425pt.
  [3
 
- </home/daisy/HTX/SOP/projekt/rapport/EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulerin
-g_2C+Daniel+Nimit+Kronborg+Pedersen.pdf>] (./SOP.toc [1])
+ <./EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pederse
+n.pdf>] (./SOP.toc [1] [2] [3])
 \tf@toc=\write7
 \openout7 = `SOP.toc'.
 
- [2] [3]
+ [4]
 LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 2
-04.
+10.
 
 (/usr/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-) [4] [5] [6] [7]
+) [5]
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 285.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 285.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 285.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 285.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 285.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 285.
+ [6] [7] [8]
 
-LaTeX Warning: Citation 'YoungsModulusElasticity' on page 8 undefined on input 
-line 333.
+LaTeX Warning: Citation 'eucsydMatematikA2025' on page 9 undefined on input lin
+e 325.
 
-[8]
+
+Underfull \hbox (badness 2401) in paragraph at lines 325--326
+\T1/ppl/m/n/10.95 (+20) Matematik A på htx dæk-ker blandt an-det vek-to-rer i p
+la-nen og rum-met (ska-lar-pro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 325--326
+\T1/ppl/m/n/10.95 (+20) dukt og krydspro-dukt), dif-fe-ren-ti-al-reg-ning, in-t
+e-gral-reg-ning og dif-fe-ren-ti-al-lig-nin-ger.
+ []
+
+
+LaTeX Warning: Citation 'DecompositionSystemLinear04:44:59+00:00' on page 9 und
+efined on input line 331.
+
+[9] [10] [11] [12] [13] [14] [15] [16] [17]
+<Test1_Validation.png, id=666, 173.14688pt x 104.64093pt>
+File: Test1_Validation.png Graphic file (type png)
+<use Test1_Validation.png>
+Package pdftex.def Info: Test1_Validation.png  used on input line 559.
+(pdftex.def)             Requested size: 230.4675pt x 139.28561pt.
 \pydata@fh@0=\write8
 \openout8 = `_28A7E2D07553A70B039BB585895E0BF0.data.minted'.
 
-runsystem(latexminted config  --timestamp 20261216095943 28A7E2D07553A70B039BB5
+runsystem(latexminted config  --timestamp 20261217171631 28A7E2D07553A70B039BB5
 85895E0BF0)...executed.
 
- (./_28A7E2D07553A70B039BB585895E0BF0.config.minted)
-runsystem(latexminted cleanconfig  --timestamp 20261216095943 28A7E2D07553A70B0
+
+(./_28A7E2D07553A70B039BB585895E0BF0.config.minted)
+runsystem(latexminted cleanconfig  --timestamp 20261217171631 28A7E2D07553A70B0
 39BB585895E0BF0)...executed.
 
 
 (./_minted/default.style.minted)
-(./_minted/19859FF4BF5C3E25C5F70A15A507368C.highlight.minted
+(./_minted/1571B6A2CF3AA0F89B664FA5A74468B6.highlight.minted [18 <./Test1_Valid
+ation.png>]
 LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 1.
 
-
-(/usr/share/texmf-dist/tex/latex/inconsolata/t1zi4.fd
+ (/usr/share/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
@@ -1537,62 +1647,103 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-
-LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
-(Font)              using `T1/zi4/m/n' instead on input line 2.
-
-LaTeX Font Info:    Font shape `T1/zi4/m/it' will be
-(Font)              scaled to size 10.0pt on input line 2.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 6.0pt on input line 2.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 2.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 2.
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 10.0pt on input line 3.
+(Font)              scaled to size 10.0pt on input line 2.
 )
-</home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png, id=389, 173.14688pt 
-x 104.64093pt>
-File: /home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png Graphic file (ty
-pe png)
-<use /home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.png>
-Package pdftex.def Info: /home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.p
-ng  used on input line 370.
-(pdftex.def)             Requested size: 230.4675pt x 139.28561pt.
- [9{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}
-pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.378 	\end{bmatrix}$$
-                       </home/daisy/HTX/SOP/projekt/rapport/Test1_Validation.pn
-g>] (./_minted/A428D81D197827B9B1C60839ACDCF845.highlight.minted) [10] [11]
-[12]
-
-Package biblatex Warning: No driver for 'video'.
-(biblatex)                Using fallback driver on input line 447.
-
+(./_minted/F50466C34C0F1D3A84B1D74C48B67E43.highlight.minted [19{/usr/share/tex
+mf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}])
+(./_minted/135DD01A711963A74ED34B78953EA041.highlight.minted)
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 447.
+(Font)              scaled to size 10.95pt on input line 619.
+
+(./_minted/BA0B349F0857E9E15AD21B70E3186224.highlight.minted)
+<F=Ku_CSTKvadrat.png, id=696, 333.49594pt x 264.99pt>
+File: F=Ku_CSTKvadrat.png Graphic file (type png)
+<use F=Ku_CSTKvadrat.png>
+Package pdftex.def Info: F=Ku_CSTKvadrat.png  used on input line 630.
+(pdftex.def)             Requested size: 175.15755pt x 139.17844pt.
+ [20] [21 <./F=Ku_CSTKvadrat.png>] [22]
+<eksperiment/opstilling_1.jpg, id=735, 1204.5pt x 1606.0pt>
+File: eksperiment/opstilling_1.jpg Graphic file (type jpg)
+<use eksperiment/opstilling_1.jpg>
+Package pdftex.def Info: eksperiment/opstilling_1.jpg  used on input line 701.
+(pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
+<eksperiment/opstilling_2.jpg, id=736, 1204.5pt x 1606.0pt>
+File: eksperiment/opstilling_2.jpg Graphic file (type jpg)
+<use eksperiment/opstilling_2.jpg>
+Package pdftex.def Info: eksperiment/opstilling_2.jpg  used on input line 702.
+(pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
+ [23 <./eksperiment/opstilling_1.jpg> <./eksperiment/opstilling_2.jpg>] [24]
+<Simulering_tegning.png, id=753, 730.73pt x 478.78876pt>
+File: Simulering_tegning.png Graphic file (type png)
+<use Simulering_tegning.png>
+Package pdftex.def Info: Simulering_tegning.png  used on input line 775.
+(pdftex.def)             Requested size: 299.60493pt x 196.30466pt.
+ [25] [26 <./Simulering_tegning.png (PNG copy)>] [27]
+[28]
+Underfull \hbox (badness 1147) in paragraph at lines 872--872
+[]|\T1/ppl/m/n/10.95 (+20) Afstand $\OML/zplm/m/it/10.95 L$ \T1/ppl/m/n/10.95 (
++20) til klem-
+ []
+
+[29] [30] [31] [32] [33] [34] [35] [36]
 
 Package biblatex Warning: No driver for 'video'.
-(biblatex)                Using fallback driver on input line 447.
+(biblatex)                Using fallback driver on input line 999.
 
-[13]
+
+Overfull \hbox (10.67288pt too wide) in paragraph at lines 1000--1000
+[][]\T1/ppl/m/it/10.95 (-20) Mass, Spring, and Dam-per Dy-na-mi-cs \T1/ppl/m/n/
+10.95 (-20) (2026). Ro-bot Squir-rel. \T1/ppl/m/sc/10.95 (-20) url\T1/ppl/m/n/1
+0.95 (-20) : [][]$\T1/zi4/m/n/10.95 https : / / robotsquirrelproductions .
+ []
+
+
+Package biblatex Warning: No driver for 'video'.
+(biblatex)                Using fallback driver on input line 999.
+
+[37]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 452.
+(hyperref)                be the same. Added a new anchor on input line 1004.
 
 
-Underfull \hbox (badness 3291) in paragraph at lines 460--461
+Underfull \hbox (badness 3291) in paragraph at lines 1012--1013
 []\T1/ppl/m/n/10.95 (+20) Siemens; Fi-nit ele-men-t-a-na-ly-se https://www.siem
 ens.com/da-dk/technology/finite-
  []
 
-[14] (./_minted/48538D1CFAE49671B1B0D2B6F1D0FBDF.highlight.minted [15] [16])
-[17] (./SOP.aux)
+[38] (./_minted/235846A1D6D024ECB948A62AA56CDE5E.highlight.minted
+
+LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
+(Font)              using `T1/zi4/m/n' instead on input line 19.
+
+LaTeX Font Info:    Font shape `T1/zi4/m/it' will be
+(Font)              scaled to size 10.0pt on input line 19.
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 6.0pt on input line 19.
+[39] [40] [41] [42] [43] [44] [45] [46]
+LaTeX Font Info:    Trying to load font information for TS1+zi4 on input line 3
+84.
+
+(/usr/share/texmf-dist/tex/latex/inconsolata/ts1zi4.fd
+File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
+)
+
+LaTeX Font Warning: Font shape `TS1/zi4/m/it' undefined
+(Font)              using `TS1/zi4/m/n' instead
+(Font)              for symbol `textquotesingle' on input line 384.
+
+LaTeX Font Info:    Font shape `TS1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 384.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TS1/zi4/m/it' will be
+(Font)              scaled to size 10.0pt on input line 384.
+[47{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [48]
+[49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59] [60]) [61] (./SOP.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1601,20 +1752,28 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `SOP.out' has not changed.
-(rerunfilecheck)             Checksum: 1B451D15F89C8E3D271136E40576483A;8064.
+(rerunfilecheck)             Checksum: D45756F29B3DA6ACEB109A06E6C4B585;15468.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                SOP
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'SOP.run.xml'.
 \openout1 = `SOP.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42770 strings out of 468904
- 875947 string characters out of 5454205
- 1822868 words of memory out of 5000000
- 70334 multiletter control sequences out of 15000+600000
- 718976 words of font info for 383 fonts, out of 8000000 for 9000
+ 46441 strings out of 468904
+ 957738 string characters out of 5454205
+ 1911029 words of memory out of 5000000
+ 73594 multiletter control sequences out of 15000+600000
+ 742323 words of font info for 557 fonts, out of 8000000 for 9000
  350 hyphenation exceptions out of 8191
- 84i,17n,94p,2205b,2814s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,117p,2205b,2834s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb></
 usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></usr/
 share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-di
@@ -1627,10 +1786,10 @@ helvetic/uhvr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb
 ></usr/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texmf-d
 ist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
 palatino/uplri8a.pfb>
-Output written on SOP.pdf (20 pages, 1469624 bytes).
+Output written on SOP.pdf (64 pages, 2468342 bytes).
 PDF statistics:
- 568 PDF objects out of 1000 (max. 8388607)
- 499 compressed objects within 5 object streams
- 104 named destinations out of 1000 (max. 500000)
- 126966 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 1108 PDF objects out of 1200 (max. 8388607)
+ 984 compressed objects within 10 object streams
+ 244 named destinations out of 1000 (max. 500000)
+ 143170 words of extra memory for PDF output out of 154059 (max. 10000000)
 

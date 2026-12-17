@@ -19,6 +19,139 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global/global}
+    \entry{37IntroductionStress}{online}{}{}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{(37) {{An Introduction}} to {{Stress}} and {{Strain}} - {{YouTube}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/WGJ9MB3U/watch.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=3
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=3
+      \endverb
+    \endentry
+    \entry{atlassianWhatMinimumViable}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8fd8cd0b6d2cfda939a8ef257e60192}{%
+           family={Atlassian},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Atlassian}%
+      }
+      \strng{namehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{bibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorbibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authornamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{A minimum viable product (MVP) is a product with a small set of features that delivers customer value.}
+      \field{langid}{english}
+      \field{shorttitle}{What Is a {{Minimum Viable Product}} ({{MVP}})?}
+      \field{title}{What Is a {{Minimum Viable Product}} ({{MVP}})? {{How}} to {{Get Started}}}
+      \field{urlday}{11}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/XGRG73G3/minimum-viable-product.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.atlassian.com/agile/product-management/minimum-viable-product
+      \endverb
+      \verb{url}
+      \verb https://www.atlassian.com/agile/product-management/minimum-viable-product
+      \endverb
+    \endentry
+    \entry{beckerBuiltFiniteElementSolver2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3b83bb84fa0fd0451285e8122886ab23}{%
+           family={Becker},
+           familyi={B\bibinitperiod},
+           given={Ralf},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {The Pythoneers}%
+      }
+      \strng{namehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{fullhash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{fullhashraw}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{bibnamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorbibnamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authornamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorfullhash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorfullhashraw}{3b83bb84fa0fd0451285e8122886ab23}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{A transparent, dependency-free capacitor simulator — and an honest account of exactly where a simple mesh lets it down.}
+      \field{day}{17}
+      \field{hour}{5}
+      \field{langid}{english}
+      \field{minute}{2}
+      \field{month}{8}
+      \field{second}{44}
+      \field{title}{I {{Built}} a {{Finite-Element Solver With Nothing}} to {{Hide}}}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/89T9HKI2/i-built-a-finite-element-solver-with-nothing-to-hide-97e0ba4fdd10.html
+      \endverb
+      \verb{urlraw}
+      \verb https://medium.com/@ratwolf/i-built-a-finite-element-solver-with-nothing-to-hide-97e0ba4fdd10
+      \endverb
+      \verb{url}
+      \verb https://medium.com/@ratwolf/i-built-a-finite-element-solver-with-nothing-to-hide-97e0ba4fdd10
+      \endverb
+    \endentry
+    \entry{mfgrobotsS250GD}{online}{}{}
+      \list{organization}{1}{%
+        {MFG Robots}%
+      }
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{{{EN 10326 S250GD Cold Rolled Structural Steel}}}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.mfgrobots.com/Article/material/metal/38590.html
+      \endverb
+      \verb{url}
+      \verb https://www.mfgrobots.com/Article/material/metal/38590.html
+      \endverb
+    \endentry
     \entry{r12engineeringFiniteElementAnalysis2022}{video}{}{}
       \name{namea}{1}{}{%
         {{hash=fd083e3f81b03e7faaabd157b55edfa1}{%
@@ -81,6 +214,53 @@
       \verb https://lex.dk/finite_element-metoden
       \endverb
     \endentry
+    \entry{HowFiniteElement}{online}{}{}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{How a {{Finite Element Solver Is Built}} ({{From Scratch}}) - {{YouTube}}}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/4JRUUNEX/watch.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=CRTjwda0KAc&t=27s
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=CRTjwda0KAc&t=27s
+      \endverb
+    \endentry
+    \entry{MassSpringDamper}{online}{}{}
+      \list{organization}{1}{%
+        {Robot Squirrel}%
+      }
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This page explains how the mass spring damper system provides a helpful model for vibration analysis in turbomachinery.}
+      \field{langid}{american}
+      \field{title}{Mass, {{Spring}}, and {{Damper Dynamics}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/UYD3266Y/mass-spring-and-damper-dynamics.html
+      \endverb
+      \verb{urlraw}
+      \verb https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/
+      \endverb
+      \verb{url}
+      \verb https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/
+      \endverb
+    \endentry
     \entry{smalleyWhatTestDrivenDevelopment2025}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=41fcd2d631dc713a015209195ae796cc}{%
@@ -124,6 +304,29 @@
       \endverb
       \verb{url}
       \verb https://www.ibm.com/think/topics/test-driven-development
+      \endverb
+    \endentry
+    \entry{SoftbodiesRapier}{online}{}{}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{abstract}{For a high-level overview of the methods behind our soft-body implementation, see our blog-post.}
+      \field{langid}{english}
+      \field{title}{Soft-Bodies | {{Rapier}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/ND5CZXF7/soft_bodies.html
+      \endverb
+      \verb{urlraw}
+      \verb https://rapier.rs/docs/user_guides/python/soft_bodies/
+      \endverb
+      \verb{url}
+      \verb https://rapier.rs/docs/user_guides/python/soft_bodies/
       \endverb
     \endentry
     \entry{teamPartialVsOrdinary2026}{online}{}{}
@@ -175,6 +378,32 @@
       \endverb
       \verb{url}
       \verb https://odesolver.com/blog/differential-equations/partial-vs-ordinary-differential-equations/
+      \endverb
+    \endentry
+    \entry{PrincipleMinimumPotential}{online}{}{}
+      \list{organization}{1}{%
+        {Bohrium}%
+      }
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The Principle of Minimum Potential Energy states that a physical system will naturally seek a configuration that minimizes its total potential energy. This fundamental law governs stability across science, explaining why objects come to rest, how molecules form stable bonds, and how structures settle into a state of stable equilibrium.}
+      \field{langid}{american}
+      \field{title}{The {{Principle}} of {{Minimum Potential Energy}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/TJVFEXAG/minimum_potential_energy.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.bohrium.com/en/sciencepedia/feynman/keyword/minimum_potential_energy
+      \endverb
+      \verb{url}
+      \verb https://www.bohrium.com/en/sciencepedia/feynman/keyword/minimum_potential_energy
       \endverb
     \endentry
     \entry{theefficientengineerUnderstandingFiniteElement2021}{video}{}{}
@@ -265,8 +494,33 @@
       \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-fea-finite-element-analysis/
       \endverb
     \endentry
+    \entry{WhatDifferencePlane}{online}{}{}
+      \list{organization}{1}{%
+        {COMSOL}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Get a comprehensive introduction to plane stress and plane strain and see how to save time and resources by using 2D approximations to model these problems.}
+      \field{langid}{english}
+      \field{title}{What {{Is}} the {{Difference Between Plane Stress}} and {{Plane Strain}}?}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/daisy/Zotero/storage/DP5JFIBX/what-is-the-difference-between-plane-stress-and-plane-strain.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain
+      \endverb
+      \verb{url}
+      \verb https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain
+      \endverb
+    \endentry
   \enddatalist
-  \missing{YoungsModulusElasticity}
 \endrefsection
 \endinput
 

@@ -17,6 +17,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usetikzlibrary{shapes.multipart,shapes.geometric,arrows.meta,positioning}
 \usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{setspace}
@@ -38,6 +39,7 @@
 %Better bibLaTex library
 \usepackage[backend=biber, style=ext-authoryear]{biblatex}
 \addbibresource{SOP_Lib.bib}
+\addbibresource{SOP_tilfoejelser.bib}
 
 \setlength{\parindent}{0pt}
 \emergencystretch=3em
@@ -227,12 +229,61 @@
 	FEM er den matematiske metode bag FEA. De to begreber bruges ofte om hinanden, men FEA er anvendelsen af FEM. \parencite{WhatFEAFinite}
 
 	\subsection{Forløbet i en FEA}
-	En FEA består af tre faser: pre-processing, selve beregningen og post-processing. Forløbet ses på figur \ref{fig:forloeb}.
+	En FEA består af tre faser: pre-processing, selve beregningen og post-processing. Forløbet ses på figur \ref{fig:forloeb}. Programmet i dette projekt følger kun den fede vej: et tidsuafhængigt, lineært problem, der løses én gang.
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[trim={0cm 10cm 0cm 0cm}, clip, width=0.85\linewidth]{FEM_forlob.png}
-		\caption{Flowchart af en generel FEA.}
+		% Flowchartet kan rettes direkte her. Teksten står i hver node. Nodernes placering er angivet relativt til hinanden (below=..., right=...).
+		% Typerne: boks = preprocessing (blå), fem = beregning (gul), post = postprocessing (grøn), valg = beslutning, ikke = findes i FEA, men ikke i programmet.
+		\resizebox{\linewidth}{!}{%
+		\begin{tikzpicture}[
+			font=\footnotesize,
+			boks/.style={draw=blue!60!black, fill=blue!10, text width=3.4cm, minimum height=0.95cm, align=center},
+			fem/.style={draw=orange!70!black, fill=yellow!20, text width=3.4cm, minimum height=0.95cm, align=center},
+			post/.style={draw=green!50!black, fill=green!15, text width=3.4cm, minimum height=0.95cm, align=center},
+			valg/.style={diamond, aspect=2.4, inner sep=1pt, draw=orange!70!black, fill=yellow!20, text width=2.4cm, align=center},
+			ikke/.style={dashed, draw=black!40, fill=black!5, text=black!55},
+			pil/.style={-{Stealth[length=6pt]}, thick},
+			ikkepil/.style={-{Stealth[length=6pt]}, dashed, black!45},
+			lbl/.style={font=\scriptsize, inner sep=1.5pt}
+			]
+			% --- Preprocessing (venstre kolonne) ---
+			\node[boks] (l1) {Definer problemet (geometri, materiale, last)};
+			\node[valg, draw=blue!60!black, fill=blue!10, below=0.5cm of l1] (l2) {Tidsafhængigt?};
+			\node[boks, below=0.55cm of l2] (l3) {Lav mesh af legemet};
+			\node[boks, ikke, right=1.3cm of l2] (l3b) {Diskretiser rummet først, tiden bagefter};
+			\node[boks, below=0.5cm of l3] (l4) {Beregn elementmatricer $K_e$};
+			\node[boks, below=0.5cm of l4] (l5) {Sammensæt global stivhedsmatrix $K$};
+			\node[boks, below=0.5cm of l5] (l6) {Sæt randbetingelser (indspænding og last)};
+			% --- Beregning (højre kolonne) ---
+			\node[valg] (r1) at ([xshift=7.2cm]l6) {Er ligningerne lineære?};
+			\node[fem, below=0.55cm of r1] (r2) {Løs $K\,u=F$ (LU)};
+			\node[fem, ikke, right=1.2cm of r1] (r1b) {Gentag løsning (iteration)};
+			\node[valg, below=0.55cm of r2] (r3) {Flere tidsskridt?};
+			\node[post, below=0.55cm of r3] (r4) {Regn spænding og von Mises, tegn i farver};
+			% --- Pile: det programmet gør er fed ---
+			\draw[pil] (l1) -- (l2);
+			\draw[pil] (l2) -- (l3) node[lbl, midway, right] {Nej};
+			\draw[ikkepil] (l2) -- (l3b) node[lbl, midway, above] {Ja};
+			\draw[pil] (l3) -- (l4);
+			\draw[ikkepil] (l3b.south) |- (l4.east);
+			\draw[pil] (l4) -- (l5);
+			\draw[pil] (l5) -- (l6);
+			\draw[pil] (l6.east) -- (r1.west);
+			\draw[pil] (r1) -- (r2) node[lbl, midway, right] {Ja};
+			\draw[ikkepil] (r1) -- (r1b) node[lbl, midway, above] {Nej};
+			\draw[ikkepil] (r1b.south) |- ([yshift=0.15cm]r2.east);
+			\draw[pil] (r2) -- (r3);
+			\draw[ikkepil] (r3.west) -- ++(-1.5,0) |- (r2.west) node[lbl, pos=0.2, above] {Ja};
+			\draw[pil] (r3) -- (r4) node[lbl, midway, right] {Nej};
+			% --- Forklaring ---
+			\node[boks, minimum height=0.6cm, below=1.2cm of l6, text width=2.6cm] (k1) {Preprocessing};
+			\node[fem, minimum height=0.6cm, below=0.2cm of k1, text width=2.6cm] (k2) {Beregning};
+			\node[post, minimum height=0.6cm, below=0.2cm of k2, text width=2.6cm] (k3) {Postprocessing};
+			\draw[pil] ([yshift=-0.6cm]k3.south west) -- ++(1,0) node[right, lbl] {programmet};
+			\draw[ikkepil] ([yshift=-1.1cm]k3.south west) -- ++(1,0) node[right, lbl] {findes i FEA, men ikke i programmet};
+		\end{tikzpicture}}
+		\caption{Flowchart for en FEA. De fede pile er det forløb, programmet følger. De stiplede grene (tid og ikke-lineær løsning) findes i FEA, men er ikke med i programmet.}
 		\label{fig:forloeb}
 	\end{figure}
 
@@ -269,8 +320,25 @@
 
 	\paragraph{3D.} Tetraeder og hexaeder bruges til rigtige legemer. De beskriver mest, men antallet af DOF vokser hurtigt (tre pr.\ node), så ligningssystemet bliver stort, og meshing af komplicerede former er besværligt.
 
-	\paragraph{Mesh-kvalitet.} Resultatet afhænger af meshet. Meget aflange eller spidse trekanter giver dårlige resultater, og i områder med stor spændingsændring, f.eks.\ ved hjørner og huller, skal elementerne være mindre. Hvis meshet forfines, skal resultatet nærme sig en grænseværdi. Det kaldes konvergens og bruges i analysen til at skelne fejl i nettet fra fejl i modellen.
-
+	
+	\subsection{Matematiske værktøjer}
+	Matematik A på htx dækker blandt andet vektorer i planen og rummet (skalarprodukt og krydsprodukt), differentialregning, integralregning og differentialligninger. \parencite{eucsydMatematikA2025} Matricer, partielle afledte og LU-faktorisering er ikke en del af det, og de forklares kort her, fordi resten af rapporten bruger dem.
+	
+	\paragraph{Matricer og vektorer.} En matrix er en tabel af tal, og en vektor er en matrix med én kolonne. To matricer ganges ved at tage række gange kolonne: elementet i række $i$ og kolonne $j$ i $AB$ er skalarproduktet af række $i$ i $A$ og kolonne $j$ i $B$. Den transponerede $A^T$ fås ved at bytte rækker og kolonner, og en matrix er \emph{symmetrisk}, hvis $A^T=A$. En ligning $A\{x\}=\{b\}$ er det samme som flere ligninger med flere ubekendte, som kendes fra htx, bare skrevet kort. En matrix er \emph{singulær}, hvis determinanten er nul. Så har ligningssystemet enten ingen eller uendeligt mange løsninger, og det er det, der sker for $[K]$, hvis legemet ikke er holdt fast.
+	
+	\paragraph{Partielle afledte.} Når en størrelse afhænger af både $x$ og $y$, skrives den afledte efter $x$ som $\frac{\partial u}{\partial x}$. Den regnes som en almindelig afledt, hvor $y$ holdes fast som en konstant. Det bruges til tøjningerne.
+	
+	\paragraph{LU-faktorisering.} LU er en systematisk udgave af den ligningsløsning, man kender som at trække en ligning fra en anden (Gauss-elimination). \parencite{DecompositionSystemLinear04:44:59+00:00} Matricen skrives som et produkt $A=LU$, hvor $L$ kun har tal på og under diagonalen, og $U$ kun har tal på og over den. Så kan $A\{x\}=\{b\}$ løses i to nemme trin: først $L\{y\}=\{b\}$ ovenfra og ned, så $U\{x\}=\{y\}$ nedefra og op. Et eksempel:
+	$$A=\begin{bmatrix}4&2\\2&3\end{bmatrix}=\underbrace{\begin{bmatrix}1&0\\0{,}5&1\end{bmatrix}}_{L}\underbrace{\begin{bmatrix}4&2\\0&2\end{bmatrix}}_{U},\qquad \{b\}=\begin{Bmatrix}6\\5\end{Bmatrix}.$$
+	$L\{y\}=\{b\}$ giver $y_1=6$ og $y_2=5-0{,}5\cdot6=2$. Så giver $U\{x\}=\{y\}$, at $x_2=2/2=1$ og $x_1=(6-2\cdot1)/4=1$. Resultatet er rigtigt: $4\cdot1+2\cdot1=6$ og $2\cdot1+3\cdot1=5$. Selve faktoriseringen er det dyre, ca.\ $\frac{n^3}{3}$ regneoperationer, men når den er lavet, kan man løse for en ny højreside billigt. I programmet løses der kun én gang for 1 N, og forskydningerne for andre kræfter findes ved at gange.
+	
+	\paragraph{Positiv definit.} En symmetrisk matrix er positiv definit, hvis $\{x\}^T[A]\{x\}>0$ for alle $\{x\}\neq\{0\}$. For $[K]$ betyder det, at den elastiske energi $\frac12\{u\}^T[K]\{u\}$ er positiv for enhver deformation. Det gælder, når legemet er fastholdt, og det gør, at systemet har præcis én løsning.
+	
+	\paragraph{Newton--Raphson.} Metoden bruges i diskussionen. Den kendes fra at finde et nulpunkt $f(x)=0$ med tangenten: $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. I FEM er $x$ en vektor, og den afledte er den tangentielle stivhedsmatrix.
+	
+	\subsection{Materialeparametre}
+	Materialet beskrives af Youngs modul $E$ (stivhed), Poissons forhold $\nu$, flydespændingen $\sigma_y$, hvor materialet holder op med at være elastisk, og brudstyrken $\sigma_u$, hvor det går i stykker. Forskydningsmodulet $G=\frac{E}{2(1+\nu)}$ beskriver stivheden mod forskydning, og det kan regnes ud fra de to første. Værdierne for det valgte stål står i analysen.
+	
 	\subsection{Den fundamentale finite element-ligning}
 	Ligningen, som hele metoden bygger på, er
 	$$\{F\}=[K] \cdot \{u\},$$
@@ -303,8 +371,8 @@
 	hvor første led er den elastiske energi og andet led lastens potentielle energi. Mindsteværdien findes, hvor den afledte er nul, og det giver $[K]\{u\}=\{F\}$. Metoden bruges til at udlede $K_e$ for elementer, hvor den direkte metode ikke kan bruges, og er den, der bruges til trekantselementet.
 
 	\subsubsection{Bubnov-Galerkin-metoden} %Prioritet
-	Galerkin-metoden starter i stedet fra differentialligningen. Ligningen ganges med en testfunktion og integreres over legemet, og testfunktionerne vælges som de samme funktioner, som forskydningen er opbygget af (formfunktionerne). For lineær elasticitet giver den samme stivhedsmatrix som energimetoden. Metoden er mere generel, f.eks.\ for varmeledning, hvor der ikke er en energi at minimere. I projektet bruges kun energimetoden, så Galerkin er med for sammenhængens skyld.
-
+	Galerkin-metoden starter i stedet fra differentialligningen. Den ganges med en testfunktion og integreres over legemet, og testfunktionerne vælges som de samme funktioner, forskydningen er opbygget af. For lineær elasticitet giver den samme stivhedsmatrix som energimetoden, men den kan også bruges, hvor der ikke er en energi at minimere. Her bruges kun energimetoden.
+	
 	\subsection{Elastisk deformation}
 	\subsubsection{Spænding og tøjning} %Stress
 	Spænding $\sigma$ er kraft pr.\ areal, målt i Pa, og tøjning $\varepsilon$ er relativ længdeændring $\varepsilon=\frac{\Delta L}{L}$ (uden enhed). \parencite{37IntroductionStress} For et legeme i to dimensioner er der tre tøjninger og tre spændinger: normalspænding og tøjning i $x$ og $y$ samt forskydning $\gamma_{xy}$ og $\tau_{xy}$:
@@ -329,6 +397,15 @@
 	%Kom ind på hvorfor det som regel antages lineær elastisk.
 	Lineær elasticitet forudsætter to ting: at materialet følger Hookes lov, og at deformationerne er så små, at geometrien ikke ændrer sig mærkbart. Så kan $[K]$ regnes ud én gang for den oprindelige form, og systemet er lineært. Det antages som regel, fordi konstruktioner i praksis skal holde sig i det elastiske område, og fordi det er meget billigere at regne på. Hvis lasten eller deformationen er stor, skal $[K]$ opdateres undervejs, og systemet løses iterativt. I diskussionen sammenlignes det med modeller for store deformationer.
 
+	\subsection{Formfunktioner}
+	Inde i et element kendes forskydningen kun i noderne. Mellem dem antages et simpelt forløb, og det beskrives med \emph{formfunktioner}, $N_i(x,y)$. Forskydningen i et punkt er så en vægtet sum af nodeværdierne,
+	$$u_x(x,y)=\sum_{i=1}^{3}N_i(x,y)\,u_{xi},\qquad u_y(x,y)=\sum_{i=1}^{3}N_i(x,y)\,u_{yi}.$$
+	Formfunktionen $N_i$ er 1 i node $i$ og 0 i de andre noder, så forskydningen går igennem nodeværdierne. For trekanten er den lineær:
+	$$N_i=\frac{\alpha_i+a_ix+b_iy}{2A},\qquad \alpha_1=x_2y_3-x_3y_2,$$
+	og $\alpha_2$ og $\alpha_3$ fås ved at skifte indeksene rundt. Konstanterne $a_i$ og $b_i$ er de samme, som indgår i $[B]$ herunder. Det er ikke tilfældigt: $[B]$ er de afledte af formfunktionerne, og da en lineær funktion har en konstant afledt, bliver tøjningen konstant. Det er hele grunden til navnet CST.
+	
+	Et element med flere noder (f.eks.\ seks) har formfunktioner af højere grad, og så kan tøjningen variere inde i elementet. Prisen er flere DOF pr.\ element.
+	
 	\subsection{CST-elementet}
 	Elementet har tre noder $(x_i,y_i)$, $i=1,2,3$, og seks DOF, $\{u_e\}=[u_{x1},u_{y1},u_{x2},u_{y2},u_{x3},u_{y3}]^T$. Forskydningen antages at variere lineært over elementet. Så er tøjningen konstant, og sammenhængen mellem tøjning og nodeforskydninger er
 	$$\{\varepsilon\}=[B]\{u_e\},\qquad [B]=\frac{1}{2A}\begin{bmatrix}a_1&0&a_2&0&a_3&0\\0&b_1&0&b_2&0&b_3\\b_1&a_1&b_2&a_2&b_3&a_3\end{bmatrix},$$
@@ -338,30 +415,23 @@
 	$$[K_e]=t\,A\,[B]^T[D][B],$$
 	hvor $t$ er elementets tykkelse i $z$-retningen. Den globale matrix samles ved at lægge elementmatricerne oven i hinanden på de DOF, elementerne deler (superposition). \parencite{r12engineeringFiniteElementAnalysis2022} Når $[K]$ er samlet og randbetingelserne indsat, løses $\{u\}$, og spændingen i hvert element regnes tilbage som $\{\sigma\}=[D][B]\{u_e\}$.
 
-	\subsection{Tid: implicit og eksplicit integration}
-	Programmet regner statisk, men hvis tiden skal med, bliver ligningen
-	$$[M]\{\ddot u\}+[C]\{\dot u\}+[K]\{u\}=\{F\},$$
-	hvor $[M]$ er massematricen og $[C]$ dæmpningen. Den løses i tidsskridt på to måder.
-
-	Ved \emph{eksplicit} integration (f.eks.\ central differens) regnes næste tidsskridt direkte ud fra det foregående. Hvert skridt er billigt, men metoden er kun stabil, hvis tidsskridtet er mindre end ca.\ $2/\omega_{max}$, hvor $\omega_{max}$ er den højeste egenfrekvens i meshet. Finere mesh og stivere materialer kræver altså mindre tidsskridt. Metoden har ingen indbygget dæmpning, så svingninger dør kun ud, hvis der er lagt dæmpning ind i $[C]$.
-
-	Ved \emph{implicit} integration (f.eks.\ Newmark eller baglæns Euler) indgår det næste tidsskridt i ligningen, så et ligningssystem skal løses i hvert skridt. Det er dyrere pr.\ skridt, men metoderne kan være stabile for store tidsskridt, og de har ofte en numerisk dæmpning af de høje frekvenser. Den statiske løsning i programmet svarer til et enkelt implicit skridt uden tid.
-
-	\subsection{Udviklingsmetode og værktøjer} %TDD, Itterativ og inkrementel
+	\subsection{Konvergens og patch-test}
+	Når et mesh forfines, skal resultatet nærme sig løsningen af modellens ligninger. Det kaldes konvergens. Et element konvergerer, hvis det kan beskrive en stivlegemebevægelse uden kræfter og en konstant tøjning præcist. CST kan begge dele, og det kontrolleres med en \emph{patch-test}: et lille mesh udsættes for en konstant spænding, og hvert element skal give præcis den spænding. Testene 7, 8 og 9 i programmet er en lille udgave af det.
+	
+	At forfine meshet kaldes $h$-forfinelse, fordi elementstørrelsen $h$ bliver mindre. Alternativet er elementer af højere grad ($p$-forfinelse). For CST er $h$-forfinelse eneste mulighed, og i bøjning er konvergensen langsom, fordi en konstant tøjning skal følge en tøjning, der ændrer sig gennem tykkelsen. Der skal derfor være nogle få elementer gennem tykkelsen.
+	
+	Ved skarpe indvendige hjørner er spændingen i teorien uendelig (en singularitet). Her bliver spændingen bare større, jo finere nettet er, mens forskydningerne længere væk næsten ikke påvirkes. Spændingen lige ved hjørnet skal derfor læses med forsigtighed.
+	
+	\subsection{Løsning af ligningssystemet}
+	Når $[K]$ er samlet, og randbetingelserne er sat ind, er $[K]\{u\}=\{F\}$ et lineært ligningssystem. $[K]$ er symmetrisk og positiv definit, og systemet løses her med LU-faktorisering (se matematiske værktøjer). I analysen bruges en tæt matrix, og i diskussionen er der en vurdering af, hvad en sparse matrix og iterative løsere ville give.
+	
+	\subsection{Udviklingsmetode og værktøjer} %TDD, Itterativ og inkrementel 
 	\subsubsection{TDD}
-	Test Driven Development (TDD) er en iterativ udviklingsmodel, hvor testen skrives før koden. Hver gang går man igennem tre faser: \emph{Red}, hvor en test fejler fordi funktionen ikke findes; \emph{Green}, hvor der skrives lige så meget kode, at testen består; og \emph{Refactor}, hvor koden ryddes op. \parencite{smalleyWhatTestDrivenDevelopment2025} I projektet bruges Red og Green, men Refactor undlades, medmindre der skal flyttes rundt på klasser.
-
-	\subsubsection{C\#}
-	Programmet skrives i C\#, som er objektorienteret. Det passer til FEM, fordi noder, elementer og mesh er objekter, der har egenskaber og hører sammen. C\# er et højniveausprog, så der kan fokuseres på forholdet mellem teorien og koden frem for hukommelsesstyring.
-
-	\subsubsection{Windows Forms}
-	Windows Forms er et bibliotek til grafiske programmer. Det indeholder færdige kontroller som \emph{Button}, \emph{Label}, \emph{DataGridView} og \emph{Panel}, og et \emph{Paint}-event, hvor der kan tegnes direkte med \emph{Graphics}. Knapperne, tabellen og tegnefladen i programmet er sat sammen i koden.
-
-	\subsubsection{MathNet}
-	MathNet.Numerics er et bibliotek til matematik. Her bruges det til \emph{Matrix} og \emph{Vector} og til LU-faktorisering, som løser $[K]\{u\}=\{F\}$. Der er ikke lavet en egen løser, fordi hovedformålet er FEM og ikke lineær algebra. Der findes gennemgange af, hvordan en FEM-solver kan bygges fra bunden. \parencite{HowFiniteElement, beckerBuiltFiniteElementSolver2026}
-
-
-
+	Test Driven Development (TDD) er en iterativ udviklingsmodel, hvor testen skrives før koden. Man går igennem tre faser: \emph{Red}, hvor en test fejler, fordi funktionen ikke findes, \emph{Green}, hvor der skrives lige så meget kode, at testen består, og \emph{Refactor}, hvor koden ryddes op. \parencite{smalleyWhatTestDrivenDevelopment2025} Her bruges Red og Green, mens Refactor kun bruges, hvis klasser skal flyttes rundt.
+	
+	\subsubsection{Værktøjer}
+	Programmet er skrevet i C\#, som er objektorienteret. Det passer til FEM, fordi noder, elementer og mesh er objekter, der hører sammen. Windows Forms giver færdige kontroller som \emph{Button}, \emph{DataGridView} og \emph{Panel} og et \emph{Paint}-event, hvor der kan tegnes med \emph{Graphics}. Bibliotek MathNet.Numerics leverer \emph{Matrix} og \emph{Vector} og LU-faktorisering, så der ikke skal skrives en løser fra bunden. Der findes gennemgange af, hvordan en FEM-solver kan bygges helt fra bunden. \parencite{HowFiniteElement, beckerBuiltFiniteElementSolver2026}
+	
 	\part{Analyse}
 	\section{Udvikling af programmet}
 
@@ -376,34 +446,94 @@
 	\subsubsection{Afgrænsning}
 	Der laves et \emph{Minimum Viable Product} (MVP) for at holde projektet overskueligt. \parencite{atlassianWhatMinimumViable} Her betyder det en statisk beregning med CST-elementer i plan spænding, og en visning med farver. Som nævnt i afgrænsningen er tid, plasticitet og kontakt ikke med.
 
+	\subsubsection{Brug af programmet}
+	Programmet har tre knapper og to felter til output. \emph{Test} kører alle tests og skriver, om de er bestået. \emph{Simuler} bygger meshet af vinkelbeslaget med $nt=6$, løser det for 1 N og fylder en tabel med simulation og måling for hver masse, mens panelet til højre tegner det deformerede beslag i farver. \emph{Konverger} gentager beregningen for $nt=2$, 4, 6 og 8 og viser antal noder, antal trekanter og forskydningen i en tabel.
+	
+	\subsubsection{Tidsplan}
+	Opgaven skal afleveres i Netprøver.dk torsdag den 17.\ december 2026 senest kl.\ 18.00. Skrivningen er planlagt over to uger (tabel \ref{tab:tidsplan}).
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{@{}rll@{}}
+			\toprule
+			\textbf{Dato} & \textbf{Dag} & \textbf{Arbejde} \\
+			\midrule
+			\multicolumn{3}{@{}l}{\textit{Uge 50}} \\
+			7/12 & Mandag & Redegørelse, grundlæggende teori \\
+			8/12 & Tirsdag & Redegørelse, grundlæggende teori \\
+			9/12 & Onsdag & Udviklingsplan \\
+			10/12 & Torsdag & Redegørelse, grundlæggende teori \\
+			11/12 & Fredag & Redegørelse, grundlæggende teori \\
+			12/12 & Lørdag & Udvikling \\
+			13/12 & Søndag & Udvikling og redegørelse \\
+			\midrule
+			\multicolumn{3}{@{}l}{\textit{Uge 51}} \\
+			14/12 & Mandag & Udvikling og redegørelse \\
+			15/12 & Tirsdag & Udvikling og fysisk eksperiment \\
+			16/12 & Onsdag & Diskussion \\
+			17/12 & Torsdag & Rettelser og aflevering kl.\ 18.00 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Tidsplan for skriveugerne.}
+		\label{tab:tidsplan}
+	\end{table}
+	
 	\subsubsection{UML-diagram}
-	Programmets klasser ses på figur \ref{fig:uml}. \emph{Mesh} samler \emph{Node2Dof} og \emph{CST}. Beregningerne ligger i den statiske klasse \emph{CstBeregn}, og \emph{Forsøg} bruger dem til at bygge og løse modellen af forsøget. Testene ligger i \emph{Test}.
-
+	Figur \ref{fig:uml} viser klasserne. Rombe betyder, at en klasse indeholder en anden (aggregering), og tallene er multipliciteten. En \emph{Mesh} indeholder 0 til uendeligt mange noder og elementer, og en node eller et element hører til præcis ét mesh. \emph{Simulering} har ét mesh og de forskydninger, der er regnet ud for det. Klasserne \emph{Forsøg}, \emph{CstBeregn} og \emph{Test} er statiske og indeholder kun metoder og konstanter. De er tegnet til højre, og de stiplede pile viser, hvem der bruger hvem.
+	
 	\begin{figure}[H]
 		\centering
 		\begin{tikzpicture}[
-			klasse/.style={draw, rectangle, align=left, font=\small, inner sep=4pt, minimum width=3.4cm},
-			pil/.style={->, >=stealth}
+			klasse/.style={draw=black!70, fill=white, rectangle split, rectangle split parts=3, rectangle split part align={center,left,left}, font=\footnotesize, text width=4.4cm, inner sep=3pt},
+			aggr/.style={{Diamond[open,length=9pt,width=5pt]}-{Straight Barb[length=6pt,width=7pt]}, black!70},
+			bruger/.style={dashed, -{Straight Barb[length=6pt,width=7pt]}, black!70},
+			mult/.style={font=\scriptsize, inner sep=1.5pt}
 			]
-			\node[klasse] (node) at (0,0) {\textbf{Node2Dof}\\[2pt]\rule{3.2cm}{0.3pt}\\ Id, X, Y};
-			\node[klasse] (cst) at (5.4,0) {\textbf{CST}\\[2pt]\rule{3.2cm}{0.3pt}\\ Id, N1Id, N2Id, N3Id\\ Dybde, E, nu};
-			\node[klasse] (mesh) at (2.7,-3) {\textbf{Mesh}\\[2pt]\rule{3.2cm}{0.3pt}\\ Noder, Elementer\\ DofCount\\ FetchNode()\\ FetchDofX/Y()};
-			\node[klasse] (cb) at (9,-3.6) {\textbf{CstBeregn} (static)\\[2pt]\rule{3.2cm}{0.3pt}\\ D(), Areal(), B(), Ke()\\ Global(), Løs()\\ Spænding(), VonMises()\\ Vinkelbeslag(), Last()\\ Indspænding(), TegnMesh()};
-			\node[klasse] (fors) at (9,-8) {\textbf{Forsøg} (static)\\[2pt]\rule{3.2cm}{0.3pt}\\ xKlemme, bKlemme, dybde\\ masse, målX, målY\\ Beregn(), Rækker()};
-			\node[klasse] (test) at (2.7,-8) {\textbf{Test} (static)\\[2pt]\rule{3.2cm}{0.3pt}\\ S250GD\\ Tjek(), Test3\ldots Test14};
-			\draw[pil] (mesh.north) -- (node.south);
-			\draw[pil] (mesh.north) -- (cst.south);
-			\draw[pil] (cb.west) -- (mesh.east);
-			\draw[pil] (fors.north) -- (cb.south);
-			\draw[pil] (test.east) -- (fors.west);
+			\node[klasse] (form) at (0,0) {\textbf{Form1}
+				\nodepart{two}- btnTest, btnSim, btnKonv : Button\\- dgv : DataGridView\\- pnl : Panel\\- sim : Simulering
+				\nodepart{three}+ Form1() : void\\- TabelTilGridview() : void};
+			\node[klasse, below=1.6cm of form] (sim) {\textbf{Simulering}
+				\nodepart{two}+ Mesh : Mesh\\+ U1 : Vector<double>\\+ MålNode : int
+				\nodepart{three}+ Ux(F) : double\\+ Uy(F) : double};
+			\node[klasse, below=1.6cm of sim] (mesh) {\textbf{Mesh}
+				\nodepart{two}+ Noder : List<Node2Dof>\\+ Elementer : List<CST>\\+ DofCount : int
+				\nodepart{three}+ FetchDofX(id) : int\\+ FetchDofY(id) : int\\+ FetchNode(id) : Node2Dof};
+			\node[klasse, anchor=north east] (nd) at ([xshift=-0.2cm,yshift=-1.6cm]mesh.south) {\textbf{Node2Dof}
+				\nodepart{two}+ Id : int\\+ X : double\\+ Y : double
+				\nodepart{three}+ Node2Dof(id, x, y)};
+			\node[klasse, anchor=north west] (cst) at ([xshift=0.2cm,yshift=-1.6cm]mesh.south) {\textbf{CST}
+				\nodepart{two}+ Id, N1Id, N2Id, N3Id : int\\+ Dybde : double\\+ E, nu : double
+				\nodepart{three}+ CST(id, n1, n2, n3, \ldots)};
+			\node[klasse, anchor=north west] (fors) at ([xshift=2.2cm]form.north east) {\textbf{Forsøg} (static)
+				\nodepart{two}+ xKlemme : double\\+ bKlemme : double\\+ masse, målX, målY
+				\nodepart{three}+ Beregn(nt) : Simulering\\+ Rækker(sim) : List<string[]>};
+			\node[klasse, below=1.6cm of fors] (cb) {\textbf{CstBeregn} (static)
+				\nodepart{two}
+				\nodepart{three}+ D(), Areal(), B(), Ke()\\+ Global(mesh) : Matrix\\+ Løs(K, F, rb) : Vector\\+ Spænding(), VonMises()\\+ Vinkelbeslag(), Last()\\+ Indspænding(), TegnMesh()};
+			\node[klasse, below=1.6cm of cb] (test) {\textbf{Test} (static)
+				\nodepart{two}+ S250GD : Materiale
+				\nodepart{three}+ Test\_alle() : void\\- Tjek(ok, besked) : void\\- Test3 \ldots\ Test14};
+			\draw[aggr] (form.south) -- (sim.north) node[mult, pos=0.12, right] {1} node[mult, pos=0.88, right] {0..1};
+			\draw[aggr] (sim.south) -- (mesh.north) node[mult, pos=0.12, right] {1} node[mult, pos=0.88, right] {1};
+			\coordinate (m1) at ([xshift=-1.1cm]mesh.south);
+			\coordinate (m2) at ([xshift=1.1cm]mesh.south);
+			\draw[aggr] (m1) -- (m1 |- nd.north) node[mult, pos=0.12, left] {1} node[mult, pos=0.88, left] {0..*};
+			\draw[aggr] (m2) -- (m2 |- cst.north) node[mult, pos=0.12, right] {1} node[mult, pos=0.88, right] {0..*};
+			\draw[bruger] (form.east) -- (fors.west |- form.east);
+			\draw[bruger] (fors.south) -- (cb.north);
+			\draw[bruger] (test.north) -- (cb.south);
+			\draw[bruger] (cb.west) -- ++(-0.8,0) |- ([yshift=0.3cm]mesh.east);
 		\end{tikzpicture}
-		\caption{Forenklet UML-diagram over klasserne. Pilene viser, hvad en klasse bruger.}
+		\caption{UML-diagram over programmets klasser. Rombe er aggregering, stiplede pile er ``bruger''.}
 		\label{fig:uml}
 	\end{figure}
-
+	
 	\subsection{Implementering}
 	Der arbejdes med TDD. Refactor-fasen undlades, medmindre der skal flyttes rundt på klasser.
 
+	\paragraph{Klasserne.}
+	Meshet er i programmet opbygget af tre klasser. \emph{Node2Dof} har et id og koordinaterne $x$ og $y$, og \emph{CST} har ids til tre noder, tykkelsen og materialeparametrene. \emph{Mesh} samler en liste af noder og en liste af elementer. Node nummer $i$ i listen får DOF $2i$ for forskydningen i $x$ og $2i+1$ for $y$, så $[K]$ og $\{u\}$ kan indekseres direkte. Det er de samme klasser som i UML-diagrammet, figur \ref{fig:uml}.
+	
 	\paragraph{Opsætning} Programmet startede med en label og en knap. Til testene sættes tal direkte ind i koden. Materialet er lavkulstålet S250GD, fordi vinkelbeslaget i forsøget er af stål. Kilden opgiver Youngs modul til 200--215 GPa, og der vælges 200 GPa. Poissons forhold er $0{,}29$, flydespændingen $\sigma_y=250$ MPa og brudstyrken $\sigma_u=330$ MPa. \parencite{mfgrobotsS250GD} Værdierne ligger i en \emph{record} (Materiale), så de ikke kan ændres efter oprettelse.
 
 	\subsubsection{Test nr. 1: stangelement}
@@ -574,7 +704,7 @@ for (int r = 0; r < 6; r++)
 		\label{fig:opstilling}
 	\end{figure}
 
-	Massen i spanden er målt på en vægt (billederne \verb|IMG_2857| og \verb|IMG_2864| viser ca.\ 10 og 20 kg). Kraften er $F=mg$ med $g=9{,}82$ m/s$^2$.
+	Massen i spanden er målt på en vægt (billederne af vægten viser ca.\ 10 og 20 kg). Kraften er $F=mg$ med $g=9{,}82$ m/s$^2$.
 
 	\subsection{Måling}
 	Forskydningen af vinkelbeslaget er aflæst på billeder af opstillingen, taget ved 0, 5, 10, 15 og 20 kg. Før belastning stod punktet i $(2{,}0;\,4{,}4)$ mm på aflæsningen, så forskydningen er regnet som målingen minus startværdien. Målingerne ses i tabel \ref{tab:data}.
@@ -607,6 +737,10 @@ for (int r = 0; r < 6; r++)
 
 	\paragraph{Mesh.} Meshet laves af gitterlinjer, der er tættere ved knækket, ved bjælkens kant ($y=20$ mm) og ved klemmen, og grovere ude i benene. Elementstørrelsen bestemmes af $nt$, som er antal elementer gennem tykkelsen. Hvert gitterfelt deles i to trekanter, og felter uden for benene udelades. Hvis $nt=6$, er der 672 noder og 1140 elementer.
 
+	\paragraph{Opbygning af meshet.} Elementstørrelsen er knyttet til tykkelsen: $dt=3/nt$ er størrelsen gennem de 3 mm. Omkring knækket og bjælkekanten er elementerne $1{,}6\,dt$ store, langs det vandrette ben $4\,dt$ og langs den øverste del af det lodrette ben $5\,dt$. Det er finest, hvor spændingen ændrer sig mest, og grovest, hvor benet bare er en lige bjælke. Med ens elementer overalt skulle $nt=6$ have givet langt flere end 1140 elementer, uden at resultatet blev bedre. Klemmens kanter og bjælkekanten er zonegrænser, så der altid ligger noder lige dér, hvor lasten og indspændingen starter.
+	
+	\paragraph{Regnetid og hukommelse.} For $nt=6$ er der $2\cdot672=1344$ DOF, og $[K]$ fylder $1344^2\cdot8$ byte, ca.\ 14 MB. For $nt=8$ er det 2250 DOF og ca.\ 40 MB, og løsningen tager et par sekunder. Fordi LU på en tæt matrix vokser med $n^3$, bliver næste skridt ($nt=12$) langt dyrere. Derfor stopper konvergenstabellen ved $nt=8$.
+	
 	\paragraph{Randbetingelser.} Det lodrette ben er fastholdt i $x$ og $y$ fra bjælkens underkant ($y\ge20$ mm). Det er en antagelse, at bjælken og skruerne er helt stive.
 
 	\paragraph{Last.} Kraften $F$ er fordelt jævnt over klodsens kontakt på det vandrette bens overside, nedad.
@@ -667,12 +801,28 @@ for (int r = 0; r < 6; r++)
 	Det vigtige er størrelsen: Selv hvis grænsen var $0{,}6$ mm, er den langt under $5{,}1$ mm. Afvigelsen mellem simulation og forsøg skyldes altså ikke meshet.
 
 	\subsection{Kontrol med bjælketeori}
+	\paragraph{Bjælkeformlerne.}
+	Vinkelbeslagets vandrette ben opfører sig som en bjælke, der er spændt ind i den ene ende og belastet i den anden. Med bredden $b$, tykkelsen $h$ og længden $L$ er andengradsmomentet $I=\frac{bh^3}{12}$. Det siger noget om, hvor stiv tværsnittet er mod bøjning: tykkelsen indgår i tredje potens, så et ben, der er dobbelt så tykt, er otte gange så stift.
+	
+	Nedbøjningen for en kraft $F$ i enden er $\delta=\frac{FL^3}{3EI}$, og enden drejer $\theta=\frac{FL^2}{2EI}$. Bøjningsspændingen er størst i overfladen ved indspændingen: $\sigma_{max}=\frac{M\,h/2}{I}=\frac{6FL}{bh^2}$ med momentet $M=FL$. Formlerne gælder for små deformationer og lange, slanke bjælker, hvor tværsnittet forbliver plant. Beslaget er hverken særlig langt eller slankt (47 mm mod 3 mm tykkelse giver et forhold på ca.\ 16), men det er stadig en brugbar kontrol af en FEM-beregning.
+	
+	\paragraph{Regnestykket.}
 	For at tjekke om simulationen er rimelig regnes den også i hånden med bjælketeori. Det vandrette ben er en bjælke, der er indspændt i knækket, med længden $L=47{,}5$ mm til klemmen, bredden $b=55$ mm og tykkelsen $h=3$ mm. Andengradsmomentet er $I=\frac{bh^3}{12}=123{,}75$ mm$^4$. For $E=200$ GPa og $F=196{,}4$ N bliver nedbøjningen
 	$$\delta_1=\frac{FL^3}{3EI}=\frac{196{,}4\cdot47{,}5^3}{3\cdot200\,000\cdot123{,}75}\text{ mm}=0{,}28\text{ mm}.$$
-	Knækket drejer også, fordi det lodrette ben under bjælken (længde $L_v\approx20$ mm) bøjes af momentet $M=FL$. Drejningen er $\theta=\frac{FL\cdot L_v}{EI}=0{,}0075$ rad, og den giver ved klemmen $\delta_2=\theta L=0{,}36$ mm. Samlet er $\delta\approx0{,}64$ mm.
+	Knækket drejer også, fordi det lodrette ben under bjælken (længde $L_v\approx20$ mm) bøjes af momentet $M=FL$. Drejningen er $\theta=\frac{FL\cdot L_v}{EI}=0{,}0075$ rad, og den giver ved klemmen $\delta_2=\theta L=0{,}36$ mm. Samlet er $\delta\approx0{,}64$ mm. Bøjningsspændingen ved indspændingen er $\sigma_{max}=\frac{6FL}{bh^2}=\frac{6\cdot196{,}4\cdot47{,}5}{55\cdot3^2}=113$ MPa, hvilket også ligger tæt på de ca.\ 125 MPa, programmet giver i knækket (med forbehold for singulariteten).
 
 	Det er samme størrelsesorden som simulationen ($0{,}50$ mm ved $nt=8$). Tallene passer rimeligt sammen. Det vigtige her er, at håndregningen heller ikke kommer i nærheden af $5{,}1$ mm. Programmet regner altså ikke forkert i forhold til teorien. Forskellen ligger i forsøget eller i det, modellen ikke tager med.
 
+	\subsection{Hvad skal der til for at forklare forskellen?}
+	Regnestykket kan vendes om. Simulationen giver ca.\ $0{,}47$ mm, og forsøget gav $5{,}1$ mm, så der mangler ca.\ $4{,}6$ mm ved klemmen. Hvis hele forskellen kom fra, at vinkelbeslaget drejer i fastgørelsen, skulle drejningen være ca.\ $\frac{4{,}6}{47{,}5}=0{,}097$ rad, altså ca.\ $5{,}5^\circ$. Det er en stor drejning for et beslag, der er skruet fast, men ikke umulig, hvis hullerne er store, og træet giver efter. Hvis forskellen i stedet kom fra, at træet under klodsen trykkes sammen, skulle det være næsten $5$ mm ved en kraft på ca.\ 200 N. Det virker for meget for en træklods.
+	
+	Sandsynligvis er det en blanding. Nogle få tiendedele af en grad i fastgørelsen, lidt sammentrykning i træet og de huller, der gør beslaget blødere, kan hver især give en brøkdel af forskellen. At forholdet mellem forskydning og masse ikke er konstant, peger på samme retning. Fra 5 til 10 kg er det 0,38 mm pr.\ kg og derefter ca.\ 0,24--0,26 mm pr.\ kg, mens simulationen giver ca.\ 0,024 mm pr.\ kg hele vejen. Den første del af målingen svarer til, at noget sætter sig, og den kan ikke komme fra et lineært elastisk beslag.
+	
+	Det vigtigste er, at det er forskellen i hældning, der skal forklares, og ikke bare niveauet. Simulationen er lineær og går gennem nul. Hvis fastgørelsen kun var en stiv fjeder, ville målingen også være en ret linje. Den er det ikke helt, så der er mindst en effekt (glidning, sætning), som modellen slet ikke kan beskrive. En fjeder i modellen ved indspændingen ville være et skridt, men den ville kun kunne passe til en lineær del af målingen, og stivheden af den skulle bestemmes ud fra forsøget. Det ville være at tilpasse modellen til målingen, og ikke at forudsige den.
+
+	\subsection{Verifikation og validering}
+	Verifikationen er bestået. Hver del af programmet er testet, kraftligevægten passer, resultatet konvergerer, og en håndregning med bjælketeori ender i samme område for både forskydning og spænding. Valideringen er ikke bestået, for simulationen passer ikke med forsøget. Det er den vigtigste observation i analysen, og den ændrer spørgsmålet: Det er ikke længere, om programmet regner rigtigt, men hvorfor modellen ikke ligner forsøget.
+	
 	\subsection{Afvigelsen mellem simulation og forsøg}
 	Forsøget viser ca.\ 10 gange så stor forskydning som simulationen. Der er flere mulige forklaringer. Der er ikke lavet forsøg, der kan skille dem fra hinanden, så de er forslag og ikke konklusioner.
 
@@ -707,43 +857,138 @@ for (int r = 0; r < 6; r++)
 		\item Modellen er 2D, så de huller, der er i beslaget, kan ikke være med.
 	\end{itemize}
 
-	Udviklingen med TDD virkede godt til de små dele. Fejlen i $K_e$ (test 6), hvor $E$ var brugt i stedet for tykkelsen, slap igennem testen, fordi alle værdier var 1. Det viser, at ens testværdier kan skjule fejl. Test 1 var ikke en rigtig automatisk test, og den kunne ikke have været det, før der var kode at teste.
+	\subsection{Fejlkilder og deres størrelse}
+	Tabel \ref{tab:fejl} sætter størrelse på de fejlkilder, der er nævnt i analysen. Tallene er overslag og ikke målinger, bortset fra konvergensen, som kommer fra programmet.
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{@{}p{3.6cm}p{6.2cm}p{4.2cm}@{}}
+			\toprule
+			\textbf{Kilde} & \textbf{Størrelse} & \textbf{Effekt på $u_y$} \\
+			\midrule
+			Mesh & Forskydningen ændres 6\,\% fra $nt=6$ til 8 & Simulation lidt for lille \\
+			Plan tøjning i stedet for plan spænding & Stivere med faktor $1/(1-\nu^2)=1{,}09$ & Simulation mindre \\
+			Youngs modul & 200--215 GPa i kilden, højst ca.\ 7\,\% & Simulation mindre \\
+			Afstand $L$ til klemmen & $\pm5$ mm giver ca.\ $\pm30$\,\% på $\delta_1$ & Begge veje \\
+			Hullerne i beslaget & Ikke modelleret, ikke undersøgt & Forsøg større \\
+			Fastgørelsen & 1$^\circ$ drejning giver 0,83 mm ved klemmen & Forsøg større \\
+			Klemme og træ & Ikke målt & Forsøg større \\
+			Aflæsning & ca.\ $\pm0{,}5$ mm & Begge veje \\
+			\bottomrule
+		\end{tabular}
+		\caption{Fejlkilder. Fastgørelsen kan alene give mere end hele den simulerede forskydning på 0,47 mm.}
+		\label{tab:fejl}
+	\end{table}
+	
+	De kilder, der kan sættes tal på, er for små til at forklare en faktor 10. De, der kan være store nok, er fastgørelsen og klemmen, og dem er der ikke målt på. Det er derfor ikke muligt at sige, hvor meget af afvigelsen der kommer fra hver enkelt, kun at forsøget sandsynligvis måler mere end vinkelbeslaget.
+	
+	\subsection{Udviklingsprocessen}
+	TDD virkede godt til de små dele. Da hver test kun havde ét spørgsmål (har trekanten 6 DOF, er arealet 0,5), var det let at se, hvad der var galt, når en test fejlede. Det virkede dårligere, da testene blev lavet med værdier, der var for pæne. I test 6 var både $E$ og tykkelsen lig 1, og derfor opdagede testen ikke, at $K_e$ brugte $E$ i stedet for tykkelsen. Fejlen blev først fundet ved gennemlæsning af koden, og test 6b blev lavet bagefter. Næste gang bør testværdierne være forskellige og uden symmetri.
+	
+	Test 1 var ikke en rigtig automatisk test, og den kunne ikke have været det, før der var kode at teste. Jeg har holdt den med i rapporten, fordi den viser, hvordan projektet startede, men den bør ikke tælles som TDD.
+	
+	Refactor-fasen blev sprunget over, og det kan ses i koden: hovedfilen er blevet på over tusind linjer, og alle klasserne ligger i samme fil. Det virker, men en opdeling i en fil pr.\ klasse havde været mere overskuelig. Testene 11--14 viser, at meshet, lasten og indspændingen er bygget, som de skulle, men de siger ikke, om modellen er et godt billede af forsøget. Det var først sammenligningen med forsøget, der viste det, og den kom sent i forløbet.
+	
+	Hvis jeg skulle lave forsøget igen, ville jeg
+	\begin{itemize}[itemsep=0.3em]
+		\item måle afstanden til klemmen og klodsens længde med en skydelære, før noget andet,
+		\item måle forskydningen af vinkelbeslaget i forhold til bjælken og ikke i forhold til rummet,
+		\item måle både ved pålæsning og aflæsning, så det kan ses, om beslaget vender tilbage til udgangspunktet (hvis ikke, er noget blevet plastisk eller har sat sig),
+		\item lave målinger i flere trin, så det kan ses, om forholdet mellem kraft og forskydning er lineært,
+		\item og lave programmet med en sparse matrix, så meshet kan gøres fint nok til at vise, hvor konvergensen ender.
+	\end{itemize}
+	
+\subsection{Verifikation og validering}
+	De to ord bruges ofte om hinanden, men de besvarer to forskellige spørgsmål. Verifikation spørger, om programmet løser de ligninger, det skal. Validering spørger, om ligningerne er de rigtige for det, der skal modelleres.
+	
+	Verifikationen er gået godt. Hver del har en test med et håndregnet svar, patch-testen (test 7--9) viser, at elementet kan gengive en konstant spænding, kraftligevægten passer, og bjælketeorien giver samme størrelsesorden. Der er kun to ting, der ikke er verificeret fuldstændigt. Det ene er, at konvergensen ikke er nået helt ved $nt=8$. Det andet er spændingen i hjørnet, som ikke har en grænseværdi.
+	
+	Valideringen er ikke lykkedes. Modellen svarer til et stift indspændt vinkelbeslag, og det er ikke det, der blev målt. Det er en vigtig pointe i sig selv: et program kan være verificeret og alligevel give et svar, der ikke passer på virkeligheden, hvis modellen er for enkel. Det kunne ikke have været opdaget uden forsøget.
+	
+	\subsection{Flowchart og program}
+	Flowchartet i redegørelsen (figur \ref{fig:forloeb}) viser FEA i almindelighed, og programmet følger kun en del af det. Der er ingen tid og ingen iteration, så programmet gennemløber trinene én gang: mesh, elementmatricer, samling, randbetingelser, løsning og efterbehandling. Det har gjort programmet enklere at teste, men det betyder også, at det ikke kan bruges til det, problemformuleringen starter med, nemlig bløde legemer, der bevæger sig. Det er forklaret i afsnittet om alternative modeller.
+	
+	\subsection{Valg af model}
+	Der blev valgt CST i plan spænding, fordi det er det enkleste 2D-element, og fordi alle trin kan regnes i hånden for et lille mesh. Det gjorde TDD muligt. Prisen er den langsomme konvergens i bøjning. Hvis vinkelbeslaget var det vigtigste, og ikke programmet, ville et element af højere orden have været et bedre valg. 
+	
+	Valget af plan spænding er heller ikke entydigt, som det står i analysen. Beslaget er 55 mm bredt og kun 3 mm tykt, så plan tøjning kan argumenteres, men det ændrer kun resultatet med 9\,\% og kan ikke forklare forskellen til forsøget. 
+	
+	Et valg, jeg har holdt fast i, er ikke at justere $E$ efter forsøget. Det ville have givet en pæn sammenligning, men $E$ er en materialeværdi fra en kilde, og hvis den bliver brugt til at skjule en fejl i modellen, siger resultatet intet om materialet. I stedet er afvigelsen undersøgt, og forklaringerne er ført frem som mulige, ikke som beviste.
+	
+	\subsection{Hvor godt passer det med problemformuleringen}
+	Problemformuleringen har tre dele. Den første handler om, hvordan et deformerbart legeme kan modelleres fysisk, og det er besvaret i redegørelsen med PDE, stivhedsmatricen og elementer. Den anden handler om at simulere det i et selvskrevet program, og det er gjort for lineær elasticitet i 2D. Den tredje handler om at sammenligne med et forsøg, og her er svaret, at sammenligningen ikke stemmer, og at årsagen ligger i forsøget og modellen, ikke i selve FEM-delen. Den sidste del er det svageste, og det er den, der ville få mest ud af mere tid.
+	
+	\subsection{Bruger og anvendelse}
+	Programmet er lavet til at undersøge et enkelt tilfælde og ikke til at andre skal bruge det. Brugeren kan ændre mesh, last og materiale i kontrollerne, og resultatet vises som farver. Der er ikke nogen indlæsning af vilkårlig geometri, og meshet er lavet til vinkelbeslaget. Det er tilstrækkeligt til formålet, men programmet ville ikke kunne bruges direkte til et andet emne uden at skrive meshgeneratoren om.
 
+	\subsection{Kilder}
+	Kilderne er af blandet kvalitet. Teorien om FEM bygger på tekniske blogs og undervisningsmateriale (bl.a.\ SimScale og The Efficient Engineer), som er skrevet til at forklare og ikke til at bevise. Det passer til formålet her, men en lærebog i elementmetoden ville være en mere sikker kilde til formlerne for CST og til konvergensen. Formlerne er derfor regnet efter og testet i programmet, i stedet for kun at blive overtaget.
+	
+	Materialeværdierne for S250GD kommer fra én hjemmeside. Den opgiver et interval for $E$ og ikke en enkelt værdi, og der er ikke noget databladet fra en stålproducent. Det har ikke betydning for konklusionen, fordi usikkerheden i $E$ højst er ca.\ 7\,\%, men for et projekt, hvor materialet skulle ligge fast, ville et datablad være bedre. Kilden til masse-fjeder-dæmper-modellen og Rapier er heller ikke videnskabelige. De er brugt til at beskrive modellen, ikke til at vise noget.
+	
+	\subsection{Arbejdsform og tidsplan}
+	Tidsplanen holdt kun delvist. Redegørelsen og de første tests tog længere tid end planlagt, mens forsøget og sammenligningen blev lagt sidst. Det er uheldigt, fordi det var sammenligningen, der viste, at modellen ikke passede. Havde forsøget været lavet først, kunne tiden have været brugt på at gøre modellen bedre, og ikke bare på at beskrive afvigelsen. En iterativ model, hvor en simpel simulering og et simpelt forsøg kom først, og detaljerne bagefter, ville have været bedre end at lave programmet færdigt først.
+	
+	Det var til gengæld en fordel, at testene blev skrevet først. Da programmet blev ændret til vinkelbeslaget, kunne de gamle tests køres igen, og de viste straks, at ændringerne ikke havde ødelagt noget i elementet eller i samlingen.
+	
+	\subsection{Større modeller}
+	Programmet bruger en tæt matrix, og det er den største begrænsning. Med $n$ DOF fylder $[K]$ $8n^2$ byte, og LU kræver ca.\ $\frac{n^3}{3}$ regneoperationer. Ved $nt=6$ er $n=1344$, og $[K]$ fylder ca.\ 14 MB. Fordobles antallet af DOF, bliver hukommelsen fire gange så stor, og regnetiden ca.\ otte gange så lang. Det er grunden til, at konvergenstabellen stopper ved $nt=8$.
+	
+	Men næsten alle elementer i $[K]$ er nul, fordi en node kun er forbundet med de noder, den deler et trekantselement med. I et CST-mesh er det typisk ca.\ seks naboer, så hver række har ca.\ $7\cdot2=14$ elementer, der ikke er nul. Det giver ca.\ $1344\cdot14\cdot8\approx0{,}15$ MB mod 14 MB, altså ca.\ hundrede gange mindre, og forskellen vokser med størrelsen på modellen. Med en sparse matrix og en sparse løser kunne $nt=16$ eller finere være regnet, og det ville have vist, hvor konvergensen ender. Iterative løsere som konjugeret gradient starter med et gæt og forbedrer det i hvert skridt. De behøver kun at kunne gange $[K]$ med en vektor, og de bruges, når modellen er så stor, at LU ikke kan lade sig gøre. MathNet har sparse matricer, så det havde været muligt at bruge dem i stedet. Det ville kræve, at samlingen og randbetingelserne blev skrevet om, og det er ikke gjort.
+	
+	\subsection{Spændingen i hjørnet}
+	Von Mises-spændingen er størst ved det indvendige hjørne i knækket. Her er geometrien en skarp vinkel, og i en teoretisk model med skarpt hjørne går spændingen mod uendelig, når nettet bliver ubegrænset fint. Programmets 125 MPa er derfor ikke en værdi, der konvergerer, men en værdi, der afhænger af elementstørrelsen. I virkeligheden er hjørner altid afrundede, så spændingen er endelig, og for at få den rigtigt skulle hjørnets radius måles og være med i modellen. Bjælketeoriens 113 MPa gælder lidt væk fra hjørnet og kan sammenlignes med spændingen i elementer, der ikke ligger helt ved hjørnet. Den passer rimeligt. Konklusionen om, at spændingen ligger under flydespændingen på 250 MPa, er ikke følsom over for den usikkerhed.
+	
 	\subsection{Perspektivering}
 	% Husk hvorfor 1d $\wedge$ 2d > 3d
-	1D og 2D er hurtigere end 3D, og for mange problemer er de nok. En høj mast kan regnes som stænger, og en lang bjælke med konstant tværsnit som en plan model. 3D er nødvendig, når geometrien ikke kan forenkles, f.eks.\ hvis huller og skruer i vinkelbeslaget skal med. Prisen er, at antallet af DOF vokser meget: et 3D-mesh med samme elementstørrelse som det her bruger tusindvis af gange flere noder.
-
-	I praksis bruges FEA til at finde ud af, hvor en konstruktion er svag, inden den bygges, f.eks.\ at finde ud af om et beslag som det her kan holde en bestemt last, og hvor revnerne vil starte. Her giver programmet en spænding, som er halvdelen af flydespændingen, men den bør regnes med et finere net ved knækket, før den bruges til noget.
-
-	\subsection{Uden for elasticitet}
-	\subsubsection{Plasticitet}
-	Programmet advarer ved at farve et element rødt, når von Mises-spændingen når $\sigma_y$, men det regner stadig lineært elastisk videre, så resultatet er forkert for højere laster. Plasticitet kunne implementeres ved at øge lasten i små trin og i hvert trin tjekke, om $\sigma_{vm}>\sigma_y$ i et element. Hvis det er tilfældet, flyttes spændingen tilbage til flademålet (\emph{return mapping}), og elementets stivhed sænkes til den tangentielle stivhed, som er mindre end $E$ (nul for et elastisk--perfekt plastisk materiale). Så skal $[K]$ samles igen, og trinnet gentages, til ligevægt er opnået (Newton--Raphson). Der opstår en blivende tøjning, som ikke forsvinder ved aflastning.
-
-	\subsubsection{Brud}
-	Brud kan i den simpleste udgave laves ved at fjerne elementer, der når brudstyrken $\sigma_u$ (eller en brudtøjning), og regne videre med et mesh med hul. Revnen fortsætter så, hvor spændingen er størst. Metoden afhænger af elementstørrelsen: finere net giver en anden revne. Der findes metoder, som beskriver brud mere realistisk (kohæsive zoner, \emph{XFEM}), men de er langt mere komplicerede.
-
+	1D og 2D er hurtigere end 3D, og for mange problemer er de nok. En høj mast kan regnes som stænger, og en lang bjælke med konstant tværsnit som en plan model. 3D er nødvendig, når geometrien ikke kan forenkles, f.eks.\ hvis huller og skruer i vinkelbeslaget skal med. Prisen er, at antallet af DOF vokser meget: et 3D-mesh med samme elementstørrelse som det her har tusindvis af gange flere noder, og tre DOF i hver.
+	
+	FEA bruges i praksis til at finde ud af, hvor en konstruktion er svag, inden den bygges. \parencite{WhatFEAFinite} Et program som det her kan sige noget om en simpel plade eller et beslag, men kommercielle programmer kan mere. De har sparse løsere, meshgeneratorer, der selv gør nettet finere, hvor spændingen er stor, elementer af højere orden, 3D, dynamik og kontakt mellem legemer. Det sidste ville have været nyttigt her, for klemmen, klodsen og beslaget ligger op ad hinanden, og lasten fordeles ved kontakt. I modellen er lasten bare lagt direkte på overfladen.
+	
+	Erfaringen fra forsøget gælder også i praksis: Et resultat er kun så godt som randbetingelserne. Den største usikkerhed var ikke elementet, meshet eller løseren, men om indspændingen er stiv, og det er en antagelse, programmet ikke selv kan teste.
+	
+	\subsection{Uden for elasticitet} 
+	Dette afsnit er kun en skitse. Selve implementeringen ligger uden for projektet.
+	
+	\subsubsection{Plasticitet} 
+	Programmet advarer ved at farve et element rødt, når von Mises-spændingen når $\sigma_y$, men det regner stadig lineært elastisk videre, så resultatet er forkert for højere laster. Plasticitet kunne laves ved at øge lasten i små trin og i hvert trin tjekke, om $\sigma_{vm}>\sigma_y$ i et element. Hvis det er tilfældet, flyttes spændingen tilbage til flydefladen (\emph{return mapping}), og elementets stivhed sænkes til den tangentielle stivhed, som er mindre end $E$. For et elastisk--perfekt plastisk materiale er den nul, og for et materiale, der hærder, er den et lille tal. Så skal $[K]$ samles igen, og trinnet gentages, til ligevægt er opnået (Newton--Raphson). Der opstår en blivende tøjning, som ikke forsvinder, når lasten fjernes. Det ville have kunnet forklare, hvis forsøget ikke var vendt tilbage til udgangspunktet.
+	
+	\subsubsection{Brud} 
+	Brud kan i den simpleste udgave laves ved at fjerne elementer, der når brudstyrken $\sigma_u$ (eller en brudtøjning), og regne videre med et mesh med hul. Revnen fortsætter så, hvor spændingen er størst. Metoden afhænger af elementstørrelsen: et finere net giver en anden revne. Der findes metoder, som beskriver brud mere realistisk, f.eks.\ kohæsive zoner og \emph{XFEM}, og så er der brudmekanikken med spændingsintensitetsfaktorer. De er langt mere komplicerede, og jeg kan ikke redegøre for dem i detaljer her.
+	
 	\subsection{Alternative modeller for elasticitet}
 	\subsubsection{Hookes lov og masse-fjeder-dæmper}
 	Hookes lov, $F=kx$, er en lineær model, som passer for små deformationer. Når deformationen bliver stor, ændres geometrien, så stivheden ikke længere er konstant, og for mange materialer, f.eks.\ gummi, passer lineær spænding--tøjning slet ikke. Programmets $[K]$ er bygget på Hookes lov og er derfor kun brugbar for små deformationer.
-
-	Masse-fjeder-dæmper-modellen er en anden måde at simulere et blødt legeme på: legemet er punktmasser forbundet med fjedre og dæmpere. \parencite{MassSpringDamper} Det er simpelt og hurtigt, og tid og dæmpning er med fra start. Svagheden er, at fjedrenes stivheder ikke direkte følger af materialeparametre som $E$ og $\nu$, så modellen ikke kan bruges til at forudsige en deformation af et bestemt materiale. Hvor fjedrene sidder, har også betydning for, hvordan legemet opfører sig, og der er ingen tværsammentrækning, som man kender fra Poissons forhold. Derfor bruges modellen mest, hvor det visuelle er vigtigst, f.eks.\ i spil.
-
+	
+	Der er en nær sammenhæng mellem Hooke og FEM. Et stangelement (test 1) er netop en fjeder med stivheden $k=\frac{EA}{L}$, og $[K]$ er en matrix af den slags fjedre. Den store forskel er, at i FEM kommer stivheden fra materialeparametrene og geometrien.
+	
+	Masse-fjeder-dæmper-modellen er en anden måde at simulere et blødt legeme på: legemet er punktmasser forbundet med fjedre og dæmpere, og hver masse følger $m\ddot x+c\dot x+kx=F$. \parencite{MassSpringDamper} Den er simpel og hurtig, og tid og dæmpning er med fra start, så den bruges f.eks.\ i spilmotorer. Rapier har en vejledning til bløde legemer. \parencite{SoftbodiesRapier} Svagheden er, at fjedrenes stivheder ikke direkte følger af materialeparametre som $E$ og $\nu$, så modellen ikke kan forudsige en deformation af et bestemt materiale. Det betyder noget, hvor fjedrene sidder, for legemets opførsel, og der er ingen tværsammentrækning som i Poissons forhold. Hvis man vil sammenligne med et forsøg, skal fjedrene tunes, indtil det passer, og det er netop det, jeg ikke har villet gøre med $E$ i FEM-modellen.
+	
+	\subsubsection{Tid: implicit og eksplicit integration}
+	Programmet regner statisk, men hvis tiden skal med, bliver ligningen $[M]\{\ddot u\}+[C]\{\dot u\}+[K]\{u\}=\{F\}$, hvor $[M]$ er massematricen og $[C]$ dæmpningen. Den løses i tidsskridt på to måder.
+	
+	Ved \emph{eksplicit} integration (f.eks.\ central differens) regnes næste tidsskridt direkte ud fra det foregående. Hvert skridt er billigt, men metoden er kun stabil, hvis tidsskridtet er mindre end ca.\ $2/\omega_{max}$, hvor $\omega_{max}$ er den højeste egenfrekvens i meshet. Finere mesh og stivere materiale kræver derfor mindre tidsskridt, og der er ingen indbygget dæmpning.
+	
+	Ved \emph{implicit} integration (f.eks.\ Newmark eller baglæns Euler) indgår det næste tidsskridt i ligningen, så der skal løses et ligningssystem i hvert skridt. Det er dyrere pr.\ skridt, men kan være stabilt med store tidsskridt, og de høje frekvenser dæmpes ofte numerisk. Den statiske løsning svarer til ét implicit skridt uden tid.
+	
 	\subsubsection{Hyperelasticitet og neo-Hooke}
 	En hyperelastisk model beskriver spændingen ud fra en tøjningsenergi $W$ og kan derfor bruges til store deformationer. Den simpleste er neo-Hooke, som for et sammentrykkeligt materiale er
 	$$W=\frac{\mu}{2}(I_1-3)-\mu\ln J+\frac{\lambda}{2}(\ln J)^2,$$
 	hvor $I_1$ er sporet af den højre Cauchy--Green-tensor, $J$ er volumenforholdet, og $\mu=\frac{E}{2(1+\nu)}$ og $\lambda=\frac{E\nu}{(1+\nu)(1-2\nu)}$ er Lamé-parametrene. For små deformationer giver modellen Hookes lov igen, så de to er ikke modsætninger, og neo-Hooke er en udvidelse. Forskellen er, at spændingen ikke længere er proportional med tøjningen, og at $[K]$ skal regnes om i hvert trin, fordi geometrien ændrer sig. Det gør FEM-beregningen ikke-lineær, og systemet løses iterativt (som i flowchartet, figur \ref{fig:forloeb}). Det er den største forskel til det program, der er lavet her.
-
+	
+	Der findes flere hyperelastiske modeller, f.eks.\ Mooney--Rivlin og Ogden, som passer bedre til nogle gummityper, og viskoelastiske modeller, hvor spændingen også afhænger af tiden. De ligger uden for projektet. Næsten ukomprimerbare materialer giver desuden problemer for simple elementer (\emph{volume locking}), og det kræver særlige elementer eller formuleringer.
+	
 	For stål i forsøget er deformationerne små, så Hooke er rigtig. Neo-Hooke er først nødvendig for bløde materialer, som i problemstillingen i begyndelsen.
-
+	
 	\section{Konklusion}
-	Et 2D FEM-program med CST-elementer i plan spænding er lavet i C\# og testet med 14 tests. Programmet kan samle $[K]$, indsætte randbetingelser, løse for forskydninger, regne von Mises-spænding og tegne resultatet i farver. Konvergens er vist for $nt=2$--8, hvor forskydningen ændrer sig 6\,\% fra $nt=6$ til 8.
-
-	Simulationen af forsøget med vinkelbeslaget gav $0{,}47$ mm ved 20 kg og forsøget $5{,}1$ mm, altså en forskel på ca.\ en faktor 10. En hånd-beregning med bjælketeori ($0{,}64$ mm) ligger tæt på simulationen, så afvigelsen ligger sandsynligvis i forsøget eller i det, modellen ikke har med: fastgørelsen, klemmen og træet er ikke stive, hullerne i beslaget er ikke modelleret, og målepunktet er ikke tjekket. Det er ikke undersøgt, hvilken af disse årsager der er størst.
-
-	Spændingen i modellen er halvdelen af flydespændingen, så lineær elasticitet er rimelig. Plasticitet og brud kan i princippet laves med lasttrin og tangentstivhed og med fjernelse af elementer. Hooke og masse-fjeder-dæmper er ikke nok til store deformationer, og hyperelastiske modeller som neo-Hooke kræver en ikke-lineær løsning.
-
-	Problemformuleringens mål om at genskabe forsøget er ikke nået kvantitativt, men programmet er verificeret på de dele, der kunne tjekkes, og afvigelsen er undersøgt.
-
+	Der er lavet et 2D FEM-program i C\# med CST-elementer i plan spænding. Det samler $[K]$, sætter randbetingelser ind, løser for forskydninger, regner von Mises-spænding og tegner resultatet i farver. Det er udviklet med TDD og kontrolleret med 14 tests, en kraftligevægt og en håndregning med bjælketeori. Forskydningen ændrer sig 6\,\% fra $nt=6$ til $nt=8$, så resultatet er ved at konvergere, men det er ikke nået helt.
+	
+	Simulationen af forsøget med vinkelbeslaget gav $0{,}47$ mm ved 20 kg, og forsøget gav $5{,}1$ mm. Det er en forskel på ca.\ en faktor 10. Bjælketeori giver $0{,}64$ mm, så programmet regner nok ikke forkert. Afvigelsen ligger sandsynligvis i forsøget eller i det, modellen ikke har med: Fastgørelsen, klemmen og træet er ikke stive, hullerne i beslaget er ikke modelleret, og målepunktet er ikke kontrolleret. Det er ikke undersøgt, hvilken af dem der betyder mest, og $E$ er ikke justeret for at få simulationen til at passe.
+	
+	Spændingen i modellen er højst halvdelen af flydespændingen, så lineær elasticitet er rimelig for belastninger op til 20 kg. Plasticitet kunne laves med lasttrin og tangentstivhed, og brud ved at fjerne elementer, der overskrider brudstyrken. Hooke og masse-fjeder-dæmper holder kun til små deformationer eller kræver, at fjedrene tunes. Hyperelastiske modeller som neo-Hooke kan bruges til store deformationer, men gør beregningen ikke-lineær.
+	
+	Svaret på problemformuleringen er derfor delt. Et selvskrevet program kan modellere og simulere et deformerbart legeme i 2D, og det kan verificeres. Det genskaber ikke forsøget, og for at nå dertil skal forsøget gøres bedre, især fastgørelsen og målingen.
+	
 
 % ==================================================================
 	% BIBLIOGRAFI OG BILAG (uden nummer, men med i indholdsfortegnelsen)
@@ -800,28 +1045,7 @@ for (int r = 0; r < 6; r++)
 	\end{itemize}
 	
 	
-	\subsection{Tidsplan for skriveuger}
-	
-	\begin{center}
-		\begin{tabular}{| c | c | c |}
-			\hline
-			\multicolumn{3}{|c|}{\textbf{Uge 50}} \\ \hline
-			7/12	& Mandag	& Redegørelse grundlæggende \\ \hline
-			8/12	& Tirsdag 	& Redegørelse grundlæggende \\ \hline
-			9/12	& Onsdag  	& Udviklingsplan \\ \hline
-			10/12	& Torsdag 	& Redegørelse grundlæggende \\ \hline
-			11/12	& Fredag  	& Redegørelse grundlæggende \\ \hline
-			12/12 	& Lørdag  	& Udvikling  \\ \hline
-			13/12 	& Søndag  	& udvikling / redegørelse\\ \hline
-			\multicolumn{3}{|c|}{\textbf{Uge 51}} \\ \hline
-			14/12 	& Mandag  	& udvikling / redegørelse \\ \hline
-			15/12 	& Tirsdag 	& udvikling / fysisk eksperiment\\ \hline
-			16/12 	& Onsdag  	& diskussion \\[2pt]\rule{3.2cm}{0.3pt}\\ 
-			17/12 	& Torsdag 	& rettelse Opgaveaflevering i Netprøver.dk senest kl. 18.00. \\ \hline
-		\end{tabular}
-	\end{center}
-	
-	\subsection{Programkode for FEA i Form1.cs}
+	\subsection{Programkode for FEA}
 	\inputminted[linenos, frame=none]{csharp}{../program/Form1.cs}
 	
 	

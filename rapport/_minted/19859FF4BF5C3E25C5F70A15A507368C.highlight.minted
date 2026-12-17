@@ -1,9 +1,0 @@
-\begin{MintedVerbatim}[commandchars=\\\{\}]
-\PYG{+w}{		}\PYG{c+c1}{//Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.}
-\PYG{+w}{		}\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{l}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{)}
-\PYG{+w}{		}\PYG{p}{\PYGZob{}}
-\PYG{+w}{			}\PYG{k+kt}{string}\PYG{+w}{ }\PYG{n}{err}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Element \PYGZob{}element.id\PYGZcb{} har en længde på 0\PYGZdq{}}\PYG{p}{;}
-\PYG{+w}{			}\PYG{n}{MessageBox}\PYG{p}{.}\PYG{n}{Show}\PYG{p}{(}\PYG{n}{err}\PYG{p}{);}
-\PYG{+w}{			}\PYG{k}{throw}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{ArgumentException}\PYG{p}{(}\PYG{n}{err}\PYG{p}{);}
-\PYG{+w}{		}\PYG{p}{\PYGZcb{}}
-\end{MintedVerbatim}

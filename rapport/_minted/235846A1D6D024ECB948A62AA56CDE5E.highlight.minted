@@ -1,0 +1,1064 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{namespace}\PYG{+w}{ }\PYG{n+nn}{SOP\PYGZus{}FEA}
+\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{MathNet.Numerics}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{MathNet.Numerics.LinearAlgebra}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{MathNet.Numerics.LinearAlgebra.Double}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{System.Xml.Linq}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{static}\PYG{+w}{ }\PYG{n}{MathNet}\PYG{p}{.}\PYG{n}{Numerics}\PYG{p}{.}\PYG{n}{Precision}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n+nn}{static}\PYG{+w}{ }\PYG{n}{System}\PYG{p}{.}\PYG{n}{Windows}\PYG{p}{.}\PYG{n}{Forms}\PYG{p}{.}\PYG{n}{VisualStyles}\PYG{p}{.}\PYG{n}{VisualStyleElement}\PYG{p}{.}\PYG{n}{Rebar}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{partial}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Form1}\PYG{+w}{ }\PYG{p}{:}\PYG{+w}{ }\PYG{n}{Form}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Button}\PYG{+w}{ }\PYG{n}{btnTest}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Button}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Button}\PYG{+w}{ }\PYG{n}{btnSim}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Button}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Button}\PYG{+w}{ }\PYG{n}{btnKonv}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Button}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Label}\PYG{+w}{ }\PYG{n}{label1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Label}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{DataGridView}\PYG{+w}{ }\PYG{n}{dgv}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{DataGridView}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Panel}\PYG{+w}{ }\PYG{n}{pnl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Panel}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Simulering}\PYG{o}{?}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// Seneste simulering, null før første tryk på Simuler forsøg.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n+nf}{Form1}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{InitializeComponent}\PYG{p}{();}
+
+\PYG{+w}{            }\PYG{n}{btnTest}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Kør tests\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{btnTest}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnTest}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{150}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnTest}\PYG{p}{.}\PYG{n}{Click}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+
+\PYG{+w}{                }\PYG{c+cm}{/*}
+\PYG{c+cm}{                Testknap til test 1.}
+\PYG{c+cm}{                // Materialet er Rustfrit stål AISI 302.  Kilde: Engineeringtoolbox}
+\PYG{c+cm}{                double E = 180e9; // GPa \PYGZhy{}\PYGZgt{} Pa siden der regnes udelukkende i SI enheder.}
+\PYG{c+cm}{                double A = 0.01; // 0.1m\PYGZca{}2 tværsnitsareal. 10x10cm stang.}
+
+\PYG{c+cm}{                Node n1 = new Node(1, 0);}
+\PYG{c+cm}{                Node n2 = new Node(2, 1);}
+
+\PYG{c+cm}{                Element e1 = new Element(1, n1.x, n2.x, E, A);}
+\PYG{c+cm}{                Matrix\PYGZlt{}double\PYGZgt{} ke = StangBeregn.Ke(n1, n2, e1);}
+\PYG{c+cm}{                MatrixToGridview(dgv, ke);}
+\PYG{c+cm}{                label1.Text = ke.ToString();}
+
+\PYG{c+cm}{                */}
+
+\PYG{+w}{                }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{Test\PYGZus{}alle}\PYG{p}{();}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Alle tests bestået\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{c+c1}{// Simulerer forsøget med 20 kg og sammenligner med målingerne.}
+\PYG{+w}{            }\PYG{n}{btnSim}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Simuler forsøg\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{btnSim}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{50}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnSim}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{150}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnSim}\PYG{p}{.}\PYG{n}{Click}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{// Elementer gennem tykkelsen. 8 tager lidt tid, 12 er for tungt med tætte matricer.}
+\PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{WaitCursor}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Beregner...\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Refresh}\PYG{p}{();}
+
+\PYG{+w}{                }\PYG{n}{sim}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Beregn}\PYG{p}{(}\PYG{n}{nt}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{TabelTilGridview}\PYG{p}{(}\PYG{n}{dgv}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Kolonner}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Rækker}\PYG{p}{(}\PYG{n}{sim}\PYG{p}{));}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}\PYGZob{}sim.Mesh.Noder.Count\PYGZcb{} noder, \PYGZob{}sim.Mesh.Elementer.Count\PYGZcb{} trekanter\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Invalidate}\PYG{p}{();}
+\PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{Default}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{c+c1}{// Konverger: samme forsøg ved forskellig finhed af nettet.}
+\PYG{+w}{            }\PYG{n}{btnKonv}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Konverger\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{btnKonv}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{75}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnKonv}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{150}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{btnKonv}\PYG{p}{.}\PYG{n}{Click}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{WaitCursor}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{g}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{// 20 kg}
+\PYG{+w}{                }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}nt\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}noder\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}trekanter\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy [mm]\PYGZdq{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}
+\PYG{+w}{                }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rækker}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{string}\PYG{p}{[]}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+
+\PYG{+w}{                }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{8}\PYG{+w}{ }\PYG{p}{\PYGZcb{})}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}nt = \PYGZob{}nt\PYGZcb{} ...\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{                    }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Refresh}\PYG{p}{();}
+
+\PYG{+w}{                    }\PYG{n}{Simulering}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Beregn}\PYG{p}{(}\PYG{n}{nt}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{n}{rækker}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{.}\PYG{n}{ToString}\PYG{p}{(),}\PYG{+w}{ }\PYG{n}{r}\PYG{p}{.}\PYG{n}{Mesh}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{.}\PYG{n}{ToString}\PYG{p}{(),}\PYG{+w}{ }\PYG{n}{r}\PYG{p}{.}\PYG{n}{Mesh}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{.}\PYG{n}{ToString}\PYG{p}{(),}\PYG{+w}{ }\PYG{n}{r}\PYG{p}{.}\PYG{n}{Uy}\PYG{p}{(}\PYG{n}{F}\PYG{p}{).}\PYG{n}{ToString}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}G4\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+
+\PYG{+w}{                    }\PYG{c+c1}{// Tabellen opdateres undervejs.}
+\PYG{+w}{                    }\PYG{n}{TabelTilGridview}\PYG{p}{(}\PYG{n}{dgv}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rækker}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{n}{dgv}\PYG{p}{.}\PYG{n}{Refresh}\PYG{p}{();}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Konverger færdig\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{Default}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{c+c1}{// Tegneflade: nettet farvet efter von Mises ved 20 kg.}
+\PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{625}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{550}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{450}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{BackColor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Color}\PYG{p}{.}\PYG{n}{White}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Paint}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sim}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{k}{null}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{g}\PYG{p}{;}
+\PYG{+w}{                }\PYG{c+c1}{// Forskydningerne er under 1 mm, så de forstørres.}
+\PYG{+w}{                }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{TegnMesh}\PYG{p}{(}\PYG{n}{e}\PYG{p}{.}\PYG{n}{Graphics}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{Mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{U1}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{30.0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{sigY}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{ClientSize}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{n}{dgv}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{200}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{dgv}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{400}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{250}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{125}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{AutoSize}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{true}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnTest}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnSim}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnKonv}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{label1}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{dgv}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{pnl}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Viser en tabel i DataGridView (dgv). Samme som MatrixToGridview, men med tekst i stedet for Matrix.}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{TabelTilGridview}\PYG{p}{(}\PYG{n}{DataGridView}\PYG{+w}{ }\PYG{n}{g}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{string}\PYG{p}{[]}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rækker}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{c+c1}{//Fjerner evt. forrige tabel.}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{Rows}\PYG{p}{.}\PYG{n}{Clear}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{Columns}\PYG{p}{.}\PYG{n}{Clear}\PYG{p}{();}
+
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{AllowUserToAddRows}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{false}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{ReadOnly}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{true}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{RowHeadersVisible}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{false}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{AutoSizeColumnsMode}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DataGridViewAutoSizeColumnsMode}\PYG{p}{.}\PYG{n}{Fill}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{DefaultCellStyle}\PYG{p}{.}\PYG{n}{Alignment}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DataGridViewContentAlignment}\PYG{p}{.}\PYG{n}{MiddleCenter}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{ColumnHeadersDefaultCellStyle}\PYG{p}{.}\PYG{n}{Alignment}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DataGridViewContentAlignment}\PYG{p}{.}\PYG{n}{MiddleCenter}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{c}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{g}\PYG{p}{.}\PYG{n}{Columns}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{l+s}{\PYGZdl{}\PYGZdq{}col\PYGZob{}c\PYGZcb{}\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{rækker}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{g}\PYG{p}{.}\PYG{n}{Rows}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{rækker}\PYG{p}{[}\PYG{n}{r}\PYG{p}{]);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{c+c1}{// Test 1:}
+\PYG{+w}{    }\PYG{c+c1}{// Horisontal stang. Har 1 DOF og kan derfor ikke rotere.}
+\PYG{+w}{    }\PYG{c+c1}{//Opbevarer variabler om noder, Youngs modulus og areal i en record. Record anvendes frem for class (mutable) da en record er immutable (Egenskaber har init ikke set og kan derfor ikke overskrives i værdi).}
+
+\PYG{+w}{    }\PYG{c+cm}{/*}
+\PYG{c+cm}{    public record Node(int id, int x);}
+\PYG{c+cm}{    public record Element(int id, int n0, int n1, double E, double A);}
+\PYG{c+cm}{    public record Betingelse(int id, double d); }
+\PYG{c+cm}{    */}
+
+
+
+\PYG{+w}{    }\PYG{c+cm}{/*}
+\PYG{c+cm}{    public static class StangBeregn}
+\PYG{c+cm}{    \PYGZob{}}
+\PYG{c+cm}{        //Elementvis beregning af stivhedsmatricen}
+\PYG{c+cm}{        public static Matrix\PYGZlt{}double\PYGZgt{} Ke(Node p1, Node p2, Element element) // For en 1D bar er det ikke nødvendigt at input hele Noderne men som man går op i DOF gør det processen nemmere siden at der ikke skal indsættes så mange input.}
+\PYG{c+cm}{        \PYGZob{}}
+\PYG{c+cm}{            //Formål: Bestemme stivhedsmatrix for 1 element.}
+\PYG{c+cm}{            //Bestemmer afstanden mellem noder.}
+\PYG{c+cm}{            double l = Math.Abs(p1.x \PYGZhy{} p2.x);}
+
+\PYG{c+cm}{            //Test 2: Ingen division med 0.}
+\PYG{c+cm}{            //Hvis elementer er oven i hindanen divideres hen af vejen med 0. Dette resulterer i en fejl, så programmet kan ligesågodt stoppes her med et pinpoint på elementet der fejler.}
+\PYG{c+cm}{            if (l \PYGZlt{}= 0)}
+\PYG{c+cm}{            \PYGZob{}}
+\PYG{c+cm}{                string err = \PYGZdl{}\PYGZdq{}Element \PYGZob{}element.id\PYGZcb{} har en længde på 0\PYGZdq{};}
+\PYG{c+cm}{                MessageBox.Show(err);}
+\PYG{c+cm}{                throw new ArgumentException(err);}
+\PYG{c+cm}{            \PYGZcb{}}
+
+\PYG{c+cm}{            //Beregner k (Stivhedsligning ift, elementets form. For et stang element er formelen AE/L. hvor A er stangens areal for enderne. E er Youngs modulus. L er elementets længde.}
+
+\PYG{c+cm}{            double k = (element.E * element.A) / l;}
+
+\PYG{c+cm}{            // bygger elementvis stivhedsmatrix med MathNet matrix.}
+\PYG{c+cm}{            // Densematrix er en klasse der er beregnet til at opbevare tætte matricer. }
+\PYG{c+cm}{            // Ofarray metoden laver et array om til en matrix.}
+\PYG{c+cm}{            // new double[,] er input variabeltypen. Her bestemmer antallet af kommaer i arrayet hvor mange dimensioner matricen er i (dvs. her er det 2D).}
+\PYG{c+cm}{            Matrix\PYGZlt{}double\PYGZgt{} ke = k * DenseMatrix.OfArray(new double[,] \PYGZob{}}
+\PYG{c+cm}{            \PYGZob{} 1, \PYGZhy{}1, \PYGZcb{},}
+\PYG{c+cm}{            \PYGZob{} \PYGZhy{}1, 1 \PYGZcb{} \PYGZcb{});}
+
+\PYG{c+cm}{            return ke;}
+
+\PYG{c+cm}{        \PYGZcb{}}
+
+\PYG{c+cm}{           Ud fra outputtet konkluderes visuelt at koden er succesfuld. (Manuel TDD test, siden at der alligevel kun laves 2 itterationer med stang elementet, før det kommenteres ud)}
+\PYG{c+cm}{        */}
+
+
+\PYG{+w}{    }\PYG{c+c1}{// Materiale: opbevarer materialeparametre i SI\PYGZhy{}enheder (Pa, ikke GPa/MPa).}
+\PYG{+w}{    }\PYG{c+c1}{// Record anvendes (som til Node og Element) da værdierne ikke skal kunne ændres efter oprettelse.}
+\PYG{+w}{    }\PYG{c+c1}{// Materiale klassen (record) er modelleret efter kilden: https://www.mfgrobots.com/Article/material/metal/38590.html}
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{record}\PYG{+w}{ }\PYG{n+nf}{Materiale}\PYG{p}{(}
+\PYG{+w}{        }\PYG{k+kt}{string}\PYG{+w}{ }\PYG{n}{navn}\PYG{p}{,}\PYG{+w}{    }\PYG{c+c1}{//Fulde navn}
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{       }\PYG{c+c1}{// Youngs modul (elastisk modul) [Pa]}
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{,}\PYG{+w}{      }\PYG{c+c1}{// Poissons forhold }
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{G}\PYG{p}{,}\PYG{+w}{       }\PYG{c+c1}{// Forskydningsmodul [Pa]}
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{sigU}\PYG{p}{,}\PYG{+w}{    }\PYG{c+c1}{// Brudstyrke / trækstyrke [Pa]}
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{sigY}\PYG{p}{,}\PYG{+w}{    }\PYG{c+c1}{// Flydespænding Rp0.2 [Pa]}
+\PYG{+w}{        }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{shear}\PYG{+w}{      }\PYG{c+c1}{// Brudforlængelse}
+\PYG{+w}{    }\PYG{p}{);}
+
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Test}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{c+c1}{// Kast fejl hvis betingelsen ikke holder.}
+\PYG{+w}{        }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Tjek}\PYG{p}{(}\PYG{k+kt}{bool}\PYG{+w}{ }\PYG{n}{ok}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{+w}{ }\PYG{n}{besked}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o}{!}\PYG{n}{ok}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{throw}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Exception}\PYG{p}{(}\PYG{n}{besked}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// S250GD (lavkulstål). Kilde: https://www.mfgrobots.com/Article/material/metal/38590.html}
+\PYG{+w}{        }\PYG{c+c1}{// Youngs modul er opgivet som 200\PYGZhy{}215 GPa. Der vælges 200 GPa.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Materiale}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Materiale}\PYG{p}{(}
+\PYG{+w}{            }\PYG{n}{navn}\PYG{p}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}EN 10326 S250GD Cold Rolled Structural Steel – High\PYGZhy{}Grade, Low Carbon Steel\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{E}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{200e9}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{nu}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{0.29}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{G}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{82e9}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{sigU}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{330e6}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{sigY}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{250e6}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n}{shear}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{0.19}
+\PYG{+w}{        }\PYG{p}{);}
+
+\PYG{+w}{        }\PYG{c+c1}{//Opretter trekant til test.}
+\PYG{+w}{        }\PYG{c+c1}{// Programmet skal kunne håndtere 2D noder og CST elementer.}
+\PYG{+w}{        }\PYG{c+c1}{// Test 3: Red \PYGZhy{} Programmet skal lave 3 noder 1 TrekantElement, og vise at den totale mængde af DOF vil være 6. (3noder * 2DOF for hver.)}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test\PYGZus{}alle}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Test3TrekantTestDOF}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test4\PYGZus{}DMatrix}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test5\PYGZus{}ArealOgB}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test6\PYGZus{}KeCST}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test7\PYGZus{}GlobalStiffness}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test8\PYGZus{}Træk}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test9\PYGZus{}Spænding}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test10\PYGZus{}Farve}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test11\PYGZus{}Linjer}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test12\PYGZus{}Vinkelbeslag}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test13\PYGZus{}Last}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Test14\PYGZus{}Ligevægt}\PYG{p}{();}
+
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test3TrekantTestDOF}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{noder}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{),}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{),}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{elements}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{CST}\PYG{o}{\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{CST}\PYG{p}{(}
+\PYG{+w}{                    }\PYG{l+m+mi}{0}\PYG{p}{,}
+\PYG{+w}{                    }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}
+\PYG{+w}{                    }\PYG{n}{dybde}\PYG{p}{:}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{c+c1}{//Legements størrelse af z aksen.}
+\PYG{+w}{                    }\PYG{n}{E}\PYG{p}{:}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}
+\PYG{+w}{                    }\PYG{n}{nu}\PYG{p}{:}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}
+\PYG{+w}{                }\PYG{p}{)}
+
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{c+c1}{// Laver en Mesh objekt til at opbevare elementerne og noderne.}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{p}{(}\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{elements}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{//Det forventes at 6 DOF kommer ud af en trekant som denne.}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{DofCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Forkert antal DOFs\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{//Dette kan ikke compile lige nu da Node (2D), TrekantElement og mesh 2D ikke eksisterer.}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 4: Red \PYGZhy{} D\PYGZhy{}matrix for plan spænding.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test4\PYGZus{}DMatrix}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{D}\PYG{p}{(}\PYG{l+m+mi}{200}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.29}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{forventet}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DenseMatrix}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[,]}
+\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mf}{218.3645}\PYG{p}{,}\PYG{+w}{  }\PYG{l+m+mf}{63.3257}\PYG{p}{,}\PYG{+w}{  }\PYG{l+m+mf}{0.0}\PYG{+w}{     }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{  }\PYG{l+m+mf}{63.3257}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{218.3645}\PYG{p}{,}\PYG{+w}{  }\PYG{l+m+mf}{0.0}\PYG{+w}{     }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{   }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{      }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{     }\PYG{l+m+mf}{77.5194}\PYG{+w}{  }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{});}
+
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Precision}\PYG{p}{.}\PYG{n}{AlmostEqual}\PYG{p}{(}\PYG{n}{d}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{forventet}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}2}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 4: D er forkert; Forventet \PYGZob{}forventet\PYGZcb{}, Aktuel \PYGZob{}d\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 5 (RED): Programmet skal kunne udregne Areal og B\PYGZhy{}matrix for CST;}
+\PYG{+w}{        }\PYG{c+c1}{//(0,0),}
+\PYG{+w}{        }\PYG{c+c1}{//(1,0),}
+\PYG{+w}{        }\PYG{c+c1}{//(0,1).}
+\PYG{+w}{        }\PYG{c+c1}{// epsilon = A\PYGZob{}B\PYGZcb{}\PYGZob{}u\PYGZcb{}}
+\PYG{+w}{        }\PYG{c+c1}{// Facit: A = 0.5, og B = [\PYGZhy{}1  0  1  0  0  0]}
+\PYG{+w}{        }\PYG{c+c1}{//                        [ 0 \PYGZhy{}1  0  0  0  1]}
+\PYG{+w}{        }\PYG{c+c1}{//                        [\PYGZhy{}1 \PYGZhy{}1  0  1  1  0]}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test5\PYGZus{}ArealOgB}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Areal}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 5: Areal er forkert \PYGZob{}Math.Abs(CstBeregn.Areal(n1, n2, n3) \PYGZhy{} 0.5)\PYGZcb{} !\PYGZlt{} 1e\PYGZhy{}9\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{b}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{B}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{b}\PYG{p}{.}\PYG{n}{RowCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{b}\PYG{p}{.}\PYG{n}{ColumnCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 5: B skal være 3x6; \PYGZob{}b.RowCount\PYGZcb{}x\PYGZob{}b.ColumnCount\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{b}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 5: B[0,0] skal være \PYGZhy{}1; \PYGZob{}Math.Abs(b[0, 0] + 1)\PYGZcb{} \PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{b}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 5: B[2,3] skal være 1 \PYGZob{}Math.Abs(b[2, 3] \PYGZhy{} 1)\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 5 (RED): Pregrammet skal kunne udregne Areal og B\PYGZhy{}matrix for CST;}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 6 Red: Programmet skal kunne opratte stivhedsmatricen for elementet.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test6\PYGZus{}KeCST}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{n3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{cst}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{CST}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{ke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Ke}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Formel er 1/(2A)[K\PYGZus{}e]}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{ke}\PYG{p}{.}\PYG{n}{RowCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{ke}\PYG{p}{.}\PYG{n}{ColumnCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 6: Ke skal være 6x6; \PYGZob{}ke\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{ke}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{0.75}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 6: Ke[0,0] skal være 0.75, \PYGZob{}ke\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{ke}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 6: Ke[2,2] skal være 0.5, \PYGZob{}ke\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Test 6b: Dybden indgår i Ke. Dybde 2 giver Ke[0,0] = 1.5.}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{cst2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{CST}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{ke2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Ke}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst2}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{ke2}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.5}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 6b: Ke[0,0] skal være 1.5, \PYGZob{}ke2[0, 0]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Stivlegemetest: flyttes alle noder 1 i x, må der ikke opstå kræfter.}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DenseVector}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{((}\PYG{n}{ke}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{).}\PYG{n}{L2Norm}\PYG{p}{()}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Test 6: Stivlegemebevægelse giver kræfter\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Nyt testlegeme; 2 CST sat sammen til et kvadrat}
+\PYG{+w}{        }\PYG{c+c1}{//  3 \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{} 2}
+\PYG{+w}{        }\PYG{c+c1}{//  |  T2   / |}
+\PYG{+w}{        }\PYG{c+c1}{//  |     /   |}
+\PYG{+w}{        }\PYG{c+c1}{//  |   /  T1 |}
+\PYG{+w}{        }\PYG{c+c1}{//  0 \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{} 1}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n+nf}{Kvadrat}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{noder}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{),}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{),}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{),}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{elementer}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{CST}\PYG{o}{\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{CST}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{),}
+\PYG{+w}{            }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{CST}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{)\PYGZcb{};}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Mesh}\PYG{p}{(}\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{elementer}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 7 red: Programmet skal kunne samle elementmatricerne i en 8x8 matrix.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test7\PYGZus{}GlobalStiffness}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Kvadrat}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Global}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{K}\PYG{p}{.}\PYG{n}{ColumnCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{8}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{K}\PYG{p}{.}\PYG{n}{RowCount}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 7: K skal være 8x8; \PYGZob{}K.RowCount\PYGZcb{}x\PYGZob{}K.ColumnCount\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{K}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{0.75}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 7: K[0,0] skal være 0.75, \PYGZob{}K[0, 0]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{K}\PYG{p}{.}\PYG{n}{IsSymmetric}\PYG{p}{(),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Test 7: K skal være symmetrisk\PYGZdq{}}\PYG{p}{);}\PYG{+w}{ }\PYG{c+c1}{// Chekker ikke RowCount og ColumnCount kun index.}
+
+\PYG{+w}{            }\PYG{c+c1}{// Tjekker for fejl i meshberegning ved at rykke kvadratet og beregne længden af kraftvektoren\PYGZsq{} (L2, er vektorlængde af hvilkårlig dimension, mens L bare er euklidisk)}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DenseVector}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{((}\PYG{n}{K}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{).}\PYG{n}{L2Norm}\PYG{p}{()}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Test 7: Stivlegemebevægelse giver kræfter\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 8 red}
+\PYG{+w}{        }\PYG{c+c1}{// En plade fastgjort på venstre side og trukket fra højre.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test8\PYGZus{}Træk}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Kvadrat}\PYG{p}{(}\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Global}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Kraft 1 i x fordelt på de to noder på højre kant (node 1 og 2).}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{.}\PYG{n}{Build}\PYG{p}{.}\PYG{n}{Dense}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{DofCount}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{F}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{F}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{c+c1}{// Randbetingelser: DOF\PYGZhy{}nummer \PYGZhy{}\PYGZgt{} påtvunget forskydning.}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{c+c1}{// node 0 er fastgjort i x og y (trekant\PYGZhy{}betingelse)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{                }\PYG{c+c1}{// node 0 er fastgjort i x og y (trekant med hjul \PYGZhy{} betingelse)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{3}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Løs}\PYG{p}{(}\PYG{n}{K}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 8: ux node 1 skal være 1, \PYGZob{}u[mesh.FetchDofX(1)]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 8: ux node 2 skal være 1, \PYGZob{}u[mesh.FetchDofX(2)]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{0.3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 8: uy node 2 skal være \PYGZhy{}0.3, \PYGZob{}u[mesh.FetchDofY(2)]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Printede F = Ku i en MessageBox. Fjernet, så matricen ikke vises ved hver test.}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 9 Red: Spænding i hvert element ved brug af von Mises.}
+\PYG{+w}{        }\PYG{c+c1}{// Forskydninger fra test 8 anvendes: ux = x, uy = \PYGZhy{}0.3*y =\PYGZgt{} eps = [1, \PYGZhy{}0.3, 0] =\PYGZgt{} sigma = [1, 0, 0]}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test9\PYGZus{}Spænding}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Kvadrat}\PYG{p}{(}\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{c+c1}{// u[4] er ca. 2e\PYGZhy{}19 hvilket er approx 0.}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DenseVector}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{0.3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{0.3}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{cst}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{sig}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Spænding}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sig}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 9: sigma\PYGZus{}x skal være 1, \PYGZob{}sig[0]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sig}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{])}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 9: sigma\PYGZus{}y skal være 0, \PYGZob{}sig[1]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sig}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{])}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 9: tau\PYGZus{}xy skal være 0, \PYGZob{}sig[2]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{VonMises}\PYG{p}{(}\PYG{n}{sig}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 9: von Mises skal være 1; Aktuel = \PYGZob{}CstBeregn.VonMises(sig)\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 10 Red: Farveskala: 0 = blå, 1 = rød.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test10\PYGZus{}Farve}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Color}\PYG{+w}{ }\PYG{n}{lav}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Spektrum}\PYG{p}{(}\PYG{l+m+mf}{0.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Color}\PYG{+w}{ }\PYG{n}{max}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Spektrum}\PYG{p}{(}\PYG{l+m+mf}{1.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{lav}\PYG{p}{.}\PYG{n}{R}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{lav}\PYG{p}{.}\PYG{n}{G}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{lav}\PYG{p}{.}\PYG{n}{B}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{255}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 10: 0 skal være blå, \PYGZob{}lav\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{max}\PYG{p}{.}\PYG{n}{R}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{max}\PYG{p}{.}\PYG{n}{G}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{max}\PYG{p}{.}\PYG{n}{B}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 10: 1 skal være rød, \PYGZob{}max\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 11 Red: Gitterlinjer. \PYGZob{}0, 3, 10\PYGZcb{} med antal \PYGZob{}2, 7\PYGZcb{} =\PYGZgt{} 0, 1.5, 3, 4, ..., 10 (10 punkter).}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test11\PYGZus{}Linjer}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{l}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{10}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{7}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{l}\PYG{p}{.}\PYG{n}{Length}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 11: skal have 10 punkter, \PYGZob{}l.Length\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{l}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.5}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 11: l[1] skal være 1.5, \PYGZob{}l[1]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{l}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{3.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 11: l[2] skal være 3, \PYGZob{}l[2]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{l}\PYG{p}{[}\PYG{l+m+mi}{9}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{10.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 11: l[9] skal være 10, \PYGZob{}l[9]\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 12 Red: Arealet er uafhængigt af nettet. Håndregnet: 3*70 + 67*3 = 411 mm\PYGZca{}2 = 4.11e\PYGZhy{}4 m\PYGZca{}2}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test12\PYGZus{}Vinkelbeslag}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{8}\PYG{+w}{ }\PYG{p}{\PYGZcb{})}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Vinkelbeslag}\PYG{p}{(}\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{sum}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{c}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{sum}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Areal}\PYG{p}{(}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{c}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{c}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{c}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{));}
+\PYG{+w}{                }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sum}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{4.11e\PYGZhy{}4}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 12: nt = \PYGZob{}nt\PYGZcb{}, samlet areal skal være 4.11e\PYGZhy{}4, \PYGZob{}sum\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 13 Red: Lasten fordeles under klemmen. Summen er F nedad og 0 i x.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test13\PYGZus{}Last}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Vinkelbeslag}\PYG{p}{(}\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{f}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Last}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{100.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{sumX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sumY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{sumX}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{f}\PYG{p}{[}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+\PYG{+w}{                }\PYG{n}{sumY}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{f}\PYG{p}{[}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+
+\PYG{+w}{                }\PYG{c+c1}{// Ingen last uden for klemmen (36 mm \PYGZhy{} 59 mm).}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{0.036}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mf}{0.059}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{f}\PYG{p}{[}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 13: node \PYGZob{}n.Id\PYGZcb{} uden for klemmen har last\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sumX}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 13: sum i x skal være 0, \PYGZob{}sumX\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sumY}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{100.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 13: sum i y skal være \PYGZhy{}100, \PYGZob{}sumY\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 14 Red: Ligevægt. 1 N nedad =\PYGZgt{} reaktionerne giver 1 N opad i y og 0 i x.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{Test14\PYGZus{}Ligevægt}\PYG{p}{()}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Vinkelbeslag}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Global}\PYG{p}{(}\PYG{n}{m}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Last}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.020}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Løs}\PYG{p}{(}\PYG{n}{K}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// R = K*u \PYGZhy{} F er kun forskellig fra 0 i de fastholdte DOF.}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{R}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{sumRx}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sumRy}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{rb\PYGZus{}dict}\PYG{p}{.}\PYG{n}{ContainsKey}\PYG{p}{(}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)))}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{sumRx}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{R}\PYG{p}{[}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+\PYG{+w}{                    }\PYG{n}{sumRy}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{R}\PYG{p}{[}\PYG{n}{m}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sumRx}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 14: sum af reaktioner i x skal være 0, \PYGZob{}sumRx\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Tjek}\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sumRy}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}Test 14: sum af reaktioner i y skal være 1, \PYGZob{}sumRy\PYGZcb{}\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{c+c1}{// Test 3 Green}
+\PYG{+w}{    }\PYG{c+c1}{// Implementerer noder med 2 DOF; x og y.}
+
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Node2Dof}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{Id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{X}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{Y}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n+nf}{Node2Dof}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{id}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{id}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{X}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{c+c1}{// Test 3 Green}
+\PYG{+w}{    }\PYG{c+c1}{// Implementer trekant med konstant tøjning; Constant Strain Triangle (CST). Udvikler sig lineært.}
+
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{CST}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{Id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{N1Id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{N2Id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{N3Id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{Dybde}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n+nf}{CST}\PYG{p}{(}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{id}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{n1Id}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{n2Id}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{n3Id}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}
+\PYG{+w}{            }\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{id}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{N1Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n1Id}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{N2Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n2Id}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{N3Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n3Id}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{Dybde}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{this}\PYG{p}{.}\PYG{n}{E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{this}\PYG{p}{.}\PYG{n}{nu}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Mesh}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Noder}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{CST}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Elementer}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{DofCount}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Noder}\PYG{p}{.}\PYG{n}{Count}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{//Tæller for at bestå testen, hver node har 2 DOF.}
+
+\PYG{+w}{        }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{IdTilIndex}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n+nf}{Mesh}\PYG{p}{(}\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{CST}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{elementer}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Noder}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{Elementer}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{elementer}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{IdTilIndex}\PYG{p}{[}\PYG{n}{noder}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{Id}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{i}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Skaffer DOF fra et index af alle u.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n+nf}{FetchDofX}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nodeId}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{IdTilIndex}\PYG{p}{[}\PYG{n}{nodeId}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n+nf}{FetchDofY}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nodeId}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{IdTilIndex}\PYG{p}{[}\PYG{n}{nodeId}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n+nf}{FetchNode}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nodeId}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{Noder}\PYG{p}{[}\PYG{n}{IdTilIndex}\PYG{p}{[}\PYG{n}{nodeId}\PYG{p}{]];}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{c+c1}{// Test 3: Green}
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{CstBeregn}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{c+c1}{// D\PYGZhy{}matricen for plan spænding: omsætter tøjning til spænding.}
+\PYG{+w}{        }\PYG{c+c1}{// E: Youngs modul, nu: Poissons forhold.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{D}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{f}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{E}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{nu}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{D}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{f}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{DenseMatrix}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[,]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{  }\PYG{n}{nu}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{  }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{  }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{  }\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{D}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 4: OK}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 5: Green}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n+nf}{Areal}\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+
+\PYG{+w}{            }\PYG{c+c1}{// Opretter vektorer ud af punkterne}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{vX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{n2}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{X}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{vY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{n2}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{Y}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{uX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{n3}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{X}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{uY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{n3}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{Y}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Anvender prikproduktet hvilket er lig med arealet af trapezen mellem 2 vektorer =\PYGZgt{} 2*A}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{areal}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{vX}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{uY}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{vY}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{uX}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{areal}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{)}
+\PYG{+w}{                }\PYG{k}{throw}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{ArgumentException}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Trekant har negativt areal =\PYGZgt{} nok forkert nodeorden\PYGZdq{}}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{areal}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// B\PYGZhy{}matrix: omsætter de 6 knudeforskydninger til de 3 tøjninger (epsilon\PYGZus{}x (Horisontal tøjning), epsilon\PYGZus{}y (Vertikal tøjning), gamma\PYGZus{}\PYGZob{}xy\PYGZcb{} (forskydningstøjning/vinkelændring).}
+\PYG{+w}{        }\PYG{c+c1}{// Konstant over hele elementet, derfor \PYGZdq{}Constant Strain Triangle\PYGZdq{}.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{B}\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Areal}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{a1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{.}\PYG{n}{Y}\PYG{p}{,}
+\PYG{+w}{                   }\PYG{n}{a2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{Y}\PYG{p}{,}
+\PYG{+w}{                   }\PYG{n}{a3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{.}\PYG{n}{Y}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{b1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{.}\PYG{n}{X}\PYG{p}{,}
+\PYG{+w}{                   }\PYG{n}{b2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{.}\PYG{n}{X}\PYG{p}{,}
+\PYG{+w}{                   }\PYG{n}{b3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{.}\PYG{n}{X}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{B}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{A}\PYG{p}{))}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{DenseMatrix}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[,]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{a1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{a2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{a3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b3}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{b1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{a1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{a2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{a3}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}\PYG{+w}{ }
+\PYG{+w}{            }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{B}\PYG{p}{;}
+\PYG{+w}{            }\PYG{c+c1}{// Test succesfuld.}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }
+\PYG{+w}{    }
+\PYG{+w}{        }\PYG{c+c1}{// Test 6 green}
+
+\PYG{+w}{        }\PYG{c+c1}{// Elementets stivhedsmatrix: Ke = t * A * B\PYGZca{}T * D * B}
+\PYG{+w}{        }\PYG{c+c1}{// B er konstant da elementet er en CST, så integralet over elementet er tykkelse * areal}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Ke}\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Areal}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{B}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{B}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{D}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{D}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{Ke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{Dybde}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{B}\PYG{p}{.}\PYG{n}{Transpose}\PYG{p}{()}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{D}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{B}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{Ke}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 7 green}
+\PYG{+w}{        }\PYG{c+c1}{// Beregning af global stivhedsmatrix}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Global}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{c+c1}{// Bygger (Build) matrix fyldt med 0.}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{.}\PYG{n}{Build}\PYG{p}{.}\PYG{n}{Dense}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{DofCount}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{DofCount}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{p}{(}\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{cst}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{);}
+
+\PYG{+w}{                }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{ke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Ke}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{);}
+
+\PYG{+w}{                }\PYG{c+c1}{//Et elements DOF og deres placering i det globade matrix bestemmes.}
+\PYG{+w}{                }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{dof}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{                }\PYG{c+c1}{// Antal KeCST DOF er 6}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{c}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                        }\PYG{c+c1}{// Adderer elementets værdier på den globale matrix, her er += anvendt siden der er overlap.}
+\PYG{+w}{                        }\PYG{n}{K}\PYG{p}{[}\PYG{n}{dof}\PYG{p}{[}\PYG{n}{r}\PYG{p}{],}\PYG{+w}{ }\PYG{n}{dof}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]]}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{ke}\PYG{p}{[}\PYG{n}{r}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{c}\PYG{p}{];}
+\PYG{+w}{                    }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{K}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 8 green}
+\PYG{+w}{        }\PYG{c+c1}{// Randbetingelser}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Løs}\PYG{p}{(}\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{k}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{f}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rbDict}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{c+c1}{// Kopier de originale matricer.}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{k}\PYG{p}{.}\PYG{n}{Clone}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{f}\PYG{p}{.}\PYG{n}{Clone}\PYG{p}{();}
+
+\PYG{+w}{            }\PYG{c+c1}{// Flytter led med kendte forskydninger over på højre side; F =  \PYGZhy{} K[u,rb] * u\PYGZus{}rb}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rb}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{rbDict}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{r}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{F}\PYG{p}{[}\PYG{n}{r}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}=}\PYG{+w}{ }\PYG{n}{K}\PYG{p}{[}\PYG{n}{r}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Value}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rb}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{rbDict}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{c+c1}{// For hver index i F.}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{c+c1}{// Erstatter hele kolonne og række med værdien af randbetingelsen af samme index i kraftvektoren. F.eks. F[2] = 0 =\PYGZgt{} Alle K[2,..] = 0 \PYGZam{} Alle K[..,2] = 0}
+\PYG{+w}{                    }\PYG{n}{K}\PYG{p}{[}\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{;}
+\PYG{+w}{                    }\PYG{n}{K}\PYG{p}{[}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{;}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+
+
+\PYG{+w}{                }\PYG{c+c1}{//Hvis man holder sig til eksemplet herover så er F[,2,2] = 1.}
+\PYG{+w}{                }\PYG{n}{K}\PYG{p}{[}\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{F}\PYG{p}{[}\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Key}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{rb}\PYG{p}{.}\PYG{n}{Value}\PYG{p}{;}
+
+\PYG{+w}{                }\PYG{c+c1}{// Nu er 1 den eneste værdi på kollonen og rækken så u[2]*1=0}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+
+\PYG{+w}{            }\PYG{c+c1}{// Anvender MathNet\PYGZsq{}s solve funktion (LU\PYGZhy{}dekomposition) Kilde: https://numerics.mathdotnet.com/LinearEquations}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{K}\PYG{p}{.}\PYG{n}{Solve}\PYG{p}{(}\PYG{n}{F}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 9 green}
+\PYG{+w}{        }\PYG{c+c1}{// Spænding i et element er Hookes lov:}
+\PYG{+w}{        }\PYG{c+c1}{// sigma = D * epsilon}
+\PYG{+w}{        }\PYG{c+c1}{// sigma = D * B * u\PYGZus{}e.}
+\PYG{+w}{        }\PYG{c+c1}{// Returnerer [sigma\PYGZus{}x, sigma\PYGZus{}y, tau\PYGZus{}xy]. //Sigma er normalspænding og tau er forskydningspænding (shear)}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Spænding}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n3}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchNode}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Henter elementets 6 forskydninger ud af den globale vektor.}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{ue}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{DenseVector}\PYG{p}{.}\PYG{n}{OfArray}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{)],}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{)],}
+\PYG{+w}{            }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{)],}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{)],}
+\PYG{+w}{            }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{)],}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{sigma}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{D}\PYG{p}{(}\PYG{n}{cst}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{B}\PYG{p}{(}\PYG{n}{n1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{ue}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{sigma}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 9 green}
+\PYG{+w}{        }\PYG{c+c1}{// Von Mises\PYGZhy{}spænding for plan spænding.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n+nf}{VonMises}\PYG{p}{(}\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Sqrt}\PYG{p}{(}\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{//Test 10 green: farver}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Color}\PYG{+w}{ }\PYG{n+nf}{Spektrum}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Color}\PYG{+w}{ }\PYG{n}{c}\PYG{p}{;}\PYG{+w}{ }
+\PYG{+w}{            }\PYG{n}{t}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Clamp}\PYG{p}{(}\PYG{n}{t}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{t}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{)}\PYG{+w}{ }\PYG{c+c1}{// Blue \PYGZhy{}\PYGZgt{} Green}
+\PYG{+w}{                }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Color}\PYG{p}{.}\PYG{n}{FromArgb}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{p}{)(}\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{p}{)(}\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{));}
+\PYG{+w}{            }\PYG{k}{else}\PYG{+w}{ }\PYG{c+c1}{//Green \PYGZhy{}\PYGZgt{} Blue}
+\PYG{+w}{                }\PYG{n}{c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Color}\PYG{p}{.}\PYG{n}{FromArgb}\PYG{p}{((}\PYG{k+kt}{int}\PYG{p}{)(}\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{p}{)(}\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{255}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{c}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 11 green}
+\PYG{+w}{        }\PYG{c+c1}{// Gitterlinjer: antal[z] ens elementer mellem grænser[z] og grænser[z+1].}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n+nf}{Linjer}\PYG{p}{(}\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{grænser}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{antal}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{l}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{l}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{grænser}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]);}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{z}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{z}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{antal}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{z}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{a}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{grænser}\PYG{p}{[}\PYG{n}{z}\PYG{p}{],}\PYG{+w}{ }\PYG{n}{b}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{grænser}\PYG{p}{[}\PYG{n}{z}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{];}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{n}{antal}\PYG{p}{[}\PYG{n}{z}\PYG{p}{];}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{c+c1}{// Sidste punkt = grænsen (undgår afrundingsfejl).}
+\PYG{+w}{                    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{i}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{n}{antal}\PYG{p}{[}\PYG{n}{z}\PYG{p}{])}\PYG{+w}{ }\PYG{n}{l}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{b}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{k}{else}\PYG{+w}{ }\PYG{n}{l}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{a}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{b}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{a}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{antal}\PYG{p}{[}\PYG{n}{z}\PYG{p}{]);}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{l}\PYG{p}{.}\PYG{n}{ToArray}\PYG{p}{();}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Antal elementer af størrelse ca. h i en zone (mindst 1).}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n+nf}{Antal}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{længde}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{h}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Max}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{p}{)}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Round}\PYG{p}{(}\PYG{n}{længde}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{h}\PYG{p}{));}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Node\PYGZhy{}id for gitterpunkt (i,j). Noden oprettes første gang.}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n+nf}{HentNode}\PYG{p}{(}\PYG{k+kt}{int}\PYG{p}{[,]}\PYG{+w}{ }\PYG{n}{idx}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{idx}\PYG{p}{[}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n}{idx}\PYG{p}{[}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{noder}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Node2Dof}\PYG{p}{(}\PYG{n}{noder}\PYG{p}{.}\PYG{n}{Count}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{[}\PYG{n}{j}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}\PYG{p}{));}\PYG{+w}{ }\PYG{c+c1}{// mm \PYGZhy{}\PYGZgt{} m}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{idx}\PYG{p}{[}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{];}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 12 green}
+\PYG{+w}{        }\PYG{c+c1}{// Vinkelbeslaget set fra siden. Gitterlinjerne regnes i mm, noderne gemmes i m.}
+\PYG{+w}{        }\PYG{c+c1}{// }
+\PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}}
+\PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}   lodret ben (mod bjælken): x = 0..3, y = 0..70}
+\PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}}
+\PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}   vandret ben: x = 0..70, y = 0..3}
+\PYG{+w}{        }\PYG{c+c1}{//  }
+\PYG{+w}{        }\PYG{c+c1}{// nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 20) og klemmen.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n+nf}{Vinkelbeslag}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{3.0}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// Elementstørrelse gennem tykkelsen [mm]}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{h1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.6}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{dt}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// Omkring knæk og bjælkekant}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{h2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{4.0}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{dt}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// Langs det vandrette ben}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{hv}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{5.0}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{dt}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// Langs den øverste del af det lodrette ben}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{// Klemmens kontakt}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{c+c1}{// Klemmens kanter og bjælkekanten er zonegrænser, så der ligger noder dér.}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{xl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{n}{x1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{n}{bKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{x2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{yl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{28}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{42}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hv}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+
+\PYG{+w}{            }\PYG{c+c1}{// idx[i,j] = node\PYGZhy{}id, \PYGZhy{}1 hvis ikke oprettet endnu.}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{p}{[,]}\PYG{+w}{ }\PYG{n}{idx}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[}\PYG{n}{xl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{];}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{j}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{idx}\PYG{p}{[}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{1}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{noder}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{elementer}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{CST}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{.}\PYG{n}{Length}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{.}\PYG{n}{Length}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{j}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{c+c1}{// Feltet er med hvis midten ligger i et af benene.}
+\PYG{+w}{                    }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{mx}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{xl}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{[}\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{])}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}
+\PYG{+w}{                    }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{my}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{yl}\PYG{p}{[}\PYG{n}{j}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{[}\PYG{n}{j}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{])}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}
+\PYG{+w}{                    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{mx}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{my}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{continue}\PYG{p}{;}
+
+\PYG{+w}{                    }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{bl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{HentNode}\PYG{p}{(}\PYG{n}{idx}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{br}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{HentNode}\PYG{p}{(}\PYG{n}{idx}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{tr}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{HentNode}\PYG{p}{(}\PYG{n}{idx}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{);}
+\PYG{+w}{                    }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{tl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{HentNode}\PYG{p}{(}\PYG{n}{idx}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{);}
+
+\PYG{+w}{                    }\PYG{c+c1}{// 2 trekanter pr. felt, mod uret.}
+\PYG{+w}{                    }\PYG{n}{elementer}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{n}{CST}\PYG{p}{(}\PYG{n}{id}\PYG{o}{++}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{bl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{br}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{tl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{));}
+\PYG{+w}{                    }\PYG{n}{elementer}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{n}{CST}\PYG{p}{(}\PYG{n}{id}\PYG{o}{++}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{br}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{tr}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{tl}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{));}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Mesh}\PYG{p}{(}\PYG{n}{noder}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{elementer}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 13 green}
+\PYG{+w}{        }\PYG{c+c1}{// F [N] fordeles jævnt under klemmen på det vandrette bens overside (y = 3 mm), nedad.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Last}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{f}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{.}\PYG{n}{Build}\PYG{p}{.}\PYG{n}{Dense}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{DofCount}\PYG{p}{);}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{c+c1}{// Noderne under klemmen, sorteret efter x.}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{kontakt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{n}{Node2Dof}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{3e\PYGZhy{}3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZgt{}=}\PYG{+w}{ }\PYG{n}{x1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{n}{x2}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{kontakt}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{n}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{n}{kontakt}\PYG{p}{.}\PYG{n}{Sort}\PYG{p}{((}\PYG{n}{a}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{b}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}\PYG{+w}{ }\PYG{n}{a}\PYG{p}{.}\PYG{n}{X}\PYG{p}{.}\PYG{n}{CompareTo}\PYG{p}{(}\PYG{n}{b}\PYG{p}{.}\PYG{n}{X}\PYG{p}{));}
+
+\PYG{+w}{            }\PYG{c+c1}{// Hver delstrækning bærer last efter længde, delt lige mellem de to noder.}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{kontakt}\PYG{p}{.}\PYG{n}{Count}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{kraft}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{kontakt}\PYG{p}{[}\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{].}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{kontakt}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{X}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{x2}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{x1}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{f}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{kontakt}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}=}\PYG{+w}{ }\PYG{n}{kraft}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// negativ y = nedad}
+\PYG{+w}{                }\PYG{n}{f}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{kontakt}\PYG{p}{[}\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{].}\PYG{n}{Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}=}\PYG{+w}{ }\PYG{n}{kraft}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{f}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Test 14 green}
+\PYG{+w}{        }\PYG{c+c1}{// Det lodrette ben fastholdes i x og y fra bjælkens underkant (y \PYGZgt{}= yBjælke [m]) og op.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZgt{}=}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}9}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{;}
+\PYG{+w}{                    }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{;}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Tegner nettet farvet efter von Mises (rød = maxSpænding). forstør overdriver forskydningerne.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{void}\PYG{+w}{ }\PYG{n+nf}{TegnMesh}\PYG{p}{(}\PYG{n}{Graphics}\PYG{+w}{ }\PYG{n}{g}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{forstør}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{maxSpænding}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Size}\PYG{+w}{ }\PYG{n}{størrelse}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{c+c1}{// Position af hver node efter deformation [m].}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{pos}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{PointF}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{minX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{MaxValue}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{maxX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{MinValue}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{minY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{MaxValue}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{maxY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{MinValue}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{forstør}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{forstør}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{[}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{)];}
+\PYG{+w}{                }\PYG{n}{pos}\PYG{p}{[}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{PointF}\PYG{p}{((}\PYG{k+kt}{float}\PYG{p}{)}\PYG{n}{x}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)}\PYG{n}{y}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{minX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Min}\PYG{p}{(}\PYG{n}{minX}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{);}\PYG{+w}{ }\PYG{n}{maxX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Max}\PYG{p}{(}\PYG{n}{maxX}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{minY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Min}\PYG{p}{(}\PYG{n}{minY}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{);}\PYG{+w}{ }\PYG{n}{maxY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Max}\PYG{p}{(}\PYG{n}{maxY}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{c+c1}{// Skalering fra meter til pixels. Windows\PYGZsq{} y\PYGZhy{}akse peger nedad, så y spejles.}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{skala}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Min}\PYG{p}{((}\PYG{n}{størrelse}\PYG{p}{.}\PYG{n}{Width}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{80}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{maxX}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{minX}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{størrelse}\PYG{p}{.}\PYG{n}{Height}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{80}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{maxY}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{minY}\PYG{p}{));}
+
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{maxVm}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{CST}\PYG{+w}{ }\PYG{n}{cst}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{vm}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{VonMises}\PYG{p}{(}\PYG{n}{Spænding}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{u}\PYG{p}{));}
+\PYG{+w}{                }\PYG{n}{maxVm}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Max}\PYG{p}{(}\PYG{n}{maxVm}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{vm}\PYG{p}{);}
+
+\PYG{+w}{                }\PYG{n}{PointF}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{hjørner}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{PointF}\PYG{p}{[}\PYG{l+m+mi}{3}\PYG{p}{];}
+\PYG{+w}{                }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{ids}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N1Id}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N2Id}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cst}\PYG{p}{.}\PYG{n}{N3Id}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}
+\PYG{+w}{                }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{hjørner}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{PointF}\PYG{p}{(}
+\PYG{+w}{                        }\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)(}\PYG{l+m+mi}{40}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{pos}\PYG{p}{[}\PYG{n}{ids}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]].}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{minX}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{skala}\PYG{p}{),}
+\PYG{+w}{                        }\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)(}\PYG{n}{størrelse}\PYG{p}{.}\PYG{n}{Height}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{40}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{pos}\PYG{p}{[}\PYG{n}{ids}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]].}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{minY}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{skala}\PYG{p}{));}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{                }\PYG{k}{using}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{pensel}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{SolidBrush}\PYG{p}{(}\PYG{n}{Spektrum}\PYG{p}{(}\PYG{n}{vm}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{maxSpænding}\PYG{p}{)))}
+\PYG{+w}{                }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{g}\PYG{p}{.}\PYG{n}{FillPolygon}\PYG{p}{(}\PYG{n}{pensel}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hjørner}\PYG{p}{);}
+\PYG{+w}{                }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{                }\PYG{c+c1}{// Kantlinjer er kun med ved få elementer, ellers dækker de farverne.}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Elementer}\PYG{p}{.}\PYG{n}{Count}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mi}{400}\PYG{p}{)}
+\PYG{+w}{                    }\PYG{n}{g}\PYG{p}{.}\PYG{n}{DrawPolygon}\PYG{p}{(}\PYG{n}{Pens}\PYG{p}{.}\PYG{n}{Black}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hjørner}\PYG{p}{);}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{n}{g}\PYG{p}{.}\PYG{n}{DrawString}\PYG{p}{(}\PYG{l+s}{\PYGZdl{}\PYGZdq{}Rød = \PYGZob{}maxSpænding / 1e6:F0\PYGZcb{} MPa. Største von Mises = \PYGZob{}maxVm / 1e6:F1\PYGZcb{} MPa. Forstørrelse x\PYGZob{}forstør\PYGZcb{}.\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n}{SystemFonts}\PYG{p}{.}\PYG{n}{DefaultFont}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Brushes}\PYG{p}{.}\PYG{n}{Black}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{c+c1}{// Resultatet af en simulering.}
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Simulering}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{U1}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// Forskydninger [m] ved 1 N. Lineært system, så de skaleres med lasten.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{MålNode}\PYG{p}{;}\PYG{+w}{         }\PYG{c+c1}{// Noden på oversiden under klemmens midte.}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{n+nf}{Simulering}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u1}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{målNode}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{U1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{u1}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{MålNode}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{målNode}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Forskydning i x [mm] ved lasten F [N].}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n+nf}{Ux}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{U1}\PYG{p}{[}\PYG{n}{Mesh}\PYG{p}{.}\PYG{n}{FetchDofX}\PYG{p}{(}\PYG{n}{MålNode}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{1000}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{c+c1}{// Forskydning nedad [mm] ved lasten F [N]. Nedad regnes positiv, som i målingerne.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n+nf}{Uy}\PYG{p}{(}\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{n}{U1}\PYG{p}{[}\PYG{n}{Mesh}\PYG{p}{.}\PYG{n}{FetchDofY}\PYG{p}{(}\PYG{n}{MålNode}\PYG{p}{)]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{1000}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{c+c1}{// Forsøget: vinkelbeslag på en bjælke, klemme på det vandrette ben, spand i klemmen.}
+\PYG{+w}{    }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Forsøg}
+\PYG{+w}{    }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{c+c1}{// Mål. xKlemme og bKlemme er skønnet ud fra billeder og skal måles.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// [mm] Afstand fra bjælken til midten af klemmens kontakt.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// [mm] Træklodsens kontaktlængde.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{;}\PYG{+w}{    }\PYG{c+c1}{// [m] Beslagets bredde (ind i papirets plan).}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.020}\PYG{p}{;}\PYG{+w}{  }\PYG{c+c1}{// [m] Bjælkens underkant over beslagets underside.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{g}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{9.82}\PYG{p}{;}\PYG{+w}{         }\PYG{c+c1}{// [m/s\PYGZca{}2] Samme værdi som i regnearket.}
+
+\PYG{+w}{        }\PYG{c+c1}{// Målinger fra regnearket (Eksperiement.xlsx). Forskydningerne er relative til 0 kg.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{masse}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{15}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}\PYG{+w}{      }\PYG{c+c1}{// [kg]}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{målX}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.0}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}\PYG{+w}{  }\PYG{c+c1}{// [mm]}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{målY}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mf}{1.9}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.7}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5.1}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}\PYG{+w}{  }\PYG{c+c1}{// [mm] Rettet: 0 ved 0 kg, dvs. y \PYGZhy{} 4.4}
+
+\PYG{+w}{        }\PYG{c+c1}{// Løser systemet én gang for 1 N.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Simulering}\PYG{+w}{ }\PYG{n+nf}{Beregn}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Vinkelbeslag}\PYG{p}{(}\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Global}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{F1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Last}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Løs}\PYG{p}{(}\PYG{n}{K}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{F1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{);}
+
+\PYG{+w}{            }\PYG{c+c1}{// Målepunkt: noden på oversiden (y = 3 mm) tættest på klemmens midte.}
+\PYG{+w}{            }\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{mål}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bedst}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{MaxValue}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{Node2Dof}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{.}\PYG{n}{Noder}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{n}\PYG{p}{.}\PYG{n}{Y}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mf}{3e\PYGZhy{}3}\PYG{p}{);}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{d}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{bedst}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{bedst}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{d}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{mål}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n}\PYG{p}{.}\PYG{n}{Id}\PYG{p}{;}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{Simulering}\PYG{p}{(}\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{u1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{mål}\PYG{p}{);}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{Kolonner}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}m [kg]\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}ux sim [mm]\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}ux målt [mm]\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy sim [mm]\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy målt [mm]\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy sim/målt\PYGZdq{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{        }\PYG{c+c1}{// Simulering og måling for hver masse.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{string}\PYG{p}{[]}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Rækker}\PYG{p}{(}\PYG{n}{Simulering}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{)}
+\PYG{+w}{        }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rækker}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{string}\PYG{p}{[]}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{masse}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{i}\PYG{o}{++}\PYG{p}{)}
+\PYG{+w}{            }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{masse}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{g}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{uy}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{Uy}\PYG{p}{(}\PYG{n}{F}\PYG{p}{);}
+\PYG{+w}{                }\PYG{n}{rækker}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                    }\PYG{n}{masse}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{ToString}\PYG{p}{(),}
+\PYG{+w}{                    }\PYG{n}{Math}\PYG{p}{.}\PYG{n}{Abs}\PYG{p}{(}\PYG{n}{sim}\PYG{p}{.}\PYG{n}{Ux}\PYG{p}{(}\PYG{n}{F}\PYG{p}{)).}\PYG{n}{ToString}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}G4\PYGZdq{}}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{målX}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{ToString}\PYG{p}{(),}
+\PYG{+w}{                    }\PYG{n}{uy}\PYG{p}{.}\PYG{n}{ToString}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}G4\PYGZdq{}}\PYG{p}{),}
+\PYG{+w}{                    }\PYG{n}{målY}\PYG{p}{[}\PYG{n}{i}\PYG{p}{].}\PYG{n}{ToString}\PYG{p}{(),}
+\PYG{+w}{                    }\PYG{p}{(}\PYG{n}{uy}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{målY}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]).}\PYG{n}{ToString}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}G3\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{rækker}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}
+\end{MintedVerbatim}
