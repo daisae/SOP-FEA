@@ -13,6 +13,8 @@ namespace SOP_FEA
         private Button btnSim = new Button();
         private Button btnKonv = new Button();
         private Label label1 = new Label();
+        private TextBox txtAmp = new TextBox();
+        private Label lblAmp = new Label();
         private DataGridView dgv = new DataGridView();
         private Panel pnl = new Panel();
         private Simulering? sim;   // Seneste simulering, null før første tryk på Simuler forsøg.
@@ -60,7 +62,7 @@ namespace SOP_FEA
 
                 sim = Forsøg.Beregn(nt);
                 TabelTilGridview(dgv, Forsøg.Kolonner, Forsøg.Rækker(sim));
-                label1.Text = $"{sim.Mesh.Noder.Count} noder, {sim.Mesh.Elementer.Count} trekanter";
+                label1.Text = $"{sim.Mesh.Noder.Count} noder, {sim.Mesh.Elementer.Count} CST";
                 pnl.Invalidate();
                 Cursor = Cursors.Default;
             };
@@ -73,7 +75,7 @@ namespace SOP_FEA
             {
                 Cursor = Cursors.WaitCursor;
                 double F = 20 * Forsøg.g; // 20 kg
-                string[] kolonner = { "nt", "noder", "trekanter", "uy [mm]" };
+                string[] kolonner = { "nt", "noder", "antal CST", "uy [mm]" };
                 var rækker = new List<string[]>();
 
                 foreach (int nt in new int[] { 2, 4, 6, 8 })
@@ -92,6 +94,15 @@ namespace SOP_FEA
                 Cursor = Cursors.Default;
             };
 
+            // Forstørrelse af deformationen i tegningen.
+            txtAmp.Text = "10";
+            txtAmp.Location = new Point(25, 100);
+            txtAmp.Size = new Size(60, 25);
+            txtAmp.TextChanged += (s, e) => pnl.Invalidate();
+            lblAmp.Text = "Forstørrelse";
+            lblAmp.Location = new Point(90, 103);
+            lblAmp.AutoSize = true;
+
             // Tegneflade: nettet farvet efter von Mises ved 20 kg.
             pnl.Location = new Point(625, 25);
             pnl.Size = new Size(550, 450);
@@ -101,18 +112,21 @@ namespace SOP_FEA
                 if (sim == null) return;
                 double F = 20 * Forsøg.g;
                 // Forskydningerne er under 1 mm, så de forstørres.
-                CstBeregn.TegnMesh(e.Graphics, sim.Mesh, sim.U1 * F, 30.0, Test.S250GD.sigY, pnl.ClientSize);
+                if (!double.TryParse(txtAmp.Text, out double amp)) amp = 1.0;
+                CstBeregn.TegnMesh(e.Graphics, sim.Mesh, sim.U1 * F, amp, Test.S250GD.sigY, pnl.ClientSize);
             };
 
             dgv.Location = new Point(200, 25);
             dgv.Size = new Size(400, 250);
 
-            label1.Location = new Point(25, 125);
+            label1.Location = new Point(25, 135);
             label1.AutoSize = true;
 
             Controls.Add(btnTest);
             Controls.Add(btnSim);
             Controls.Add(btnKonv);
+            Controls.Add(txtAmp);
+            Controls.Add(lblAmp);
             Controls.Add(label1);
             Controls.Add(dgv);
             Controls.Add(pnl);
@@ -347,7 +361,7 @@ namespace SOP_FEA
 
         }
 
-        // Nyt testlegeme; 2 CST sat sammen til et kvadrat
+        // Testlegemet til test 7-9: to CST sat sammen til et kvadrat (figur 4 i rapporten)
         //  3 ------- 2
         //  |  T2   / |
         //  |     /   |
@@ -493,7 +507,7 @@ namespace SOP_FEA
             Mesh m = CstBeregn.Vinkelbeslag(2, 47.5, 23.0, 0.055, S250GD.E, S250GD.nu);
             Matrix<double> K = CstBeregn.Global(m);
             Vector<double> F = CstBeregn.Last(m, 1.0, 47.5, 23.0);
-            Dictionary<int, double> rb_dict = CstBeregn.Indspænding(m, 0.020);
+            Dictionary<int, double> rb_dict = CstBeregn.Indspænding(m, 0.050);
 
             Vector<double> u = CstBeregn.Løs(K, F, rb_dict);
 
@@ -835,7 +849,7 @@ namespace SOP_FEA
         //    #
         //    #######   vandret ben: x = 0..70, y = 0..3
         //  
-        // nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 20) og klemmen.
+        // nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 50) og klemmen.
         public static Mesh Vinkelbeslag(int nt, double xKlemme, double bKlemme, double dybde, double E, double nu)
         {
             double dt = 3.0 / nt;      // Elementstørrelse gennem tykkelsen [mm]
@@ -848,8 +862,8 @@ namespace SOP_FEA
             // Klemmens kanter og bjælkekanten er zonegrænser, så der ligger noder dér.
             double[] xl = Linjer(new double[] { 0, 3, 12, x1, x2, 70 },
                 new int[] { nt, Antal(9, h1), Antal(x1 - 12, h2), Antal(bKlemme, h2), Antal(70 - x2, h2) });
-            double[] yl = Linjer(new double[] { 0, 3, 12, 20, 28, 70 },
-                new int[] { nt, Antal(9, h1), Antal(8, h1), Antal(8, h1), Antal(42, hv) });
+            double[] yl = Linjer(new double[] { 0, 3, 12, 42, 50, 70 },
+                new int[] { nt, Antal(9, h1), Antal(30, hv), Antal(8, h1), Antal(20, hv) });
 
             // idx[i,j] = node-id, -1 hvis ikke oprettet endnu.
             int[,] idx = new int[xl.Length, yl.Length];
@@ -911,7 +925,7 @@ namespace SOP_FEA
         }
 
         // Test 14 green
-        // Det lodrette ben fastholdes i x og y fra bjælkens underkant (y >= yBjælke [m]) og op.
+        // Det lodrette ben fastholdes i x og y fra bjælkens underkant (y >= yBjælke [m]) og op, dvs. de øverste 20 mm.
         public static Dictionary<int, double> Indspænding(Mesh mesh, double yBjælke)
         {
             var rb_dict = new Dictionary<int, double>();
@@ -1009,7 +1023,7 @@ namespace SOP_FEA
         public const double xKlemme = 47.5;   // [mm] Afstand fra bjælken til midten af klemmens kontakt.
         public const double bKlemme = 23.0;   // [mm] Træklodsens kontaktlængde.
         public const double dybde = 0.055;    // [m] Beslagets bredde (ind i papirets plan).
-        public const double yBjælke = 0.020;  // [m] Bjælkens underkant over beslagets underside.
+        public const double yBjælke = 0.050;  // [m] Bjælkens underkant over beslagets underside. Over den er benet fastholdt (20 mm), under den er det frit (50 mm).
         public const double g = 9.82;         // [m/s^2] Samme værdi som i regnearket.
 
         // Målinger fra regnearket (Eksperiement.xlsx). Forskydningerne er relative til 0 kg.
