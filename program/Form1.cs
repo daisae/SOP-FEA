@@ -1,9 +1,11 @@
 namespace SOP_FEA
 {
+    using MathNet.Numerics;
     using MathNet.Numerics.LinearAlgebra;
     using MathNet.Numerics.LinearAlgebra.Double;
     using System.Numerics;
     using System.Xml.Linq;
+    using static MathNet.Numerics.Precision;
 
     public partial class Form1 : Form
     {
@@ -30,19 +32,13 @@ namespace SOP_FEA
 
                 */
 
-                try
-                {
-                    Test.KørAlle();
-                    label1.Text = "Test bestået";
-                }
-                catch (Exception ex)
-                {
-                    label1.Text = "Test fejlet: " + ex.Message;
-                }
+                Test.KørAlle();
             };
         }
 
-        // Test x. Vis vilkårlig matrix i DataGridView (dgv)
+        /* Vis vilkårlig matrix i DataGridView (dgv) 
+           Metoden er ikke brugt da 'lbl.Text = matrix.ToString();' alligevel så bedre ud, samt gav mere information. (Skulle have hold sig mere til TDD...) At anvende den ville være fejlslutningen om sunkne omkostninger.
+        
         private void MatrixToGridview(DataGridView g, Matrix<double> m)
         {
             //Fjerner evt. forrige matrix.
@@ -74,6 +70,7 @@ namespace SOP_FEA
                 g.Rows[rowIndex].HeaderCell.Value = $"{r + 1}";
             }
         }
+        */
     }
 
     // Test 1:
@@ -123,12 +120,23 @@ namespace SOP_FEA
 
         }
 
-
-    Ud fra outputtet konkluderes visuelt at koden er succesfuld.
+           Ud fra outputtet konkluderes visuelt at koden er succesfuld. (Manuel TDD test, siden at der alligevel kun laves 2 itterationer med stang elementet, før det kommenteres ud)
         */
 
 
-    // RED - TDD tests (Kan ikke compilere til at starte med indtik at koden skrives.)
+    // Materiale: opbevarer materialeparametre i SI-enheder (Pa, ikke GPa/MPa).
+    // Record anvendes (som til Node og Element) da værdierne ikke skal kunne ændres efter oprettelse.
+    // Materiale klassen (record) er modelleret efter kilden: https://www.mfgrobots.com/Article/material/metal/38590.html
+    public record Materiale(
+        string navn,    //Fulde navn
+        double E,       // Youngs modul (elastisk modul) [Pa]
+        double nu,      // Poissons forhold 
+        double G,       // Forskydningsmodul [Pa]
+        double sigU,    // Brudstyrke / trækstyrke [Pa]
+        double sigY,    // Flydespænding Rp0.2 [Pa]
+        double shear      // Brudforlængelse
+    );
+
     public static class Test
     {
         // Kast fejl hvis betingelsen ikke holder.
@@ -137,10 +145,19 @@ namespace SOP_FEA
             if (!ok) throw new Exception(besked);
         }
 
-
+        // S250GD (lavkulstål). Kilde: https://www.mfgrobots.com/Article/material/metal/38590.html
+        // Youngs modul er opgivet som 200-215 GPa. Der vælges 200 GPa.
+        private static Materiale S250GD = new Materiale(
+            navn: "EN 10326 S250GD Cold Rolled Structural Steel – High-Grade, Low Carbon Steel",
+            E: 200e9,
+            nu: 0.29,
+            G: 82e9,
+            sigU: 330e6,
+            sigY: 250e6,
+            shear: 0.19
+        );
 
         //Opretter trekant til test.
-
         // Programmet skal kunne håndtere 2D noder og CST elementer.
         // Test 3: Red - Programmet skal lave 3 noder 1 TrekantElement, og vise at den totale mængde af DOF vil være 6. (3noder * 2DOF for hver.)
 
@@ -148,6 +165,8 @@ namespace SOP_FEA
         {
             Test3TrekantTestDOF();
             Test4_DMatrix();
+            Test5_ArealOgB();
+            Test6_KeCST();
         }
 
         private static void Test3TrekantTestDOF()
@@ -159,14 +178,16 @@ namespace SOP_FEA
                 new Node2Dof(2, 0.0, 1.0)
             };
 
-            var elements = new List<TriElem>
+            var elements = new List<CST>
             {
-                new TriElem(
+                new CST(
                     0,
                     0, 1, 2,
                     dybde: 1.0, //Legements størrelse af z aksen.
-                    young: 210e9,
-                    poisson: 0.3)
+                    E: S250GD.E,
+                    nu: S250GD.nu
+                )
+
             };
 
             // Laver en Mesh objekt til at opbevare elementerne og noderne.
@@ -179,21 +200,22 @@ namespace SOP_FEA
         }
 
         // Test 4: Red - D-matrix for plan spænding.
-        // E: Youngs modulus
-        // nu: Poissons forhold 
 
-        // Facit: For EN S
-        // faktor = E/(1-nu^2) = 200/0.29 = 106.667
         public static void Test4_DMatrix()
         {
-            Matrix<double> d = CstBeregn.D(100, 0.25);
+            Matrix<double> d = CstBeregn.D(200, 0.29);
 
-            Tjek(Math.Abs(d[0, 0] - 106.6667) < 1e-3, "D[0,0] er forkert");
-            Tjek(Math.Abs(d[0, 1] - 26.6667) < 1e-3, "D[0,1] (nu-leddet) er forkert");
-            Tjek(Math.Abs(d[2, 2] - 40.0) < 1e-3, "D[2,2] (forskydning) er forkert");
+            Matrix<double> forventet = DenseMatrix.OfArray(new double[,]
+{
+            { 218.3645,  63.3257,  0.0     },
+            {  63.3257, 218.3645,  0.0     },
+            {   0.0,      0.0,     77.5194  }
+});
+
+            Tjek(Precision.AlmostEqual(d, forventet, 1e-2), $"Test 4: D er forkert; Forventet {forventet}, Aktuel {d}");
         }
 
-        //Test 5 (RED): Pregrammet skal kunne udregne Areal og B-matrix for CST;
+        //Test 5 (RED): Programmet skal kunne udregne Areal og B-matrix for CST;
         //(0,0),
         //(1,0),
         //(0,1).
@@ -208,22 +230,40 @@ namespace SOP_FEA
             var n2 = new Node2Dof(1, 1, 0);
             var n3 = new Node2Dof(2, 0, 1);
 
-            Tjek(Math.Abs(CstBeregn.Areal(n1, n2, n3) - 0.5) < 1e-9, "Areal er forkert");
+            Tjek(Math.Abs(CstBeregn.Areal(n1, n2, n3) - 0.5) < 1e-9, $"Test 5: Areal er forkert {Math.Abs(CstBeregn.Areal(n1, n2, n3) - 0.5)} !< 1e-9");
 
             Matrix<double> b = CstBeregn.B(n1, n2, n3);
-            Tjek(b.RowCount == 3 && b.ColumnCount == 6, "B skal være 3x6");
-            Tjek(Math.Abs(b[0, 0] + 1) < 1e-9, "B[0,0] skal være -1");
-            Tjek(Math.Abs(b[2, 3] - 1) < 1e-9, "B[2,3] skal være 1");
+            Tjek(b.RowCount == 3 && b.ColumnCount == 6, $"Test 5: B skal være 3x6; {b.RowCount}x{b.ColumnCount}");
+            Tjek(Math.Abs(b[0, 0] + 1) < 1e-9, $"Test 5: B[0,0] skal være -1; {Math.Abs(b[0, 0] + 1)} ");
+            Tjek(Math.Abs(b[2, 3] - 1) < 1e-9, $"Test 5: B[2,3] skal være 1 {Math.Abs(b[2, 3] - 1)}");
         }
 
         //Test 5 (RED): Pregrammet skal kunne udregne Areal og B-matrix for CST;
 
+        // Test 6 Red: Programmet skal kunne opratte stivhedsmatricen for elementet.
+
+        public static void Test6_KeCST()
+        {
+            var n1 = new Node2Dof(0, 0, 0);
+            var n2 = new Node2Dof(1, 1, 0);
+            var n3 = new Node2Dof(2, 0, 1);
+            var cst = new CST(0, 0, 1, 2, 1.0, 1.0, 0.0);
+
+            Matrix<double> ke = CstBeregn.Ke(n1, n2, n3, cst);
+
+            // Formel er 1/(2A)[K_e]
+            Tjek(ke.RowCount == 6 && ke.ColumnCount == 6, $"Test 6: Ke skal være 6x6; {ke}");
+            Tjek(Math.Abs(ke[0, 0] - 0.75) < 1e-9, $"Test 6: Ke[0,0] skal være 0.75, {ke}");
+            Tjek(Math.Abs(ke[2, 2] - 0.5) < 1e-9, $"Test 6: Ke[2,2] skal være 0.5, {ke}");
+
+        }
+
+
 
     }
 
-
-
-
+    // Test 3 Green
+    // Implementerer noder med 2 DOF; x og y.
 
     public class Node2Dof
     {
@@ -239,24 +279,27 @@ namespace SOP_FEA
         }
     }
 
-    public class TriElem
+    // Test 3 Green
+    // Implementer trekant med konstant tøjning; Constant Strain Triangle (CST). Udvikler sig lineært.
+
+    public class CST
     {
         public int Id;
         public int N1Id;
         public int N2Id;
         public int N3Id;
         public double Dybde;
-        public double Young;
-        public double Poisson;
+        public double E;
+        public double nu;
 
-        public TriElem(
+        public CST(
             int id,
             int n1Id,
             int n2Id,
             int n3Id,
             double dybde,
-            double young,
-            double poisson
+            double E,
+            double nu
             )
         {
             Id = id;
@@ -264,27 +307,27 @@ namespace SOP_FEA
             N2Id = n2Id;
             N3Id = n3Id;
             Dybde = dybde;
-            Young = young;
-            Poisson = poisson;
+            this.E = E;
+            this.nu = nu;
         }
     }
 
     public class Mesh
     {
         public List<Node2Dof> Noder;
-        public List<TriElem> Elementer;
+        public List<CST> Elementer;
         public int DofCount => Noder.Count * 2; //Tæller for at bestå testen, hver node har 2 DOF.
-        
-        Dictionary<int,int> IdTilIndex = new Dictionary<int,int>();
 
-        public Mesh(List<Node2Dof> noder, List<TriElem> elementer)
+        Dictionary<int, int> IdTilIndex = new Dictionary<int, int>();
+
+        public Mesh(List<Node2Dof> noder, List<CST> elementer)
         {
             Noder = noder;
             Elementer = elementer;
 
             for (int i = 0; i < noder.Count; i++)
             {
-                IdTilIndex[i] = i;
+                IdTilIndex[noder[i].Id] = i;
             }
 
         }
@@ -302,13 +345,9 @@ namespace SOP_FEA
         {
             return Noder[IdTilIndex[nodeId]];
         }
-
-        
-
     }
 
     // Test 3: Green
-    // Constant Strain Triangle (CST) AKA linear triangular element.
     public static class CstBeregn
     {
         // D-matricen for plan spænding: omsætter tøjning til spænding.
@@ -337,8 +376,7 @@ namespace SOP_FEA
             double uY = (n3.Y - n1.Y);
 
             // Anvender prikproduktet hvilket er lig med arealet af trapezen mellem 2 vektorer => 2*A
-            double areal = 0.5 * (vX * uX + vY * uY);
-
+            double areal = 0.5 * (vX * uY - vY * uX);
 
             if (areal <= 0)
                 throw new ArgumentException("Trekant har negativt areal => nok forkert nodeorden");
@@ -361,40 +399,44 @@ namespace SOP_FEA
                    b3 = n2.X - n1.X;
 
             var B = (1 / (2 * A)) * DenseMatrix.OfArray(new double[,] {
-        { a1, 0,  a2, 0,  a3, 0  },
-        { 0,  b1, 0,  b2, 0,  b3 },
-        { b1, a1, b2, a2, b3, a3 } });
+            { a1, 0, a2, 0, a3, 0 },
+            { 0, b1, 0, b2, 0, b3 },
+            { b1, a1, b2, a2, b3, a3 } 
+            });
             return B;
             // Test succesfuld.
         }
-    }
     
+    
+        // Test 6 green
+
+        // Elementets stivhedsmatrix: Ke = t * A * B^T * D * B
+        // B er konstant da elementet er en CST, så integralet over elementet er tykkelse * areal
+        public static Matrix<double> Ke(Node2Dof n1, Node2Dof n2, Node2Dof n3, CST cst)
+        {
+            double A = Areal(n1, n2, n3);
+            Matrix<double> B = CstBeregn.B(n1, n2, n3);
+            Matrix<double> D = CstBeregn.D(cst.E, cst.nu);
+
+            var Ke = cst.E * A * B.Transpose() * D * B;
+
+            return Ke;
+        }
+
+        /*
 
 
+        //Test 4: Global beregning af stivhedsmatricen
+        // Programmet skal kunne samle elementmatricer af alle størrelser i en global matrix.
+
+        public static (Matrix<double>, Vector<double> F) AssembleGlobalMatrix(
+                List<Node> noder,
+                List<Element> elementer,
+                Dictionary<int,double> nodalKræfter //Kraften der er påført på noder. Anvender Dictionary for at ungå lineær søgning gennem arrays/Lister, da det er bekosteligt.
+                )
+
+        */
 
 
-    public record Betingelse(int id, double d);
-
-
-
-
-
-
-
-    /*
-
-
-    //Test 4: Global beregning af stivhedsmatricen
-    // Programmet skal kunne samle elementmatricer af alle størrelser i en global matrix.
-
-    public static (Matrix<double>, Vector<double> F) AssembleGlobalMatrix(
-            List<Node> noder,
-            List<Element> elementer,
-            Dictionary<int,double> nodalKræfter //Kraften der er påført på noder. Anvender Dictionary for at ungå lineær søgning gennem arrays/Lister, da det er bekosteligt.
-            )
-
-    */
-        
-
-}
+    } }
 
