@@ -14,103 +14,104 @@
 \contentsline {paragraph}{2D.}{7}{paragraph*.3}%
 \contentsline {paragraph}{3D.}{7}{paragraph*.4}%
 \contentsline {subsection}{\numberline {3.5}Matematiske værktøjer}{7}{subsection.3.5}%
-\contentsline {paragraph}{Matricer og vektorer.}{8}{paragraph*.5}%
-\contentsline {paragraph}{Partielle afledte.}{8}{paragraph*.6}%
-\contentsline {paragraph}{LU-faktorisering.}{8}{paragraph*.7}%
-\contentsline {paragraph}{Positiv definit.}{8}{paragraph*.8}%
-\contentsline {paragraph}{Newton--Raphson.}{8}{paragraph*.9}%
-\contentsline {subsection}{\numberline {3.6}Materialeparametre}{8}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Den fundamentale finite element-ligning}{8}{subsection.3.7}%
+\contentsline {paragraph}{Notation.}{8}{paragraph*.5}%
+\contentsline {paragraph}{Matricer og vektorer.}{8}{paragraph*.6}%
+\contentsline {paragraph}{Partielle afledte.}{8}{paragraph*.7}%
+\contentsline {paragraph}{LU-faktorisering.}{8}{paragraph*.8}%
+\contentsline {paragraph}{Positiv definit.}{8}{paragraph*.9}%
+\contentsline {paragraph}{Newton--Raphson.}{9}{paragraph*.10}%
+\contentsline {subsection}{\numberline {3.6}Materialeparametre}{9}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Den fundamentale finite element-ligning}{9}{subsection.3.7}%
 \contentsline {subsection}{\numberline {3.8}Randbetingelser}{9}{subsection.3.8}%
-\contentsline {subsection}{\numberline {3.9}Stivhedsmatricer}{9}{subsection.3.9}%
-\contentsline {subsubsection}{\numberline {3.9.1}Direkte metode}{9}{subsubsection.3.9.1}%
-\contentsline {subsubsection}{\numberline {3.9.2}Princippet om minimum af potentiel energi}{9}{subsubsection.3.9.2}%
+\contentsline {subsection}{\numberline {3.9}Stivhedsmatricer}{10}{subsection.3.9}%
+\contentsline {subsubsection}{\numberline {3.9.1}Direkte metode}{10}{subsubsection.3.9.1}%
+\contentsline {subsubsection}{\numberline {3.9.2}Princippet om minimum af potentiel energi}{10}{subsubsection.3.9.2}%
 \contentsline {subsubsection}{\numberline {3.9.3}Bubnov-Galerkin-metoden}{10}{subsubsection.3.9.3}%
 \contentsline {subsection}{\numberline {3.10}Elastisk deformation}{10}{subsection.3.10}%
 \contentsline {subsubsection}{\numberline {3.10.1}Spænding og tøjning}{10}{subsubsection.3.10.1}%
-\contentsline {subsubsection}{\numberline {3.10.2}Hookes lov og Poissons forhold}{10}{subsubsection.3.10.2}%
-\contentsline {subsubsection}{\numberline {3.10.3}Plan spænding}{10}{subsubsection.3.10.3}%
-\contentsline {subsubsection}{\numberline {3.10.4}Von Mises-spænding}{10}{subsubsection.3.10.4}%
+\contentsline {subsubsection}{\numberline {3.10.2}Hookes lov og Poissons forhold}{11}{subsubsection.3.10.2}%
+\contentsline {subsubsection}{\numberline {3.10.3}Plan spænding}{11}{subsubsection.3.10.3}%
+\contentsline {subsubsection}{\numberline {3.10.4}Von Mises-spænding}{11}{subsubsection.3.10.4}%
 \contentsline {subsubsection}{\numberline {3.10.5}Lineær og ikke-lineær deformation}{11}{subsubsection.3.10.5}%
 \contentsline {subsection}{\numberline {3.11}Formfunktioner}{11}{subsection.3.11}%
-\contentsline {subsection}{\numberline {3.12}CST-elementet}{11}{subsection.3.12}%
+\contentsline {subsection}{\numberline {3.12}CST-elementet}{12}{subsection.3.12}%
 \contentsline {subsection}{\numberline {3.13}Konvergens og løsning af ligningssystemet}{12}{subsection.3.13}%
-\contentsline {subsection}{\numberline {3.14}Udviklingsmetode og værktøjer}{12}{subsection.3.14}%
-\contentsline {subsubsection}{\numberline {3.14.1}TDD}{12}{subsubsection.3.14.1}%
-\contentsline {subsubsection}{\numberline {3.14.2}Værktøjer}{12}{subsubsection.3.14.2}%
-\contentsline {part}{III\hspace {1em}Analyse}{12}{part.3}%
+\contentsline {subsection}{\numberline {3.14}Udviklingsmetode og værktøjer}{13}{subsection.3.14}%
+\contentsline {subsubsection}{\numberline {3.14.1}TDD}{13}{subsubsection.3.14.1}%
+\contentsline {subsubsection}{\numberline {3.14.2}Værktøjer}{13}{subsubsection.3.14.2}%
+\contentsline {part}{III\hspace {1em}Analyse}{13}{part.3}%
 \contentsline {section}{\numberline {4}Udvikling af programmet}{13}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Planlægning}{13}{subsection.4.1}%
 \contentsline {subsubsection}{\numberline {4.1.1}Beskrivelse af programmet}{13}{subsubsection.4.1.1}%
 \contentsline {subsubsection}{\numberline {4.1.2}Afgrænsning}{13}{subsubsection.4.1.2}%
 \contentsline {subsubsection}{\numberline {4.1.3}Brug af programmet}{13}{subsubsection.4.1.3}%
-\contentsline {subsubsection}{\numberline {4.1.4}UML-diagram}{13}{subsubsection.4.1.4}%
-\contentsline {subsection}{\numberline {4.2}Implementering}{14}{subsection.4.2}%
-\contentsline {paragraph}{Klasserne.}{14}{paragraph*.11}%
-\contentsline {paragraph}{Opsætning}{15}{paragraph*.12}%
+\contentsline {subsubsection}{\numberline {4.1.4}UML-diagram}{14}{subsubsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.2}Implementering}{15}{subsection.4.2}%
+\contentsline {paragraph}{Klasserne.}{15}{paragraph*.12}%
+\contentsline {paragraph}{Opsætning}{15}{paragraph*.13}%
 \contentsline {subsubsection}{\numberline {4.2.1}Test nr. 1 og 2: stangelement}{15}{subsubsection.4.2.1}%
-\contentsline {paragraph}{Red}{15}{paragraph*.13}%
-\contentsline {paragraph}{Green}{15}{paragraph*.14}%
-\contentsline {paragraph}{Validering}{15}{paragraph*.15}%
-\contentsline {subsubsection}{\numberline {4.2.2}Test nr. 3: trekant og DOF}{15}{subsubsection.4.2.2}%
-\contentsline {paragraph}{Red}{15}{paragraph*.17}%
-\contentsline {paragraph}{Green}{15}{paragraph*.18}%
-\contentsline {paragraph}{Validering}{15}{paragraph*.19}%
+\contentsline {paragraph}{Red}{15}{paragraph*.14}%
+\contentsline {paragraph}{Green}{15}{paragraph*.15}%
+\contentsline {paragraph}{Validering}{15}{paragraph*.16}%
+\contentsline {subsubsection}{\numberline {4.2.2}Test nr. 3: trekant og DOF}{16}{subsubsection.4.2.2}%
+\contentsline {paragraph}{Red}{16}{paragraph*.18}%
+\contentsline {paragraph}{Green}{16}{paragraph*.19}%
+\contentsline {paragraph}{Validering}{16}{paragraph*.20}%
 \contentsline {subsubsection}{\numberline {4.2.3}Test nr. 4: D-matrix}{16}{subsubsection.4.2.3}%
-\contentsline {paragraph}{Red}{16}{paragraph*.20}%
-\contentsline {paragraph}{Green}{16}{paragraph*.21}%
-\contentsline {paragraph}{Validering}{16}{paragraph*.22}%
+\contentsline {paragraph}{Red}{16}{paragraph*.21}%
+\contentsline {paragraph}{Green}{16}{paragraph*.22}%
+\contentsline {paragraph}{Validering}{16}{paragraph*.23}%
 \contentsline {subsubsection}{\numberline {4.2.4}Test nr. 5: areal og B-matrix}{16}{subsubsection.4.2.4}%
-\contentsline {paragraph}{Red}{16}{paragraph*.23}%
-\contentsline {paragraph}{Green}{16}{paragraph*.24}%
-\contentsline {paragraph}{Validering}{16}{paragraph*.25}%
+\contentsline {paragraph}{Red}{16}{paragraph*.24}%
+\contentsline {paragraph}{Green}{16}{paragraph*.25}%
+\contentsline {paragraph}{Validering}{16}{paragraph*.26}%
 \contentsline {subsubsection}{\numberline {4.2.5}Test nr. 6: elementets stivhedsmatrix}{16}{subsubsection.4.2.5}%
-\contentsline {paragraph}{Red}{16}{paragraph*.26}%
-\contentsline {paragraph}{Green}{16}{paragraph*.27}%
-\contentsline {paragraph}{Validering}{16}{paragraph*.28}%
-\contentsline {subsubsection}{\numberline {4.2.6}Test nr. 7: global stivhedsmatrix}{16}{subsubsection.4.2.6}%
-\contentsline {paragraph}{Red}{16}{paragraph*.29}%
-\contentsline {paragraph}{Green}{16}{paragraph*.30}%
-\contentsline {paragraph}{Validering}{17}{paragraph*.31}%
+\contentsline {paragraph}{Red}{16}{paragraph*.27}%
+\contentsline {paragraph}{Green}{16}{paragraph*.28}%
+\contentsline {paragraph}{Validering}{16}{paragraph*.29}%
+\contentsline {subsubsection}{\numberline {4.2.6}Test nr. 7: global stivhedsmatrix}{17}{subsubsection.4.2.6}%
+\contentsline {paragraph}{Red}{17}{paragraph*.30}%
+\contentsline {paragraph}{Green}{17}{paragraph*.31}%
+\contentsline {paragraph}{Validering}{17}{paragraph*.32}%
 \contentsline {subsubsection}{\numberline {4.2.7}Test nr. 8: træk i en plade}{17}{subsubsection.4.2.7}%
-\contentsline {paragraph}{Red}{17}{paragraph*.33}%
-\contentsline {paragraph}{Green}{17}{paragraph*.34}%
-\contentsline {paragraph}{Validering}{17}{paragraph*.35}%
-\contentsline {subsubsection}{\numberline {4.2.8}Test nr. 9: spænding}{17}{subsubsection.4.2.8}%
-\contentsline {paragraph}{Red}{17}{paragraph*.36}%
-\contentsline {paragraph}{Green}{17}{paragraph*.37}%
-\contentsline {paragraph}{Validering}{18}{paragraph*.38}%
+\contentsline {paragraph}{Red}{17}{paragraph*.35}%
+\contentsline {paragraph}{Green}{18}{paragraph*.36}%
+\contentsline {paragraph}{Validering}{18}{paragraph*.37}%
+\contentsline {subsubsection}{\numberline {4.2.8}Test nr. 9: spænding}{18}{subsubsection.4.2.8}%
+\contentsline {paragraph}{Red}{18}{paragraph*.38}%
+\contentsline {paragraph}{Green}{18}{paragraph*.39}%
+\contentsline {paragraph}{Validering}{18}{paragraph*.40}%
 \contentsline {subsubsection}{\numberline {4.2.9}Test nr. 10: farve}{18}{subsubsection.4.2.9}%
-\contentsline {paragraph}{Red}{18}{paragraph*.39}%
-\contentsline {paragraph}{Green}{18}{paragraph*.40}%
-\contentsline {paragraph}{Validering}{18}{paragraph*.41}%
+\contentsline {paragraph}{Red}{18}{paragraph*.41}%
+\contentsline {paragraph}{Green}{18}{paragraph*.42}%
+\contentsline {paragraph}{Validering}{18}{paragraph*.43}%
 \contentsline {subsubsection}{\numberline {4.2.10}Test nr. 11--14: vinkelbeslaget}{18}{subsubsection.4.2.10}%
-\contentsline {paragraph}{Test 11: gitterlinjer.}{18}{paragraph*.42}%
-\contentsline {paragraph}{Test 12: vinkelbeslag.}{18}{paragraph*.43}%
-\contentsline {paragraph}{Test 13: last.}{18}{paragraph*.44}%
-\contentsline {paragraph}{Test 14: ligevægt.}{18}{paragraph*.45}%
-\contentsline {section}{\numberline {5}Forsøget}{18}{section.5}%
+\contentsline {paragraph}{Test 11: gitterlinjer.}{18}{paragraph*.44}%
+\contentsline {paragraph}{Test 12: vinkelbeslag.}{18}{paragraph*.45}%
+\contentsline {paragraph}{Test 13: last.}{18}{paragraph*.46}%
+\contentsline {paragraph}{Test 14: ligevægt.}{19}{paragraph*.47}%
+\contentsline {section}{\numberline {5}Forsøget}{19}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Opstilling}{19}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Måling}{20}{subsection.5.2}%
 \contentsline {section}{\numberline {6}Simulation af forsøget}{21}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Modellen}{21}{subsection.6.1}%
-\contentsline {paragraph}{Mesh.}{21}{paragraph*.49}%
-\contentsline {paragraph}{Randbetingelser.}{21}{paragraph*.50}%
-\contentsline {paragraph}{Opbygning af meshet.}{21}{paragraph*.51}%
-\contentsline {paragraph}{Last.}{21}{paragraph*.52}%
+\contentsline {paragraph}{Mesh.}{21}{paragraph*.51}%
+\contentsline {paragraph}{Randbetingelser.}{21}{paragraph*.52}%
+\contentsline {paragraph}{Opbygning af meshet.}{21}{paragraph*.53}%
+\contentsline {paragraph}{Last.}{21}{paragraph*.54}%
 \contentsline {subsection}{\numberline {6.2}Resultater}{21}{subsection.6.2}%
-\contentsline {paragraph}{Spændingen.}{22}{paragraph*.54}%
-\contentsline {subsection}{\numberline {6.3}Konvergens}{23}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Kontrol med bjælketeori}{23}{subsection.6.4}%
-\contentsline {paragraph}{Bjælkeformlerne.}{23}{paragraph*.57}%
-\contentsline {paragraph}{Regnestykket.}{23}{paragraph*.58}%
-\contentsline {subsection}{\numberline {6.5}Hvad skal der til for at forklare forskellen?}{24}{subsection.6.5}%
+\contentsline {paragraph}{Spændingen.}{22}{paragraph*.56}%
+\contentsline {subsection}{\numberline {6.3}Konvergens}{22}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Kontrol med teori for bjælken}{23}{subsection.6.4}%
+\contentsline {paragraph}{Bjælkeformlerne.}{23}{paragraph*.59}%
+\contentsline {paragraph}{Regnestykket.}{23}{paragraph*.60}%
+\contentsline {subsection}{\numberline {6.5}Hvad kan forklare forskellen?}{24}{subsection.6.5}%
 \contentsline {subsection}{\numberline {6.6}Afvigelsen mellem simulation og forsøg}{24}{subsection.6.6}%
-\contentsline {paragraph}{Hvad der er målt.}{24}{paragraph*.59}%
-\contentsline {paragraph}{Indspændingen.}{24}{paragraph*.60}%
-\contentsline {paragraph}{Geometri.}{24}{paragraph*.61}%
-\contentsline {paragraph}{Plan spænding eller plan tøjning.}{25}{paragraph*.62}%
-\contentsline {paragraph}{Materialet.}{25}{paragraph*.63}%
+\contentsline {paragraph}{Hvad der er målt.}{24}{paragraph*.61}%
+\contentsline {paragraph}{Indspændingen.}{24}{paragraph*.62}%
+\contentsline {paragraph}{Geometri.}{24}{paragraph*.63}%
+\contentsline {paragraph}{Plan spænding eller plan tøjning.}{24}{paragraph*.64}%
+\contentsline {paragraph}{Materialet.}{25}{paragraph*.65}%
 \contentsline {part}{IV\hspace {1em}Diskussion}{25}{part.4}%
 \contentsline {section}{\numberline {7}Evaluering}{25}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Vurdering af simulationen}{25}{subsection.7.1}%
@@ -126,14 +127,13 @@
 \contentsline {subsection}{\numberline {7.11}Større modeller}{28}{subsection.7.11}%
 \contentsline {subsection}{\numberline {7.12}Perspektivering}{28}{subsection.7.12}%
 \contentsline {subsection}{\numberline {7.13}Uden for elasticitet}{29}{subsection.7.13}%
-\contentsline {paragraph}{Plasticitet.}{29}{paragraph*.65}%
-\contentsline {paragraph}{Brud.}{29}{paragraph*.66}%
+\contentsline {paragraph}{Plasticitet.}{29}{paragraph*.67}%
+\contentsline {paragraph}{Brud.}{29}{paragraph*.68}%
 \contentsline {subsection}{\numberline {7.14}Alternative modeller for elasticitet}{29}{subsection.7.14}%
 \contentsline {subsubsection}{\numberline {7.14.1}Hookes lov og masse-fjeder-dæmper}{29}{subsubsection.7.14.1}%
 \contentsline {subsubsection}{\numberline {7.14.2}Tid: implicit og eksplicit integration}{30}{subsubsection.7.14.2}%
 \contentsline {subsubsection}{\numberline {7.14.3}Hyperelasticitet og neo-Hooke}{30}{subsubsection.7.14.3}%
 \contentsline {section}{\numberline {8}Konklusion}{30}{section.8}%
-\contentsline {part}{V\hspace {1em}Bilag}{32}{part.5}%
-\contentsline {section}{Bilag}{32}{section*.67}%
-\contentsline {section}{Bibliografi}{32}{section*.67}%
-\contentsline {subsection}{\numberline {8.1}Programkode for FEA}{33}{subsection.8.1}%
+\contentsline {part}{V\hspace {1em}Bilag}{34}{part.5}%
+\contentsline {section}{Bilag}{34}{section*.69}%
+\contentsline {subsection}{\numberline {8.1}Programkode for FEA}{34}{subsection.8.1}%

@@ -14,6 +14,8 @@
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Button}\PYG{+w}{ }\PYG{n}{btnSim}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Button}\PYG{p}{();}
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Button}\PYG{+w}{ }\PYG{n}{btnKonv}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Button}\PYG{p}{();}
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Label}\PYG{+w}{ }\PYG{n}{label1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Label}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{TextBox}\PYG{+w}{ }\PYG{n}{txtAmp}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{TextBox}\PYG{p}{();}
+\PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Label}\PYG{+w}{ }\PYG{n}{lblAmp}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Label}\PYG{p}{();}
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{DataGridView}\PYG{+w}{ }\PYG{n}{dgv}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{DataGridView}\PYG{p}{();}
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Panel}\PYG{+w}{ }\PYG{n}{pnl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Panel}\PYG{p}{();}
 \PYG{+w}{        }\PYG{k}{private}\PYG{+w}{ }\PYG{n}{Simulering}\PYG{o}{?}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// Seneste simulering, null før første tryk på Simuler forsøg.}
@@ -61,7 +63,7 @@
 
 \PYG{+w}{                }\PYG{n}{sim}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Beregn}\PYG{p}{(}\PYG{n}{nt}\PYG{p}{);}
 \PYG{+w}{                }\PYG{n}{TabelTilGridview}\PYG{p}{(}\PYG{n}{dgv}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Kolonner}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{Rækker}\PYG{p}{(}\PYG{n}{sim}\PYG{p}{));}
-\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}\PYGZob{}sim.Mesh.Noder.Count\PYGZcb{} noder, \PYGZob{}sim.Mesh.Elementer.Count\PYGZcb{} trekanter\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdl{}\PYGZdq{}\PYGZob{}sim.Mesh.Noder.Count\PYGZcb{} noder, \PYGZob{}sim.Mesh.Elementer.Count\PYGZcb{} CST\PYGZdq{}}\PYG{p}{;}
 \PYG{+w}{                }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Invalidate}\PYG{p}{();}
 \PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{Default}\PYG{p}{;}
 \PYG{+w}{            }\PYG{p}{\PYGZcb{};}
@@ -74,7 +76,7 @@
 \PYG{+w}{            }\PYG{p}{\PYGZob{}}
 \PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{WaitCursor}\PYG{p}{;}
 \PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{g}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{// 20 kg}
-\PYG{+w}{                }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}nt\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}noder\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}trekanter\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy [mm]\PYGZdq{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}
+\PYG{+w}{                }\PYG{k+kt}{string}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{kolonner}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}nt\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}noder\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}antal CST\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}uy [mm]\PYGZdq{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{};}
 \PYG{+w}{                }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rækker}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{List}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{string}\PYG{p}{[]}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
 
 \PYG{+w}{                }\PYG{k}{foreach}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{8}\PYG{+w}{ }\PYG{p}{\PYGZcb{})}
@@ -93,6 +95,15 @@
 \PYG{+w}{                }\PYG{n}{Cursor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Cursors}\PYG{p}{.}\PYG{n}{Default}\PYG{p}{;}
 \PYG{+w}{            }\PYG{p}{\PYGZcb{};}
 
+\PYG{+w}{            }\PYG{c+c1}{// Forstørrelse af deformationen i tegningen.}
+\PYG{+w}{            }\PYG{n}{txtAmp}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}10\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{txtAmp}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{100}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{txtAmp}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{60}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{txtAmp}\PYG{p}{.}\PYG{n}{TextChanged}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{=\PYGZgt{}}\PYG{+w}{ }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Invalidate}\PYG{p}{();}
+\PYG{+w}{            }\PYG{n}{lblAmp}\PYG{p}{.}\PYG{n}{Text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Forstørrelse\PYGZdq{}}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{lblAmp}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{90}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{103}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{lblAmp}\PYG{p}{.}\PYG{n}{AutoSize}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{true}\PYG{p}{;}
+
 \PYG{+w}{            }\PYG{c+c1}{// Tegneflade: nettet farvet efter von Mises ved 20 kg.}
 \PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{625}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{550}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{450}\PYG{p}{);}
@@ -102,18 +113,21 @@
 \PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sim}\PYG{+w}{ }\PYG{o}{==}\PYG{+w}{ }\PYG{k}{null}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{return}\PYG{p}{;}
 \PYG{+w}{                }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Forsøg}\PYG{p}{.}\PYG{n}{g}\PYG{p}{;}
 \PYG{+w}{                }\PYG{c+c1}{// Forskydningerne er under 1 mm, så de forstørres.}
-\PYG{+w}{                }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{TegnMesh}\PYG{p}{(}\PYG{n}{e}\PYG{p}{.}\PYG{n}{Graphics}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{Mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{U1}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{30.0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{sigY}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{ClientSize}\PYG{p}{);}
+\PYG{+w}{                }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o}{!}\PYG{k+kt}{double}\PYG{p}{.}\PYG{n}{TryParse}\PYG{p}{(}\PYG{n}{txtAmp}\PYG{p}{.}\PYG{n}{Text}\PYG{p}{,}\PYG{+w}{ }\PYG{k}{out}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{amp}\PYG{p}{))}\PYG{+w}{ }\PYG{n}{amp}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{TegnMesh}\PYG{p}{(}\PYG{n}{e}\PYG{p}{.}\PYG{n}{Graphics}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{Mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sim}\PYG{p}{.}\PYG{n}{U1}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{amp}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Test}\PYG{p}{.}\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{sigY}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pnl}\PYG{p}{.}\PYG{n}{ClientSize}\PYG{p}{);}
 \PYG{+w}{            }\PYG{p}{\PYGZcb{};}
 
 \PYG{+w}{            }\PYG{n}{dgv}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{200}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{25}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{dgv}\PYG{p}{.}\PYG{n}{Size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Size}\PYG{p}{(}\PYG{l+m+mi}{400}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{250}\PYG{p}{);}
 
-\PYG{+w}{            }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{125}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{Location}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Point}\PYG{p}{(}\PYG{l+m+mi}{25}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{135}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{label1}\PYG{p}{.}\PYG{n}{AutoSize}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{true}\PYG{p}{;}
 
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnTest}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnSim}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{btnKonv}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{txtAmp}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{lblAmp}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{label1}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{dgv}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Controls}\PYG{p}{.}\PYG{n}{Add}\PYG{p}{(}\PYG{n}{pnl}\PYG{p}{);}
@@ -348,7 +362,7 @@
 
 \PYG{+w}{        }\PYG{p}{\PYGZcb{}}
 
-\PYG{+w}{        }\PYG{c+c1}{// Nyt testlegeme; 2 CST sat sammen til et kvadrat}
+\PYG{+w}{        }\PYG{c+c1}{// Testlegemet til test 7\PYGZhy{}9: to CST sat sammen til et kvadrat (figur 4 i rapporten)}
 \PYG{+w}{        }\PYG{c+c1}{//  3 \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{} 2}
 \PYG{+w}{        }\PYG{c+c1}{//  |  T2   / |}
 \PYG{+w}{        }\PYG{c+c1}{//  |     /   |}
@@ -494,7 +508,7 @@
 \PYG{+w}{            }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Vinkelbeslag}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{S250GD}\PYG{p}{.}\PYG{n}{nu}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Matrix}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{K}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Global}\PYG{p}{(}\PYG{n}{m}\PYG{p}{);}
 \PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{F}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Last}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{);}
-\PYG{+w}{            }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.020}\PYG{p}{);}
+\PYG{+w}{            }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{m}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.050}\PYG{p}{);}
 
 \PYG{+w}{            }\PYG{n}{Vector}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{u}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{CstBeregn}\PYG{p}{.}\PYG{n}{Løs}\PYG{p}{(}\PYG{n}{K}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{F}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{p}{);}
 
@@ -836,7 +850,7 @@
 \PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}}
 \PYG{+w}{        }\PYG{c+c1}{//    \PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}\PYGZsh{}   vandret ben: x = 0..70, y = 0..3}
 \PYG{+w}{        }\PYG{c+c1}{//  }
-\PYG{+w}{        }\PYG{c+c1}{// nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 20) og klemmen.}
+\PYG{+w}{        }\PYG{c+c1}{// nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 50) og klemmen.}
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n+nf}{Vinkelbeslag}\PYG{p}{(}\PYG{k+kt}{int}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{E}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{nu}\PYG{p}{)}
 \PYG{+w}{        }\PYG{p}{\PYGZob{}}
 \PYG{+w}{            }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{3.0}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{;}\PYG{+w}{      }\PYG{c+c1}{// Elementstørrelse gennem tykkelsen [mm]}
@@ -849,8 +863,8 @@
 \PYG{+w}{            }\PYG{c+c1}{// Klemmens kanter og bjælkekanten er zonegrænser, så der ligger noder dér.}
 \PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{xl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{x2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
 \PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{n}{x1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{n}{bKlemme}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{x2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h2}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
-\PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{yl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{20}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{28}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
-\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{42}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hv}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{            }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{n}{yl}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Linjer}\PYG{p}{(}\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{42}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{50}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{70}\PYG{+w}{ }\PYG{p}{\PYGZcb{},}
+\PYG{+w}{                }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[]}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n}{nt}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{30}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hv}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{h1}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{Antal}\PYG{p}{(}\PYG{l+m+mi}{20}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{hv}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
 
 \PYG{+w}{            }\PYG{c+c1}{// idx[i,j] = node\PYGZhy{}id, \PYGZhy{}1 hvis ikke oprettet endnu.}
 \PYG{+w}{            }\PYG{k+kt}{int}\PYG{p}{[,]}\PYG{+w}{ }\PYG{n}{idx}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{k+kt}{int}\PYG{p}{[}\PYG{n}{xl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{yl}\PYG{p}{.}\PYG{n}{Length}\PYG{p}{];}
@@ -912,7 +926,7 @@
 \PYG{+w}{        }\PYG{p}{\PYGZcb{}}
 
 \PYG{+w}{        }\PYG{c+c1}{// Test 14 green}
-\PYG{+w}{        }\PYG{c+c1}{// Det lodrette ben fastholdes i x og y fra bjælkens underkant (y \PYGZgt{}= yBjælke [m]) og op.}
+\PYG{+w}{        }\PYG{c+c1}{// Det lodrette ben fastholdes i x og y fra bjælkens underkant (y \PYGZgt{}= yBjælke [m]) og op, dvs. de øverste 20 mm.}
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{static}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{Indspænding}\PYG{p}{(}\PYG{n}{Mesh}\PYG{+w}{ }\PYG{n}{mesh}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{p}{)}
 \PYG{+w}{        }\PYG{p}{\PYGZob{}}
 \PYG{+w}{            }\PYG{k+kt}{var}\PYG{+w}{ }\PYG{n}{rb\PYGZus{}dict}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n}{Dictionary}\PYG{o}{\PYGZlt{}}\PYG{k+kt}{int}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{o}{\PYGZgt{}}\PYG{p}{();}
@@ -1010,7 +1024,7 @@
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{xKlemme}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{47.5}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// [mm] Afstand fra bjælken til midten af klemmens kontakt.}
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{bKlemme}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{23.0}\PYG{p}{;}\PYG{+w}{   }\PYG{c+c1}{// [mm] Træklodsens kontaktlængde.}
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{dybde}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.055}\PYG{p}{;}\PYG{+w}{    }\PYG{c+c1}{// [m] Beslagets bredde (ind i papirets plan).}
-\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.020}\PYG{p}{;}\PYG{+w}{  }\PYG{c+c1}{// [m] Bjælkens underkant over beslagets underside.}
+\PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{yBjælke}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.050}\PYG{p}{;}\PYG{+w}{  }\PYG{c+c1}{// [m] Bjælkens underkant over beslagets underside. Over den er benet fastholdt (20 mm), under den er det frit (50 mm).}
 \PYG{+w}{        }\PYG{k}{public}\PYG{+w}{ }\PYG{k}{const}\PYG{+w}{ }\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{g}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{9.82}\PYG{p}{;}\PYG{+w}{         }\PYG{c+c1}{// [m/s\PYGZca{}2] Samme værdi som i regnearket.}
 
 \PYG{+w}{        }\PYG{c+c1}{// Målinger fra regnearket (Eksperiement.xlsx). Forskydningerne er relative til 0 kg.}

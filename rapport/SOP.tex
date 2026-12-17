@@ -165,7 +165,7 @@
 				\vspace{0.6em}
 
 				\smalllabel{Omfang}\\[2pt]
-				\small Ca.\ 19 normalsider fra indledning til og med konklusion (ca.\ 45\,000 anslag inkl.\ mellemrum).
+				\small Ca. \emph{19 normalsider} fra indledning til og med konklusion (ca. \emph{46220 anslag} inkl. mellemrum).
 			\end{spacing}
 		
 		\vfill
@@ -308,7 +308,7 @@
 	\subsection{Matematiske værktøjer}
 	Matematik A på htx dækker blandt andet vektorer i planen og rummet, differentialregning, integralregning og differentialligninger. \parencite{eucsydMatematikA2025} Matricer, partielle afledte og LU-faktorisering er ikke med, og de forklares kort her.
 
-	\paragraph{Notation.} Notationen er den, der er almindelig i FEM, og den afviger fra htx, hvor en vektor normalt skrives med en pil, $\vec{a}$. Her er det parenteserne, der viser, hvad der er hvad:
+	\paragraph{Notation.} Notationen er den, der er almindelig i FEM. Hvor en vektor normalt skrives med en pil, $\vec{a}$. Her er det parenteserne, der viser, hvad der er hvad:
 	\begin{itemize}[itemsep=0.2em]
 		\item \emph{Kantede parenteser} betyder en matrix. $[K]$ er matricen med navnet $K$, og når selve tallene står i en matrix, står de også mellem kantede parenteser, f.eks.\ $\begin{bmatrix}1&0\\0&1\end{bmatrix}$.
 		\item \emph{Tuborgparenteser} betyder en vektor, der står som én kolonne. $\{u\}$ er vektoren med navnet $u$, og tallene i den står mellem tuborgparenteser, f.eks.\ $\begin{Bmatrix}u_x\\u_y\end{Bmatrix}$. $\{F\}$ er altså kraftvektoren og $\{u\}$ forskydningsvektoren.
@@ -698,7 +698,7 @@ for (int r = 0; r < 6; r++)
 
 	Selv hvis grænsen var 1~mm, er den langt under 5,1~mm, så afvigelsen mellem simulation og forsøg skyldes ikke meshet.
 
-	\subsection{Kontrol med bjælketeori}
+	\subsection{Kontrol med teori for bjælken}
 	\paragraph{Bjælkeformlerne.}
 	Vinkelbeslagets vandrette ben opfører sig som en bjælke, der er spændt ind i den ene ende og belastet i den anden. Med bredden $b$, tykkelsen $h$ og længden $L$ er andengradsmomentet $I=\frac{bh^3}{12}$. Det siger noget om, hvor stiv tværsnittet er mod bøjning: tykkelsen indgår i tredje potens, så et ben, der er dobbelt så tykt, er otte gange så stift.
 	
@@ -841,48 +841,7 @@ for (int r = 0; r < 6; r++)
 	\newpage
 	\part{Bilag}
 	\addcontentsline{toc}{section}{Bilag}
-	
-	\section*{KILDELISTE TIL SKRIVNING}
-	
-	\addcontentsline{toc}{section}{Bibliografi}
-	
-	\subsection*{Finite Element Analysis}
-	\begin{itemize}
-		\item Siemens; Finit elementanalyse https://www.siemens.com/da-dk/technology/finite-element-analysis-fea/
-	\end{itemize}
-	
-	\subsection*{Finite Element Method}
-	\begin{itemize}[itemsep=0.3em]
-		\item SimScale; Peter Selmeczy: \emph{What Is FEM? The Finite Element Method and FEA Explained}. \url{https://www.simscale.com/blog/what-is-finite-element-method/}
-		\item YouTube; The Efficient Engineer: \emph{Understanding the Finite Element Method}. \url{https://www.youtube.com/watch?v=GHjopp47vvQ}
-		\item Rapier (open source fysikmotor): \emph{Soft-bodies}. \url{https://rapier.rs/docs/user_guides/python/soft_bodies/}
-	\end{itemize}
-	
-	\subsection*{Masse-fjeder-dæmper-model (kun relevant til diskussion)}
-	\begin{itemize}[itemsep=0.3em]
-		\item University of Washington, Physics 227: \emph{Reading 3b}. \url{https://faculty.washington.edu/seattle/physics227/reading/reading-3b.pdf}
-		\item Robot Squirrel Productions: \emph{Mass, Spring and Damper Dynamics}. \url{https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/}
-	\end{itemize}
-	
-	\subsection*{Fysikken bag FEM}
-	\textbf{Spænding og tøjning}
-	\begin{itemize}[itemsep=0.3em]
-		\item YouTube; The Efficient Engineer: \emph{An Introduction to Stress and Strain}. \url{https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=2}
-		\item Misumi USA: \emph{What's the Difference Between Stress vs. Strain?} \url{https://us.misumi-ec.com/blog/stress-vs-strain/}
-	\end{itemize}
-	
-	\textbf{Spænding i planet}
-	\begin{itemize}[itemsep=0.3em]
-		\item YouTube; The Efficient Engineer: \emph{Understanding Plane Stress}. \url{https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=2}
-		\item Henrik Sönnerlind, COMSOL: \emph{What Is the Difference Between Plane Stress and Plane Strain?} \url{https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain}
-	\end{itemize}
-	
-	\subsection*{Materialedata}
-	\begin{itemize}[itemsep=0.3em]
-		\item Eksperimenter med elastisk materiale: elasticitet, plasticitet og brud.
-		\item MatWeb: database over materialers egenskaber inden for ingeniørvidenskab, herunder Youngs modul. \url{https://www.matweb.com/}
-	\end{itemize}
-	
+
 	
 	\subsection{Programkode for FEA}
 	\inputminted[linenos, frame=none]{csharp}{../program/Form1.cs}

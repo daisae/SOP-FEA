@@ -1,6 +1,6 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  17 DEC 2026 19:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.16)  17 DEC 2026 22:56
 entering extended mode
- restricted \write18 enabled.
+ \write18 enabled.
  %&-line parsing enabled.
 **SOP.tex
 (./SOP.tex
@@ -937,7 +937,7 @@ Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
 )
 (/usr/share/texmf-dist/tex/latex/tools/shellesc.sty
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
-Package shellesc Info: Restricted shell escape enabled on input line 77.
+Package shellesc Info: Unrestricted shell escape enabled on input line 75.
 )
 \c@minted@FancyVerbLineTemp=\count391
 \@float@every@listing=\toks55
@@ -1408,7 +1408,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<forside.png, id=339, 1027.84pt x 578.16pt>
+<forside.png, id=336, 1027.84pt x 578.16pt>
 File: forside.png Graphic file (type png)
 <use forside.png>
 Package pdftex.def Info: forside.png  used on input line 93.
@@ -1522,7 +1522,7 @@ Overfull \hbox (92.17856pt too wide) in paragraph at lines 141--145
 
 [2]
 <EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
-df, id=365, 597.55246pt x 845.19763pt>
+df, id=362, 597.55246pt x 845.19763pt>
 File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
 sen.pdf Graphic file (type pdf)
 <use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
@@ -1531,7 +1531,7 @@ Package pdftex.def Info: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+N
 imit+Kronborg+Pedersen.pdf  used on input line 175.
 (pdftex.def)             Requested size: 597.551pt x 845.19557pt.
 <EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Pedersen.p
-df, id=367, page=1, 597.55246pt x 845.19763pt>
+df, id=364, page=1, 597.55246pt x 845.19763pt>
 File: EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peder
 sen.pdf Graphic file (type pdf)
 <use EUCNord_2C+HTX_2C+SOP_2C+Opgaveformulering_2C+Daniel+Nimit+Kronborg+Peders
@@ -1581,9 +1581,6 @@ LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 2
 (/usr/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
 ) [4]
-
-LaTeX Warning: Citation 'WhatFEAFinite' on page 5 undefined on input line 223.
-
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
 (Font)              scaled to size 9.37807pt on input line 279.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
@@ -1596,141 +1593,24 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 7.29405pt on input line 279.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 5.21004pt on input line 279.
-[5]
-
-LaTeX Warning: Citation 'teamPartialVsOrdinary2026' on page 6 undefined on inpu
-t line 289.
-
-
-LaTeX Warning: Citation 'FiniteElementmetoden2024' on page 6 undefined on input
- line 289.
-
-[6]
-
-LaTeX Warning: Citation 'FiniteElementmetoden2024' on page 7 undefined on input
- line 292.
-
-
-LaTeX Warning: Citation 'eucsydMatematikA2025' on page 7 undefined on input lin
-e 309.
-
-[7]
-
-LaTeX Warning: Citation 'DecompositionSystemLinear' on page 8 undefined on inpu
-t line 315.
-
-
-LaTeX Warning: Citation 'ansysNewtonRaphson' on page 8 undefined on input line 
-321.
-
-
-LaTeX Warning: Citation 'theefficientengineerUnderstandingFiniteElement2021' on
- page 8 undefined on input line 329.
-
-
-Overfull \hbox (3.56926pt too wide) in paragraph at lines 328--330
-\T1/ppl/m/n/10.95 (-20) en matrix-udgave af Hoo-k-es lov $\OML/zplm/m/it/10.95 
-F \OT1/zplm/m/n/10.95 = \OML/zplm/m/it/10.95 kx$\T1/ppl/m/n/10.95 (-20) . ([]) 
-
- []
-
-[8]
-
-LaTeX Warning: Citation 'r12engineeringFiniteElementAnalysis2022' on page 9 und
-efined on input line 337.
-
-
-LaTeX Warning: Citation 'WhatAreBoundary' on page 9 undefined on input line 340
-.
-
-
-LaTeX Warning: Citation 'PrincipleMinimumPotential' on page 9 undefined on inpu
-t line 353.
-
-
-Overfull \hbox (40.90135pt too wide) in paragraph at lines 353--354
-\T1/ppl/m/n/10.95 (-20) Et ela-stisk le-ge-me ind-ta-ger den form, hvor den po-
-ten-ti-el-le ener-gi er mindst. ([])
- []
-
-[9]
-
-LaTeX Warning: Citation '37IntroductionStress' on page 10 undefined on input li
-ne 362.
-
-
-LaTeX Warning: Citation 'WhatDifferencePlane' on page 10 undefined on input lin
-e 370.
-
-
-LaTeX Warning: Citation 'wierzbickiYield' on page 10 undefined on input line 37
-8.
-
-[10]
-
-LaTeX Warning: Citation 'r12engineeringFiniteElementAnalysis2022' on page 11 un
-defined on input line 399.
-
-
-Underfull \hbox (badness 2435) in paragraph at lines 398--400
-\T1/ppl/m/n/10.95 (+20) hvor $\OML/zplm/m/it/10.95 t$ \T1/ppl/m/n/10.95 (+20) e
-r ele-men-tets tyk-kel-se i $\OML/zplm/m/it/10.95 z$\T1/ppl/m/n/10.95 (+20) -re
-tningen. Den glo-ba-le ma-trix sam-les ved at læg-
- []
-
-
-Underfull \hbox (badness 1708) in paragraph at lines 398--400
-\T1/ppl/m/n/10.95 (+20) ge ele-ment-ma-tri-cer-ne oven i hin-an-den på de DOF, 
-ele-men-ter-ne de-ler (su-per-po-si-tion).
- []
-
-[11]
-
-LaTeX Warning: Citation 'smalleyWhatTestDrivenDevelopment2025' on page 12 undef
-ined on input line 408.
-
-
-LaTeX Warning: Citation 'HowFiniteElement' on page 12 undefined on input line 4
-11.
-
-
-LaTeX Warning: Citation 'beckerBuiltFiniteElementSolver2026' on page 12 undefin
-ed on input line 411.
-
-[12]
-
-LaTeX Warning: Citation 'atlassianWhatMinimumViable' on page 13 undefined on in
-put line 422.
-
-
-Overfull \hbox (66.14922pt too wide) in paragraph at lines 422--423
-\T1/ppl/m/n/10.95 (-20) Der la-ves et \T1/ppl/m/it/10.95 (-20) Mini-mum Vi-ab-l
-e Pro-duct \T1/ppl/m/n/10.95 (-20) (MVP) for at hol-de pro-jek-tet over-sku-e-l
-igt. ([])
- []
-
-[13]
-
-LaTeX Warning: Citation 'mfgrobotsS250GD' on page 14 undefined on input line 48
-3.
-
-[14]
-<Test1_Validation.png, id=549, 173.14688pt x 104.64093pt>
+ [5] [6] [7] [8] [9]
+[10] [11] [12] [13] [14]
+<Test1_Validation.png, id=603, 173.14688pt x 104.64093pt>
 File: Test1_Validation.png Graphic file (type png)
 <use Test1_Validation.png>
-Package pdftex.def Info: Test1_Validation.png  used on input line 490.
+Package pdftex.def Info: Test1_Validation.png  used on input line 498.
 (pdftex.def)             Requested size: 184.37119pt x 111.42657pt.
  [15 <./Test1_Validation.png>]
 \pydata@fh@0=\write8
 \openout8 = `_28A7E2D07553A70B039BB585895E0BF0.data.minted'.
 
-runsystem(latexminted config  --timestamp 20261217191935 28A7E2D07553A70B039BB5
-85895E0BF0)...executed safely (allowed).
+runsystem(latexminted config  --timestamp 20261217225612 28A7E2D07553A70B039BB5
+85895E0BF0)...executed.
 
 
 (./_28A7E2D07553A70B039BB585895E0BF0.config.minted)
-runsystem(latexminted cleanconfig  --timestamp 20261217191935 28A7E2D07553A70B0
-39BB585895E0BF0)...executed safely (allowed).
+runsystem(latexminted cleanconfig  --timestamp 20261217225612 28A7E2D07553A70B0
+39BB585895E0BF0)...executed.
 
 
 (./_minted/default.style.minted)
@@ -1749,108 +1629,85 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
 (Font)              scaled to size 10.0pt on input line 2.
-)
+) [16{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}]
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 521.
+(Font)              scaled to size 10.95pt on input line 529.
 
-(./_minted/BA0B349F0857E9E15AD21B70E3186224.highlight.minted [16{/usr/share/tex
-mf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}])
-<F=Ku_CSTKvadrat.png, id=584, 333.49594pt x 264.99pt>
+(./_minted/BA0B349F0857E9E15AD21B70E3186224.highlight.minted)
+<kvadrat_skitse.png, id=636, 237.88875pt x 254.9525pt>
+File: kvadrat_skitse.png Graphic file (type png)
+<use kvadrat_skitse.png>
+Package pdftex.def Info: kvadrat_skitse.png  used on input line 540.
+(pdftex.def)             Requested size: 115.23375pt x 123.50008pt.
+<F=Ku_CSTKvadrat.png, id=637, 333.49594pt x 264.99pt>
 File: F=Ku_CSTKvadrat.png Graphic file (type png)
 <use F=Ku_CSTKvadrat.png>
-Package pdftex.def Info: F=Ku_CSTKvadrat.png  used on input line 532.
+Package pdftex.def Info: F=Ku_CSTKvadrat.png  used on input line 547.
 (pdftex.def)             Requested size: 276.58273pt x 219.76778pt.
- [17 <./F=Ku_CSTKvadrat.png>] [18]
-<Skitse_af_beslag.jpg, id=610, 873.2625pt x 816.04875pt>
+ [17 <./kvadrat_skitse.png (PNG copy)> <./F=Ku_CSTKvadrat.png>] [18]
+<Skitse_af_beslag.jpg, id=668, 873.2625pt x 816.04875pt>
 File: Skitse_af_beslag.jpg Graphic file (type jpg)
 <use Skitse_af_beslag.jpg>
-Package pdftex.def Info: Skitse_af_beslag.jpg  used on input line 580.
+Package pdftex.def Info: Skitse_af_beslag.jpg  used on input line 595.
 (pdftex.def)             Requested size: 253.50613pt x 236.89711pt.
-<eksperiment/opstilling_1.jpg, id=611, 1204.5pt x 1606.0pt>
+<eksperiment/opstilling_1.jpg, id=669, 1204.5pt x 1606.0pt>
 File: eksperiment/opstilling_1.jpg Graphic file (type jpg)
 <use eksperiment/opstilling_1.jpg>
-Package pdftex.def Info: eksperiment/opstilling_1.jpg  used on input line 584.
+Package pdftex.def Info: eksperiment/opstilling_1.jpg  used on input line 599.
 (pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
-<eksperiment/opstilling_2.jpg, id=612, 1204.5pt x 1606.0pt>
+<eksperiment/opstilling_2.jpg, id=670, 1204.5pt x 1606.0pt>
 File: eksperiment/opstilling_2.jpg Graphic file (type jpg)
 <use eksperiment/opstilling_2.jpg>
-Package pdftex.def Info: eksperiment/opstilling_2.jpg  used on input line 585.
+Package pdftex.def Info: eksperiment/opstilling_2.jpg  used on input line 600.
 (pdftex.def)             Requested size: 221.24683pt x 294.99788pt.
  [19 <./Skitse_af_beslag.jpg>] [20 <./eksperiment/opstilling_1.jpg> <./eksperim
-ent/opstilling_2.jpg>] [21]
-<Simulering_tegning.png, id=636, 387.4475pt x 461.725pt>
+ent/opstilling_2.jpg>]
+[21]
+<Simulering_tegning.png, id=695, 1202.4925pt x 532.99126pt>
 File: Simulering_tegning.png Graphic file (type png)
 <use Simulering_tegning.png>
-Package pdftex.def Info: Simulering_tegning.png  used on input line 656.
-(pdftex.def)             Requested size: 297.2536pt x 354.24005pt.
- [22 <./Simulering_tegning.png>]
-
-LaTeX Warning: Citation 'simscaleDeflection' on page 23 undefined on input line
- 690.
-
-[23] [24]
-Underfull \hbox (badness 1147) in paragraph at lines 738--738
+Package pdftex.def Info: Simulering_tegning.png  used on input line 671.
+(pdftex.def)             Requested size: 368.75049pt x 163.4445pt.
+ [22 <./Simulering_tegning.png (PNG copy)>] [23] [24]
+Underfull \hbox (badness 1147) in paragraph at lines 753--753
 []|\T1/ppl/m/n/10.95 (+20) Afstand $\OML/zplm/m/it/10.95 L$ \T1/ppl/m/n/10.95 (
 +20) til klem-
  []
 
-[25] [26] [27]
+[25] [26] [27] [28] [29] [30] [31]
 
-LaTeX Warning: Citation 'WhatFEAFinite' on page 28 undefined on input line 785.
-
-
-[28]
-
-LaTeX Warning: Citation 'bathe2094lec10' on page 29 undefined on input line 790
-.
+Package biblatex Warning: No driver for 'video'.
+(biblatex)                Using fallback driver on input line 838.
 
 
-LaTeX Warning: Citation 'MassSpringDamper' on page 29 undefined on input line 7
-98.
-
-
-LaTeX Warning: Citation 'SoftbodiesRapier' on page 29 undefined on input line 7
-98.
-
-[29]
-
-LaTeX Warning: Citation 'sandiaDynamics' on page 30 undefined on input line 801
-.
-
-
-LaTeX Warning: Citation 'songImplicitIntegration' on page 30 undefined on input
- line 801.
-
-
-LaTeX Warning: Citation 'inverseDeformationFEniCS' on page 30 undefined on inpu
-t line 806.
-
-[30] [31]
-
-LaTeX Warning: Empty bibliography on input line 823.
-
-
-Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 828.
-
-
-Underfull \hbox (badness 3291) in paragraph at lines 836--837
-[]\T1/ppl/m/n/10.95 (+20) Siemens; Fi-nit ele-men-t-a-na-ly-se https://www.siem
-ens.com/da-dk/technology/finite-
+Overfull \hbox (10.67288pt too wide) in paragraph at lines 839--839
+[][]\T1/ppl/m/it/10.95 (-20) Mass, Spring, and Dam-per Dy-na-mi-cs \T1/ppl/m/n/
+10.95 (-20) (2026). Ro-bot Squir-rel. \T1/ppl/m/sc/10.95 (-20) url\T1/ppl/m/n/1
+0.95 (-20) : [][]$\T1/zi4/m/n/10.95 https : / / robotsquirrelproductions .
  []
 
-[32] (./_minted/235846A1D6D024ECB948A62AA56CDE5E.highlight.minted
+[32]
+
+Package biblatex Warning: No driver for 'video'.
+(biblatex)                Using fallback driver on input line 838.
+
+[33]
+
+Package hyperref Warning: The anchor of a bookmark and its parent's must not
+(hyperref)                be the same. Added a new anchor on input line 843.
+
+(./_minted/92671682EFF74FFCF9E81736C3903765.highlight.minted
 
 LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
-(Font)              using `T1/zi4/m/n' instead on input line 19.
+(Font)              using `T1/zi4/m/n' instead on input line 21.
 
 LaTeX Font Info:    Font shape `T1/zi4/m/it' will be
-(Font)              scaled to size 10.0pt on input line 19.
+(Font)              scaled to size 10.0pt on input line 21.
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 6.0pt on input line 19.
-[33] [34] [35] [36] [37] [38] [39] [40]
+(Font)              scaled to size 6.0pt on input line 21.
+[34] [35] [36] [37] [38] [39] [40] [41]
 LaTeX Font Info:    Trying to load font information for TS1+zi4 on input line 3
-84.
+98.
 
 (/usr/share/texmf-dist/tex/latex/inconsolata/ts1zi4.fd
 File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
@@ -1858,18 +1715,18 @@ File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
 
 LaTeX Font Warning: Font shape `TS1/zi4/m/it' undefined
 (Font)              using `TS1/zi4/m/n' instead
-(Font)              for symbol `textquotesingle' on input line 384.
+(Font)              for symbol `textquotesingle' on input line 398.
 
 LaTeX Font Info:    Font shape `TS1/zi4/m/n' will be
-(Font)              scaled to size 10.0pt on input line 384.
+(Font)              scaled to size 10.0pt on input line 398.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TS1/zi4/m/it' will be
-(Font)              scaled to size 10.0pt on input line 384.
-[41{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [42]
-[43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]) [55] (./SOP.aux)
+(Font)              scaled to size 10.0pt on input line 398.
+[42{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [43]
+[44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55]) [56] (./SOP.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1878,26 +1735,18 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `SOP.out' has not changed.
-(rerunfilecheck)             Checksum: 490D9B8EFAC0EEAB78693DBACD1872DB;14107.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                SOP
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: F6AEE3F5CF40C86D12CA1512390BF850;13939.
 Package logreq Info: Writing requests to 'SOP.run.xml'.
 \openout1 = `SOP.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 46236 strings out of 468904
- 951432 string characters out of 5454205
- 1907286 words of memory out of 5000000
- 73448 multiletter control sequences out of 15000+600000
- 739020 words of font info for 545 fonts, out of 8000000 for 9000
+ 46510 strings out of 468904
+ 958745 string characters out of 5454205
+ 1909493 words of memory out of 5000000
+ 73623 multiletter control sequences out of 15000+600000
+ 746439 words of font info for 595 fonts, out of 8000000 for 9000
  350 hyphenation exceptions out of 8191
  84i,17n,117p,1421b,2834s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb></
@@ -1912,10 +1761,10 @@ helvetic/uhvr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb
 ></usr/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texmf-d
 ist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
 palatino/uplri8a.pfb>
-Output written on SOP.pdf (58 pages, 2491091 bytes).
+Output written on SOP.pdf (59 pages, 2620557 bytes).
 PDF statistics:
- 933 PDF objects out of 1000 (max. 8388607)
- 814 compressed objects within 9 object streams
- 207 named destinations out of 1000 (max. 500000)
- 138991 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 1052 PDF objects out of 1200 (max. 8388607)
+ 930 compressed objects within 10 object streams
+ 235 named destinations out of 1000 (max. 500000)
+ 147180 words of extra memory for PDF output out of 154059 (max. 10000000)
 

@@ -1,0 +1,784 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{37IntroductionStress}{online}{}{}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{(37) {{An Introduction}} to {{Stress}} and {{Strain}} - {{YouTube}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=3
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=aQf6Q8t1FQE&list=PLEYqyyrm-hQ1kTm4Ce5uQzsHG89fXsIa5&index=3
+      \endverb
+    \endentry
+    \entry{atlassianWhatMinimumViable}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8fd8cd0b6d2cfda939a8ef257e60192}{%
+           family={Atlassian},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Atlassian}%
+      }
+      \strng{namehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{bibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorbibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authornamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{langid}{english}
+      \field{shorttitle}{What Is a {{Minimum Viable Product}} ({{MVP}})?}
+      \field{title}{What Is a {{Minimum Viable Product}} ({{MVP}})? {{How}} to {{Get Started}}}
+      \field{urlday}{11}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.atlassian.com/agile/product-management/minimum-viable-product
+      \endverb
+      \verb{url}
+      \verb https://www.atlassian.com/agile/product-management/minimum-viable-product
+      \endverb
+    \endentry
+    \entry{bathe2094lec10}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3e7be86cceb8ca7637838d291658582b}{%
+           family={Bathe},
+           familyi={B\bibinitperiod},
+           given={K.\bibnamedelimi J.},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {MIT OpenCourseWare}%
+      }
+      \strng{namehash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{fullhash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{fullhashraw}{3e7be86cceb8ca7637838d291658582b}
+      \strng{bibnamehash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{authorbibnamehash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{authornamehash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{authorfullhash}{3e7be86cceb8ca7637838d291658582b}
+      \strng{authorfullhashraw}{3e7be86cceb8ca7637838d291658582b}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Lecture 10: F.E. large deformation/general nonlinear analysis (2.094)}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ocw.mit.edu/courses/2-094-finite-element-analysis-of-solids-and-fluids-ii-spring-2011/a91eeaeb34cfd911cef4027a3bea6b05_MIT2_094S11_lec10.pdf
+      \endverb
+      \verb{url}
+      \verb https://ocw.mit.edu/courses/2-094-finite-element-analysis-of-solids-and-fluids-ii-spring-2011/a91eeaeb34cfd911cef4027a3bea6b05_MIT2_094S11_lec10.pdf
+      \endverb
+    \endentry
+    \entry{beckerBuiltFiniteElementSolver2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3b83bb84fa0fd0451285e8122886ab23}{%
+           family={Becker},
+           familyi={B\bibinitperiod},
+           given={Ralf},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {The Pythoneers}%
+      }
+      \strng{namehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{fullhash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{fullhashraw}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{bibnamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorbibnamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authornamehash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorfullhash}{3b83bb84fa0fd0451285e8122886ab23}
+      \strng{authorfullhashraw}{3b83bb84fa0fd0451285e8122886ab23}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{17}
+      \field{hour}{5}
+      \field{langid}{english}
+      \field{minute}{2}
+      \field{month}{8}
+      \field{second}{44}
+      \field{title}{I {{Built}} a {{Finite-Element Solver With Nothing}} to {{Hide}}}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://medium.com/@ratwolf/i-built-a-finite-element-solver-with-nothing-to-hide-97e0ba4fdd10
+      \endverb
+      \verb{url}
+      \verb https://medium.com/@ratwolf/i-built-a-finite-element-solver-with-nothing-to-hide-97e0ba4fdd10
+      \endverb
+    \endentry
+    \entry{sandiaDynamics}{online}{}{}
+      \list{organization}{1}{%
+        {Sandia National Laboratories}%
+      }
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{Dynamics (Sierra/SM Theory Manual)}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.sandia.gov/files/sierra/SM_Theory_5_30/main/dynamics.html
+      \endverb
+      \verb{url}
+      \verb https://www.sandia.gov/files/sierra/SM_Theory_5_30/main/dynamics.html
+      \endverb
+    \endentry
+    \entry{mfgrobotsS250GD}{online}{}{}
+      \list{organization}{1}{%
+        {MFG Robots}%
+      }
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{{{EN 10326 S250GD Cold Rolled Structural Steel}}}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.mfgrobots.com/Article/material/metal/38590.html
+      \endverb
+      \verb{url}
+      \verb https://www.mfgrobots.com/Article/material/metal/38590.html
+      \endverb
+    \endentry
+    \entry{eucsydMatematikA2025}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=66686dfc3e2a522dae59512a0da6c579}{%
+           family={{EUC Syd}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{fullhash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{fullhashraw}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{bibnamehash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{authorbibnamehash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{authornamehash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{authorfullhash}{66686dfc3e2a522dae59512a0da6c579}
+      \strng{authorfullhashraw}{66686dfc3e2a522dae59512a0da6c579}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{6}
+      \field{title}{Undervisningsbeskrivelse, Matematik A, htx}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.eucsyd.dk/media/62814485/matematik-a.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.eucsyd.dk/media/62814485/matematik-a.pdf
+      \endverb
+    \endentry
+    \entry{r12engineeringFiniteElementAnalysis2022}{video}{}{}
+      \name{namea}{1}{}{%
+        {{hash=fd083e3f81b03e7faaabd157b55edfa1}{%
+           family={{R12 Engineering}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{nameabibnamehash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameanamehash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameafullhash}{fd083e3f81b03e7faaabd157b55edfa1}
+      \strng{nameafullhashraw}{fd083e3f81b03e7faaabd157b55edfa1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{entrysubtype}{video}
+      \field{nameatype}{collaborator}
+      \field{title}{Finite {{Element Analysis}} - {{Obtain}} the {{Global Stiffness Matrix}} of the {{Assemblage}} by {{Superimposing}}}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=IMRMRBr-saQ
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=IMRMRBr-saQ
+      \endverb
+    \endentry
+    \entry{FiniteElementmetoden2024}{online}{}{}
+      \list{organization}{1}{%
+        {Lex}%
+      }
+      \field{sortinit}{f}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{day}{19}
+      \field{langid}{danish}
+      \field{month}{4}
+      \field{title}{finite element-metoden}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://lex.dk/finite_element-metoden
+      \endverb
+      \verb{url}
+      \verb https://lex.dk/finite_element-metoden
+      \endverb
+    \endentry
+    \entry{HowFiniteElement}{online}{}{}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{How a {{Finite Element Solver Is Built}} ({{From Scratch}}) - {{YouTube}}}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=CRTjwda0KAc&t=27s
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=CRTjwda0KAc&t=27s
+      \endverb
+    \endentry
+    \entry{DecompositionSystemLinear}{online}{}{}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{note}{Section: Engineering Mathematics}
+      \field{title}{{LU} Decomposition of a System of Linear Equations}
+      \field{titleaddon}{{GeeksforGeeks}}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.geeksforgeeks.org/engineering-mathematics/l-u-decomposition-system-linear-equations/
+      \endverb
+      \verb{url}
+      \verb https://www.geeksforgeeks.org/engineering-mathematics/l-u-decomposition-system-linear-equations/
+      \endverb
+    \endentry
+    \entry{MassSpringDamper}{online}{}{}
+      \list{organization}{1}{%
+        {Robot Squirrel}%
+      }
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{langid}{american}
+      \field{title}{Mass, {{Spring}}, and {{Damper Dynamics}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/
+      \endverb
+      \verb{url}
+      \verb https://robotsquirrelproductions.com/mass-spring-and-damper-dynamics/
+      \endverb
+    \endentry
+    \entry{inverseDeformationFEniCS}{online}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=0d4948f76d252b9ccce25b83ef33decc}{%
+           family={Mazier},
+           familyi={M\bibinitperiod},
+           given={Arnaud},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5daf66a5d52aa334676630ba5d6bfdab}{%
+           family={Bilger},
+           familyi={B\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a23b2fd11c1e807a8145b9e13133ea7c}{%
+           family={Forte},
+           familyi={F\bibinitperiod},
+           given={Antonio\bibnamedelima E.},
+           giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b914e0f07895802f14a867ba027125d5}{%
+           family={Peterlik},
+           familyi={P\bibinitperiod},
+           given={Igor},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e908dd135c493940a4246f3a9271e82e}{%
+           family={Hale},
+           familyi={H\bibinitperiod},
+           given={Jack\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a6105a6431a5d62dc6519e53d78a0c09}{%
+           family={Bordas},
+           familyi={B\bibinitperiod},
+           given={Stéphane\bibnamedelimb P.\bibnamedelimi A.},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {arXiv:2102.13455}%
+      }
+      \strng{namehash}{97f5798b3634a66e5a6761bd0286a036}
+      \strng{fullhash}{2d90e964610962adbd4cad4689181c2c}
+      \strng{fullhashraw}{2d90e964610962adbd4cad4689181c2c}
+      \strng{bibnamehash}{97f5798b3634a66e5a6761bd0286a036}
+      \strng{authorbibnamehash}{97f5798b3634a66e5a6761bd0286a036}
+      \strng{authornamehash}{97f5798b3634a66e5a6761bd0286a036}
+      \strng{authorfullhash}{2d90e964610962adbd4cad4689181c2c}
+      \strng{authorfullhashraw}{2d90e964610962adbd4cad4689181c2c}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Inverse deformation analysis: an experimental and numerical assessment using the FEniCS Project}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://arxiv.org/pdf/2102.13455
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/pdf/2102.13455
+      \endverb
+    \endentry
+    \entry{ansysNewtonRaphson}{online}{}{}
+      \list{organization}{1}{%
+        {Ansys, Mechanical APDL Theory Reference}%
+      }
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{Newton-Raphson Procedure}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_thry/thy_tool10.html
+      \endverb
+      \verb{url}
+      \verb https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_thry/thy_tool10.html
+      \endverb
+    \endentry
+    \entry{teamPartialVsOrdinary2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3c0262faf2c32085b809f93554011216}{%
+           family={{ODESolver Team}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ODE Solver}%
+      }
+      \strng{namehash}{3c0262faf2c32085b809f93554011216}
+      \strng{fullhash}{3c0262faf2c32085b809f93554011216}
+      \strng{fullhashraw}{3c0262faf2c32085b809f93554011216}
+      \strng{bibnamehash}{3c0262faf2c32085b809f93554011216}
+      \strng{authorbibnamehash}{3c0262faf2c32085b809f93554011216}
+      \strng{authornamehash}{3c0262faf2c32085b809f93554011216}
+      \strng{authorfullhash}{3c0262faf2c32085b809f93554011216}
+      \strng{authorfullhashraw}{3c0262faf2c32085b809f93554011216}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{21}
+      \field{hour}{20}
+      \field{langid}{american}
+      \field{minute}{58}
+      \field{month}{8}
+      \field{second}{21}
+      \field{timezone}{Z}
+      \field{title}{Partial vs {{Ordinary Differential Equations Explained}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://odesolver.com/blog/differential-equations/partial-vs-ordinary-differential-equations/
+      \endverb
+      \verb{url}
+      \verb https://odesolver.com/blog/differential-equations/partial-vs-ordinary-differential-equations/
+      \endverb
+    \endentry
+    \entry{smalleyWhatTestDrivenDevelopment2025}{online}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d08dfe1fb1123075ed9c0b177fdef575}{%
+           family={Smalley},
+           familyi={S\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3b5544c6fcb4ce92baf766c91f5d2508}{%
+           family={Schneider},
+           familyi={S\bibinitperiod},
+           given={Josh},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{dce2ce93a70206d45505af01198fca48}
+      \strng{fullhash}{dce2ce93a70206d45505af01198fca48}
+      \strng{fullhashraw}{dce2ce93a70206d45505af01198fca48}
+      \strng{bibnamehash}{dce2ce93a70206d45505af01198fca48}
+      \strng{authorbibnamehash}{dce2ce93a70206d45505af01198fca48}
+      \strng{authornamehash}{dce2ce93a70206d45505af01198fca48}
+      \strng{authorfullhash}{dce2ce93a70206d45505af01198fca48}
+      \strng{authorfullhashraw}{dce2ce93a70206d45505af01198fca48}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{3}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{shorttitle}{What Is {{Test-Driven Development}} ({{TDD}})?}
+      \field{title}{What Is {{Test-Driven Development}} ({{TDD}})? | {{IBM}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ibm.com/think/topics/test-driven-development
+      \endverb
+      \verb{url}
+      \verb https://www.ibm.com/think/topics/test-driven-development
+      \endverb
+    \endentry
+    \entry{SoftbodiesRapier}{online}{}{}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{Soft-Bodies | {{Rapier}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://rapier.rs/docs/user_guides/python/soft_bodies/
+      \endverb
+      \verb{url}
+      \verb https://rapier.rs/docs/user_guides/python/soft_bodies/
+      \endverb
+    \endentry
+    \entry{songImplicitIntegration}{online}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d36f2a32a6f14d5bffe4ac892a27382d}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=98868d577827ebcc2355dc94eedbd310}{%
+           family={Eisenträger},
+           familyi={E\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {arXiv:2103.12282}%
+      }
+      \strng{namehash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{fullhash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{fullhashraw}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{bibnamehash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{authorbibnamehash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{authornamehash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{authorfullhash}{fd50701df14295d9abe5746aa1b04f29}
+      \strng{authorfullhashraw}{fd50701df14295d9abe5746aa1b04f29}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{High-order implicit time integration scheme based on Padé expansions}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://arxiv.org/pdf/2103.12282
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/pdf/2103.12282
+      \endverb
+    \endentry
+    \entry{PrincipleMinimumPotential}{online}{}{}
+      \list{organization}{1}{%
+        {Bohrium}%
+      }
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{langid}{american}
+      \field{title}{The {{Principle}} of {{Minimum Potential Energy}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.bohrium.com/en/sciencepedia/feynman/keyword/minimum_potential_energy
+      \endverb
+      \verb{url}
+      \verb https://www.bohrium.com/en/sciencepedia/feynman/keyword/minimum_potential_energy
+      \endverb
+    \endentry
+    \entry{theefficientengineerUnderstandingFiniteElement2021}{video}{}{}
+      \name{namea}{1}{}{%
+        {{hash=ca619297d3a0d5f9d330d2a0db67db3d}{%
+           family={{The Efficient Engineer}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{nameabibnamehash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameanamehash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameafullhash}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \strng{nameafullhashraw}{ca619297d3a0d5f9d330d2a0db67db3d}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{day}{27}
+      \field{entrysubtype}{video}
+      \field{month}{4}
+      \field{nameatype}{collaborator}
+      \field{title}{Understanding the {{Finite Element Method}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.youtube.com/watch?v=GHjopp47vvQ
+      \endverb
+      \verb{url}
+      \verb https://www.youtube.com/watch?v=GHjopp47vvQ
+      \endverb
+    \endentry
+    \entry{WhatAreBoundary}{online}{}{}
+      \list{organization}{1}{%
+        {SimScale}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{shorttitle}
+      \field{langid}{american}
+      \field{shorttitle}{What {{Are Boundary Conditions}}?}
+      \field{title}{What {{Are Boundary Conditions}}? {{Numerics Background}}}
+      \field{urlday}{9}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.simscale.com/docs/simwiki/numerics-background/what-are-boundary-conditions/
+      \endverb
+      \verb{url}
+      \verb https://www.simscale.com/docs/simwiki/numerics-background/what-are-boundary-conditions/
+      \endverb
+    \endentry
+    \entry{simscaleDeflection}{online}{}{}
+      \list{organization}{1}{%
+        {SimScale}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{title}{What Is Deflection in Engineering?}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-deflection/
+      \endverb
+      \verb{url}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-deflection/
+      \endverb
+    \endentry
+    \entry{WhatFEAFinite}{online}{}{}
+      \list{organization}{1}{%
+        {SimScale}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{shorttitle}
+      \field{langid}{american}
+      \field{shorttitle}{What {{Is FEA}} | {{Finite Element Analysis}}?}
+      \field{title}{What {{Is FEA}} | {{Finite Element Analysis}}? {{Documentation}}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-fea-finite-element-analysis/
+      \endverb
+      \verb{url}
+      \verb https://www.simscale.com/docs/simwiki/fea-finite-element-analysis/what-is-fea-finite-element-analysis/
+      \endverb
+    \endentry
+    \entry{WhatDifferencePlane}{online}{}{}
+      \list{organization}{1}{%
+        {COMSOL}%
+      }
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{What {{Is}} the {{Difference Between Plane Stress}} and {{Plane Strain}}?}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain
+      \endverb
+      \verb{url}
+      \verb https://www.comsol.com/blogs/what-is-the-difference-between-plane-stress-and-plane-strain
+      \endverb
+    \endentry
+    \entry{wierzbickiYield}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=18d5c6788895b5d7a1b1ab623748193c}{%
+           family={Wierzbicki},
+           familyi={W\bibinitperiod},
+           given={Tomasz},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {LibreTexts, Structural Mechanics}%
+      }
+      \strng{namehash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{fullhash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{fullhashraw}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{bibnamehash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{authorbibnamehash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{authornamehash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{authorfullhash}{18d5c6788895b5d7a1b1ab623748193c}
+      \strng{authorfullhashraw}{18d5c6788895b5d7a1b1ab623748193c}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Yield Condition}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics_(Wierzbicki)/11%3A_Fundamental_Concepts_in_Structural_Plasticity/11.04%3A_Yield_Condition
+      \endverb
+      \verb{url}
+      \verb https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics_(Wierzbicki)/11%3A_Fundamental_Concepts_in_Structural_Plasticity/11.04%3A_Yield_Condition
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
