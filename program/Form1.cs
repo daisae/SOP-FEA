@@ -9,11 +9,22 @@ namespace SOP_FEA
 
     public partial class Form1 : Form
     {
+        private Button btnTest = new Button();
+        private Button btnSim = new Button();
+        private Button btnKonv = new Button();
+        private Label label1 = new Label();
+        private DataGridView dgv = new DataGridView();
+        private Panel pnl = new Panel();
+        private Simulering? sim;   // Seneste simulering, null før første tryk på Simuler forsøg.
+
         public Form1()
         {
             InitializeComponent();
 
-            btn.Click += (s, e) =>
+            btnTest.Text = "Kør tests";
+            btnTest.Location = new Point(25, 25);
+            btnTest.Size = new Size(150, 25);
+            btnTest.Click += (s, e) =>
             {
 
                 /*
@@ -33,45 +44,104 @@ namespace SOP_FEA
                 */
 
                 Test.Test_alle();
-                
+                label1.Text = "Alle tests bestået";
             };
+
+            // Simulerer forsøget med 20 kg og sammenligner med målingerne.
+            btnSim.Text = "Simuler forsøg";
+            btnSim.Location = new Point(25, 50);
+            btnSim.Size = new Size(150, 25);
+            btnSim.Click += (s, e) =>
+            {
+                int nt = 6; // Elementer gennem tykkelsen. 8 tager lidt tid, 12 er for tungt med tætte matricer.
+                Cursor = Cursors.WaitCursor;
+                label1.Text = "Beregner...";
+                label1.Refresh();
+
+                sim = Forsøg.Beregn(nt);
+                TabelTilGridview(dgv, Forsøg.Kolonner, Forsøg.Rækker(sim));
+                label1.Text = $"{sim.Mesh.Noder.Count} noder, {sim.Mesh.Elementer.Count} trekanter";
+                pnl.Invalidate();
+                Cursor = Cursors.Default;
+            };
+
+            // Konverger: samme forsøg ved forskellig finhed af nettet.
+            btnKonv.Text = "Konverger";
+            btnKonv.Location = new Point(25, 75);
+            btnKonv.Size = new Size(150, 25);
+            btnKonv.Click += (s, e) =>
+            {
+                Cursor = Cursors.WaitCursor;
+                double F = 20 * Forsøg.g; // 20 kg
+                string[] kolonner = { "nt", "noder", "trekanter", "uy [mm]" };
+                var rækker = new List<string[]>();
+
+                foreach (int nt in new int[] { 2, 4, 6, 8 })
+                {
+                    label1.Text = $"nt = {nt} ...";
+                    label1.Refresh();
+
+                    Simulering r = Forsøg.Beregn(nt);
+                    rækker.Add(new string[] { nt.ToString(), r.Mesh.Noder.Count.ToString(), r.Mesh.Elementer.Count.ToString(), r.Uy(F).ToString("G4") });
+
+                    // Tabellen opdateres undervejs.
+                    TabelTilGridview(dgv, kolonner, rækker);
+                    dgv.Refresh();
+                }
+                label1.Text = "Konverger færdig";
+                Cursor = Cursors.Default;
+            };
+
+            // Tegneflade: nettet farvet efter von Mises ved 20 kg.
+            pnl.Location = new Point(625, 25);
+            pnl.Size = new Size(550, 450);
+            pnl.BackColor = Color.White;
+            pnl.Paint += (s, e) =>
+            {
+                if (sim == null) return;
+                double F = 20 * Forsøg.g;
+                // Forskydningerne er under 1 mm, så de forstørres.
+                CstBeregn.TegnMesh(e.Graphics, sim.Mesh, sim.U1 * F, 30.0, Test.S250GD.sigY, pnl.ClientSize);
+            };
+
+            dgv.Location = new Point(200, 25);
+            dgv.Size = new Size(400, 250);
+
+            label1.Location = new Point(25, 125);
+            label1.AutoSize = true;
+
+            Controls.Add(btnTest);
+            Controls.Add(btnSim);
+            Controls.Add(btnKonv);
+            Controls.Add(label1);
+            Controls.Add(dgv);
+            Controls.Add(pnl);
         }
 
-        /* Vis vilkårlig matrix i DataGridView (dgv) 
-           Metoden er ikke brugt da 'lbl.Text = matrix.ToString();' alligevel så bedre ud, samt gav mere information. (Skulle have hold sig mere til TDD...) At anvende den ville være fejlslutningen om sunkne omkostninger.
-        
-        private void MatrixToGridview(DataGridView g, Matrix<double> m)
+        // Viser en tabel i DataGridView (dgv). Samme som MatrixToGridview, men med tekst i stedet for Matrix.
+        private void TabelTilGridview(DataGridView g, string[] kolonner, List<string[]> rækker)
         {
-            //Fjerner evt. forrige matrix.
+            //Fjerner evt. forrige tabel.
             g.Rows.Clear();
             g.Columns.Clear();
 
             g.AllowUserToAddRows = false;
             g.ReadOnly = true;
-            g.RowHeadersVisible = true;
+            g.RowHeadersVisible = false;
             g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             g.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
-            for (int c = 0; c < m.ColumnCount; c++)
+            for (int c = 0; c < kolonner.Length; c++)
             {
-                g.Columns.Add($"col{c}", $"{c + 1}");
+                g.Columns.Add($"col{c}", kolonner[c]);
             }
 
-            for (int r = 0; r < m.RowCount; r++)
+            for (int r = 0; r < rækker.Count; r++)
             {
-
-                var rowVal = new object[m.ColumnCount];
-                for (int c = 0; c < m.ColumnCount; c++)
-                {
-                    // Anvender general 4 formatet for videnskabelig notation.
-                    rowVal[c] = m[r, c].ToString("G4"); ;
-                }
-                int rowIndex = g.Rows.Add(rowVal);
-                g.Rows[rowIndex].HeaderCell.Value = $"{r + 1}";
+                g.Rows.Add(rækker[r]);
             }
         }
-        */
     }
 
     // Test 1:
@@ -148,7 +218,7 @@ namespace SOP_FEA
 
         // S250GD (lavkulstål). Kilde: https://www.mfgrobots.com/Article/material/metal/38590.html
         // Youngs modul er opgivet som 200-215 GPa. Der vælges 200 GPa.
-        private static Materiale S250GD = new Materiale(
+        public static Materiale S250GD = new Materiale(
             navn: "EN 10326 S250GD Cold Rolled Structural Steel – High-Grade, Low Carbon Steel",
             E: 200e9,
             nu: 0.29,
@@ -172,6 +242,10 @@ namespace SOP_FEA
             Test8_Træk();
             Test9_Spænding();
             Test10_Farve();
+            Test11_Linjer();
+            Test12_Vinkelbeslag();
+            Test13_Last();
+            Test14_Ligevægt();
 
         }
 
@@ -262,6 +336,15 @@ namespace SOP_FEA
             Tjek(Math.Abs(ke[0, 0] - 0.75) < 1e-9, $"Test 6: Ke[0,0] skal være 0.75, {ke}");
             Tjek(Math.Abs(ke[2, 2] - 0.5) < 1e-9, $"Test 6: Ke[2,2] skal være 0.5, {ke}");
 
+            // Test 6b: Dybden indgår i Ke. Dybde 2 giver Ke[0,0] = 1.5.
+            var cst2 = new CST(0, 0, 1, 2, 2.0, 1.0, 0.0);
+            Matrix<double> ke2 = CstBeregn.Ke(n1, n2, n3, cst2);
+            Tjek(Math.Abs(ke2[0, 0] - 1.5) < 1e-9, $"Test 6b: Ke[0,0] skal være 1.5, {ke2[0, 0]}");
+
+            // Stivlegemetest: flyttes alle noder 1 i x, må der ikke opstå kræfter.
+            var u = DenseVector.OfArray(new double[] { 1, 0, 1, 0, 1, 0 });
+            Tjek((ke * u).L2Norm() < 1e-9, "Test 6: Stivlegemebevægelse giver kræfter");
+
         }
 
         // Nyt testlegeme; 2 CST sat sammen til et kvadrat
@@ -331,8 +414,7 @@ namespace SOP_FEA
             Tjek(Math.Abs(u[mesh.FetchDofX(2)] - 1.0) < 1e-9, $"Test 8: ux node 2 skal være 1, {u[mesh.FetchDofX(2)]}");
             Tjek(Math.Abs(u[mesh.FetchDofY(2)] + 0.3) < 1e-9, $"Test 8: uy node 2 skal være -0.3, {u[mesh.FetchDofY(2)]}");
 
-            // Printer bare formelen drejet 90grader
-            MessageBox.Show($"{F.ToRowMatrix()} \r\n = \r\n {K.Transpose()} \r\n {u.ToRowMatrix()}");
+            // Printede F = Ku i en MessageBox. Fjernet, så matricen ikke vises ved hver test.
         }
 
         // Test 9 Red: Spænding i hvert element ved brug af von Mises.
@@ -360,6 +442,74 @@ namespace SOP_FEA
             Color max = CstBeregn.Spektrum(1.0);
             Tjek(lav.R == 0 && lav.G == 0 && lav.B == 255, $"Test 10: 0 skal være blå, {lav}");
             Tjek(max.R == 255 && max.G == 0 && max.B == 0, $"Test 10: 1 skal være rød, {max}");
+        }
+
+        // Test 11 Red: Gitterlinjer. {0, 3, 10} med antal {2, 7} => 0, 1.5, 3, 4, ..., 10 (10 punkter).
+        public static void Test11_Linjer()
+        {
+            double[] l = CstBeregn.Linjer(new double[] { 0, 3, 10 }, new int[] { 2, 7 });
+            Tjek(l.Length == 10, $"Test 11: skal have 10 punkter, {l.Length}");
+            Tjek(Math.Abs(l[1] - 1.5) < 1e-12, $"Test 11: l[1] skal være 1.5, {l[1]}");
+            Tjek(Math.Abs(l[2] - 3.0) < 1e-12, $"Test 11: l[2] skal være 3, {l[2]}");
+            Tjek(Math.Abs(l[9] - 10.0) < 1e-12, $"Test 11: l[9] skal være 10, {l[9]}");
+        }
+
+        // Test 12 Red: Arealet er uafhængigt af nettet. Håndregnet: 3*70 + 67*3 = 411 mm^2 = 4.11e-4 m^2
+        public static void Test12_Vinkelbeslag()
+        {
+            foreach (int nt in new int[] { 2, 4, 8 })
+            {
+                Mesh m = CstBeregn.Vinkelbeslag(nt, 47.5, 23.0, 0.055, S250GD.E, S250GD.nu);
+                double sum = 0;
+                foreach (CST c in m.Elementer)
+                    sum += CstBeregn.Areal(m.FetchNode(c.N1Id), m.FetchNode(c.N2Id), m.FetchNode(c.N3Id));
+                Tjek(Math.Abs(sum - 4.11e-4) < 1e-10, $"Test 12: nt = {nt}, samlet areal skal være 4.11e-4, {sum}");
+            }
+        }
+
+        // Test 13 Red: Lasten fordeles under klemmen. Summen er F nedad og 0 i x.
+        public static void Test13_Last()
+        {
+            Mesh m = CstBeregn.Vinkelbeslag(4, 47.5, 23.0, 0.055, S250GD.E, S250GD.nu);
+            Vector<double> f = CstBeregn.Last(m, 100.0, 47.5, 23.0);
+
+            double sumX = 0, sumY = 0;
+            foreach (Node2Dof n in m.Noder)
+            {
+                sumX += f[m.FetchDofX(n.Id)];
+                sumY += f[m.FetchDofY(n.Id)];
+
+                // Ingen last uden for klemmen (36 mm - 59 mm).
+                if (n.X < 0.036 - 1e-9 || n.X > 0.059 + 1e-9)
+                    Tjek(f[m.FetchDofY(n.Id)] == 0.0, $"Test 13: node {n.Id} uden for klemmen har last");
+            }
+            Tjek(Math.Abs(sumX) < 1e-9, $"Test 13: sum i x skal være 0, {sumX}");
+            Tjek(Math.Abs(sumY + 100.0) < 1e-9, $"Test 13: sum i y skal være -100, {sumY}");
+        }
+
+        // Test 14 Red: Ligevægt. 1 N nedad => reaktionerne giver 1 N opad i y og 0 i x.
+        public static void Test14_Ligevægt()
+        {
+            Mesh m = CstBeregn.Vinkelbeslag(2, 47.5, 23.0, 0.055, S250GD.E, S250GD.nu);
+            Matrix<double> K = CstBeregn.Global(m);
+            Vector<double> F = CstBeregn.Last(m, 1.0, 47.5, 23.0);
+            Dictionary<int, double> rb_dict = CstBeregn.Indspænding(m, 0.020);
+
+            Vector<double> u = CstBeregn.Løs(K, F, rb_dict);
+
+            // R = K*u - F er kun forskellig fra 0 i de fastholdte DOF.
+            Vector<double> R = K * u - F;
+            double sumRx = 0, sumRy = 0;
+            foreach (Node2Dof n in m.Noder)
+            {
+                if (rb_dict.ContainsKey(m.FetchDofX(n.Id)))
+                {
+                    sumRx += R[m.FetchDofX(n.Id)];
+                    sumRy += R[m.FetchDofY(n.Id)];
+                }
+            }
+            Tjek(Math.Abs(sumRx) < 1e-6, $"Test 14: sum af reaktioner i x skal være 0, {sumRx}");
+            Tjek(Math.Abs(sumRy - 1.0) < 1e-6, $"Test 14: sum af reaktioner i y skal være 1, {sumRy}");
         }
 
     }
@@ -520,7 +670,7 @@ namespace SOP_FEA
             Matrix<double> B = CstBeregn.B(n1, n2, n3);
             Matrix<double> D = CstBeregn.D(cst.E, cst.nu);
 
-            var Ke = cst.E * A * B.Transpose() * D * B;
+            var Ke = cst.Dybde * A * B.Transpose() * D * B;
 
             return Ke;
         }
@@ -641,7 +791,272 @@ namespace SOP_FEA
             return c;
         }
 
+        // Test 11 green
+        // Gitterlinjer: antal[z] ens elementer mellem grænser[z] og grænser[z+1].
+        public static double[] Linjer(double[] grænser, int[] antal)
+        {
+            var l = new List<double>();
+            l.Add(grænser[0]);
+            for (int z = 0; z < antal.Length; z++)
+            {
+                double a = grænser[z], b = grænser[z + 1];
+                for (int i = 1; i <= antal[z]; i++)
+                {
+                    // Sidste punkt = grænsen (undgår afrundingsfejl).
+                    if (i == antal[z]) l.Add(b);
+                    else l.Add(a + (b - a) * i / antal[z]);
+                }
+            }
+            return l.ToArray();
+        }
+
+        // Antal elementer af størrelse ca. h i en zone (mindst 1).
+        private static int Antal(double længde, double h)
+        {
+            return Math.Max(1, (int)Math.Round(længde / h));
+        }
+
+        // Node-id for gitterpunkt (i,j). Noden oprettes første gang.
+        private static int HentNode(int[,] idx, List<Node2Dof> noder, double[] xl, double[] yl, int i, int j)
+        {
+            if (idx[i, j] == -1)
+            {
+                idx[i, j] = noder.Count;
+                noder.Add(new Node2Dof(noder.Count, xl[i] * 1e-3, yl[j] * 1e-3)); // mm -> m
+            }
+            return idx[i, j];
+        }
+
+        // Test 12 green
+        // Vinkelbeslaget set fra siden. Gitterlinjerne regnes i mm, noderne gemmes i m.
+        // 
+        //    #
+        //    #   lodret ben (mod bjælken): x = 0..3, y = 0..70
+        //    #
+        //    #######   vandret ben: x = 0..70, y = 0..3
+        //  
+        // nt: elementer gennem tykkelsen. Nettet er fint ved knækket, bjælkekanten (y = 20) og klemmen.
+        public static Mesh Vinkelbeslag(int nt, double xKlemme, double bKlemme, double dybde, double E, double nu)
+        {
+            double dt = 3.0 / nt;      // Elementstørrelse gennem tykkelsen [mm]
+            double h1 = 1.6 * dt;      // Omkring knæk og bjælkekant
+            double h2 = 4.0 * dt;      // Langs det vandrette ben
+            double hv = 5.0 * dt;      // Langs den øverste del af det lodrette ben
+            double x1 = xKlemme - bKlemme / 2; // Klemmens kontakt
+            double x2 = xKlemme + bKlemme / 2;
+
+            // Klemmens kanter og bjælkekanten er zonegrænser, så der ligger noder dér.
+            double[] xl = Linjer(new double[] { 0, 3, 12, x1, x2, 70 },
+                new int[] { nt, Antal(9, h1), Antal(x1 - 12, h2), Antal(bKlemme, h2), Antal(70 - x2, h2) });
+            double[] yl = Linjer(new double[] { 0, 3, 12, 20, 28, 70 },
+                new int[] { nt, Antal(9, h1), Antal(8, h1), Antal(8, h1), Antal(42, hv) });
+
+            // idx[i,j] = node-id, -1 hvis ikke oprettet endnu.
+            int[,] idx = new int[xl.Length, yl.Length];
+            for (int i = 0; i < xl.Length; i++)
+                for (int j = 0; j < yl.Length; j++)
+                    idx[i, j] = -1;
+
+            var noder = new List<Node2Dof>();
+            var elementer = new List<CST>();
+            int id = 0;
+
+            for (int i = 0; i < xl.Length - 1; i++)
+            {
+                for (int j = 0; j < yl.Length - 1; j++)
+                {
+                    // Feltet er med hvis midten ligger i et af benene.
+                    double mx = (xl[i] + xl[i + 1]) / 2;
+                    double my = (yl[j] + yl[j + 1]) / 2;
+                    if (mx > 3 && my > 3) continue;
+
+                    int bl = HentNode(idx, noder, xl, yl, i, j);
+                    int br = HentNode(idx, noder, xl, yl, i + 1, j);
+                    int tr = HentNode(idx, noder, xl, yl, i + 1, j + 1);
+                    int tl = HentNode(idx, noder, xl, yl, i, j + 1);
+
+                    // 2 trekanter pr. felt, mod uret.
+                    elementer.Add(new CST(id++, bl, br, tl, dybde, E, nu));
+                    elementer.Add(new CST(id++, br, tr, tl, dybde, E, nu));
+                }
+            }
+            return new Mesh(noder, elementer);
+        }
+
+        // Test 13 green
+        // F [N] fordeles jævnt under klemmen på det vandrette bens overside (y = 3 mm), nedad.
+        public static Vector<double> Last(Mesh mesh, double F, double xKlemme, double bKlemme)
+        {
+            Vector<double> f = Vector<double>.Build.Dense(mesh.DofCount);
+            double x1 = (xKlemme - bKlemme / 2) * 1e-3;
+            double x2 = (xKlemme + bKlemme / 2) * 1e-3;
+
+            // Noderne under klemmen, sorteret efter x.
+            var kontakt = new List<Node2Dof>();
+            foreach (Node2Dof n in mesh.Noder)
+            {
+                if (Math.Abs(n.Y - 3e-3) < 1e-9 && n.X >= x1 - 1e-9 && n.X <= x2 + 1e-9)
+                    kontakt.Add(n);
+            }
+            kontakt.Sort((a, b) => a.X.CompareTo(b.X));
+
+            // Hver delstrækning bærer last efter længde, delt lige mellem de to noder.
+            for (int i = 0; i < kontakt.Count - 1; i++)
+            {
+                double kraft = F * (kontakt[i + 1].X - kontakt[i].X) / (x2 - x1);
+                f[mesh.FetchDofY(kontakt[i].Id)] -= kraft / 2;      // negativ y = nedad
+                f[mesh.FetchDofY(kontakt[i + 1].Id)] -= kraft / 2;
+            }
+            return f;
+        }
+
+        // Test 14 green
+        // Det lodrette ben fastholdes i x og y fra bjælkens underkant (y >= yBjælke [m]) og op.
+        public static Dictionary<int, double> Indspænding(Mesh mesh, double yBjælke)
+        {
+            var rb_dict = new Dictionary<int, double>();
+            foreach (Node2Dof n in mesh.Noder)
+            {
+                if (Math.Abs(n.X) < 1e-9 && n.Y >= yBjælke - 1e-9)
+                {
+                    rb_dict[mesh.FetchDofX(n.Id)] = 0.0;
+                    rb_dict[mesh.FetchDofY(n.Id)] = 0.0;
+                }
+            }
+            return rb_dict;
+        }
+
+        // Tegner nettet farvet efter von Mises (rød = maxSpænding). forstør overdriver forskydningerne.
+        public static void TegnMesh(Graphics g, Mesh mesh, Vector<double> u, double forstør, double maxSpænding, Size størrelse)
+        {
+            // Position af hver node efter deformation [m].
+            var pos = new Dictionary<int, PointF>();
+            double minX = double.MaxValue, maxX = double.MinValue;
+            double minY = double.MaxValue, maxY = double.MinValue;
+            foreach (Node2Dof n in mesh.Noder)
+            {
+                double x = n.X + forstør * u[mesh.FetchDofX(n.Id)];
+                double y = n.Y + forstør * u[mesh.FetchDofY(n.Id)];
+                pos[n.Id] = new PointF((float)x, (float)y);
+                minX = Math.Min(minX, x); maxX = Math.Max(maxX, x);
+                minY = Math.Min(minY, y); maxY = Math.Max(maxY, y);
+            }
+
+            // Skalering fra meter til pixels. Windows' y-akse peger nedad, så y spejles.
+            double skala = Math.Min((størrelse.Width - 80) / (maxX - minX), (størrelse.Height - 80) / (maxY - minY));
+
+            double maxVm = 0;
+            foreach (CST cst in mesh.Elementer)
+            {
+                double vm = VonMises(Spænding(mesh, cst, u));
+                maxVm = Math.Max(maxVm, vm);
+
+                PointF[] hjørner = new PointF[3];
+                int[] ids = { cst.N1Id, cst.N2Id, cst.N3Id };
+                for (int i = 0; i < 3; i++)
+                {
+                    hjørner[i] = new PointF(
+                        (float)(40 + (pos[ids[i]].X - minX) * skala),
+                        (float)(størrelse.Height - 40 - (pos[ids[i]].Y - minY) * skala));
+                }
+
+                using (var pensel = new SolidBrush(Spektrum(vm / maxSpænding)))
+                {
+                    g.FillPolygon(pensel, hjørner);
+                }
+                // Kantlinjer er kun med ved få elementer, ellers dækker de farverne.
+                if (mesh.Elementer.Count < 400)
+                    g.DrawPolygon(Pens.Black, hjørner);
+            }
+
+            g.DrawString($"Rød = {maxSpænding / 1e6:F0} MPa. Største von Mises = {maxVm / 1e6:F1} MPa. Forstørrelse x{forstør}.",
+                SystemFonts.DefaultFont, Brushes.Black, 5, 5);
+        }
+
 
     }
-}
+    // Resultatet af en simulering.
+    public class Simulering
+    {
+        public Mesh Mesh;
+        public Vector<double> U1;   // Forskydninger [m] ved 1 N. Lineært system, så de skaleres med lasten.
+        public int MålNode;         // Noden på oversiden under klemmens midte.
 
+        public Simulering(Mesh mesh, Vector<double> u1, int målNode)
+        {
+            Mesh = mesh;
+            U1 = u1;
+            MålNode = målNode;
+        }
+
+        // Forskydning i x [mm] ved lasten F [N].
+        public double Ux(double F)
+        {
+            return U1[Mesh.FetchDofX(MålNode)] * F * 1000;
+        }
+
+        // Forskydning nedad [mm] ved lasten F [N]. Nedad regnes positiv, som i målingerne.
+        public double Uy(double F)
+        {
+            return -U1[Mesh.FetchDofY(MålNode)] * F * 1000;
+        }
+    }
+
+    // Forsøget: vinkelbeslag på en bjælke, klemme på det vandrette ben, spand i klemmen.
+    public static class Forsøg
+    {
+        // Mål. xKlemme og bKlemme er skønnet ud fra billeder og skal måles.
+        public const double xKlemme = 47.5;   // [mm] Afstand fra bjælken til midten af klemmens kontakt.
+        public const double bKlemme = 23.0;   // [mm] Træklodsens kontaktlængde.
+        public const double dybde = 0.055;    // [m] Beslagets bredde (ind i papirets plan).
+        public const double yBjælke = 0.020;  // [m] Bjælkens underkant over beslagets underside.
+        public const double g = 9.82;         // [m/s^2] Samme værdi som i regnearket.
+
+        // Målinger fra regnearket (Eksperiement.xlsx). Forskydningerne er relative til 0 kg.
+        public static double[] masse = { 5, 10, 15, 20 };      // [kg]
+        public static double[] målX = { 0.5, 1.1, 2.2, 3.0 };  // [mm]
+        public static double[] målY = { 1.9, 2.4, 3.7, 5.1 };  // [mm] Rettet: 0 ved 0 kg, dvs. y - 4.4
+
+        // Løser systemet én gang for 1 N.
+        public static Simulering Beregn(int nt)
+        {
+            Mesh mesh = CstBeregn.Vinkelbeslag(nt, xKlemme, bKlemme, dybde, Test.S250GD.E, Test.S250GD.nu);
+            Matrix<double> K = CstBeregn.Global(mesh);
+            Vector<double> F1 = CstBeregn.Last(mesh, 1.0, xKlemme, bKlemme);
+            Dictionary<int, double> rb_dict = CstBeregn.Indspænding(mesh, yBjælke);
+
+            Vector<double> u1 = CstBeregn.Løs(K, F1, rb_dict);
+
+            // Målepunkt: noden på oversiden (y = 3 mm) tættest på klemmens midte.
+            int mål = 0;
+            double bedst = double.MaxValue;
+            foreach (Node2Dof n in mesh.Noder)
+            {
+                double d = Math.Abs(n.X - xKlemme * 1e-3) + Math.Abs(n.Y - 3e-3);
+                if (d < bedst) { bedst = d; mål = n.Id; }
+            }
+            return new Simulering(mesh, u1, mål);
+        }
+
+        public static string[] Kolonner = { "m [kg]", "ux sim [mm]", "ux målt [mm]", "uy sim [mm]", "uy målt [mm]", "uy sim/målt" };
+
+        // Simulering og måling for hver masse.
+        public static List<string[]> Rækker(Simulering sim)
+        {
+            var rækker = new List<string[]>();
+            for (int i = 0; i < masse.Length; i++)
+            {
+                double F = masse[i] * g;
+                double uy = sim.Uy(F);
+                rækker.Add(new string[] {
+                    masse[i].ToString(),
+                    Math.Abs(sim.Ux(F)).ToString("G4"),
+                    målX[i].ToString(),
+                    uy.ToString("G4"),
+                    målY[i].ToString(),
+                    (uy / målY[i]).ToString("G3") });
+            }
+            return rækker;
+        }
+    }
+}
