@@ -1,5 +1,0 @@
-\begin{MintedVerbatim}[commandchars=\\\{\}]
-\PYG{k+kt}{double}\PYG{+w}{ }\PYG{n}{areal}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.5}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{vX}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{uY}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{vY}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{uX}\PYG{p}{);}
-\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{areal}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{)}
-\PYG{+w}{    }\PYG{k}{throw}\PYG{+w}{ }\PYG{k}{new}\PYG{+w}{ }\PYG{n+nf}{ArgumentException}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Trekant har negativt areal =\PYGZgt{} nok forkert nodeorden\PYGZdq{}}\PYG{p}{);}
-\end{MintedVerbatim}
